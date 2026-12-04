@@ -3,6 +3,9 @@
 # https://docs.docker.com/compose/how-tos/multiple-compose-files/merge/
 services:
   php:
+    # Linux no define host.docker.internal: Xdebug lo usa para conectar con VS Code en el host
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
     volumes:
       # Directorio temporal de la extensión de VS Code junstyle.php-cs-fixer (php-cs-fixer.tmpDir
       # en .vscode/settings.json), con la misma ruta que en el host. create_host_path: false

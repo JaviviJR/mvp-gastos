@@ -10,7 +10,9 @@ services:
       - node
 
   php:
-    build: ./docker/php
+    build: 
+      context: ./docker/php
+      target: ${PHP_ENV:-dev}
     volumes:
       - ./backend:/var/www/backend
     depends_on:
