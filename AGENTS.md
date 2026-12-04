@@ -14,7 +14,7 @@ App web personal para importar extractos bancarios (Excel), categorizarlos y ver
 
 ## Comandos
 
-- Arrancar (dev): `docker compose up -d --build` → http://localhost:8080
+- Arrancar (dev): `mkdir -p /tmp/php-cs-fixer-vscode && docker compose up -d --build` → http://localhost:8080 (el directorio lo usa php-cs-fixer desde VS Code; ver compose.override.yaml)
 - Dependencias backend (tras clonar o si cambia composer.lock): `docker compose exec php composer install`
 - Parar: `docker compose down`
 - Tests backend: `docker compose exec php bin/phpunit`
