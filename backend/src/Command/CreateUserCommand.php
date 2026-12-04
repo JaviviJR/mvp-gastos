@@ -1,7 +1,5 @@
 <?php
 
-declare(strict_types=1);
-
 namespace App\Command;
 
 use App\Entity\User;
@@ -27,7 +25,7 @@ final readonly class CreateUserCommand
     {
         if (null !== $this->entityManager->getRepository(User::class)->findOneBy(['username' => $username])) {
             $this->logger->warning('User already exists', ['username' => $username]);
-            $io->error(sprintf('El usuario "%s" ya existe.', $username));
+            $io->error(\sprintf('El usuario "%s" ya existe.', $username));
 
             return Command::FAILURE;
         }
@@ -49,7 +47,7 @@ final readonly class CreateUserCommand
 
         $this->logger->info('User created', ['userId' => $user->getId(), 'username' => $username]);
 
-        $io->success(sprintf('Usuario "%s" creado.', $username));
+        $io->success(\sprintf('Usuario "%s" creado.', $username));
 
         return Command::SUCCESS;
     }
