@@ -11,5 +11,14 @@
     "php.suggest.basic": false,
     "[php]": {
         "editor.defaultFormatter": "junstyle.php-cs-fixer"
-    }
+    },
+    "phpunit.command": "docker compose exec -t -w /var/www -e XDEBUG_MODE=off php /bin/sh -c \"${php} ${phpargs} ${phpunit} ${phpunitargs}\"",
+    "phpunit.phpunit": "backend/vendor/bin/phpunit",
+    "phpunit.paths": {
+        "${workspaceFolder}/backend": "/var/www/backend"
+    },
+    "phpunit.args": [
+        "--configuration",
+        "backend/phpunit.dist.xml"
+    ]
 }

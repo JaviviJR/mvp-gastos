@@ -2,6 +2,7 @@
     "recommendations": [
         "junstyle.php-cs-fixer",
         "phpactor.vscode-phpactor",
-        "symfony.language-tools"
+        "symfony.language-tools",
+        "recca0120.vscode-phpunit"
     ]
 }
