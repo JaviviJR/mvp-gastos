@@ -6,6 +6,9 @@
     "php-cs-fixer.tmpDir": "/tmp/php-cs-fixer-vscode",
     "php-cs-fixer.pathMode": "intersection",
     "php-cs-fixer.onsave": true,
+    "phpactor.executablePath": "backend/bin/phpactor-docker",
+    "phpactor.path": "/usr/local/bin/phpactor",
+    "php.suggest.basic": false,
     "[php]": {
         "editor.defaultFormatter": "junstyle.php-cs-fixer"
     }

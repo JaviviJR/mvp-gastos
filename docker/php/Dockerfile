@@ -36,6 +36,13 @@ RUN install-php-extensions xdebug
 # Después de instalar: sustituye el .ini que genera el instalador (si ya existiera antes, la comprobación de carga falla)
 COPY --chmod=0644 xdebug.ini /usr/local/etc/php/conf.d/docker-php-ext-xdebug.ini
 
+# Phpactor (language server para VS Code; ver backend/bin/phpactor-docker). PHAR de una release fijada:
+# https://phpactor.readthedocs.io/en/master/usage/standalone.html — versiones: https://github.com/phpactor/phpactor/releases
+ADD --chmod=0755 https://github.com/phpactor/phpactor/releases/download/2026.11.22.0/phpactor.phar /usr/local/bin/phpactor
+# HOME de phpactor (caché del índice y proyectos de confianza). Se monta en él un volumen; si el
+# directorio ya existe con este dueño, el volumen nuevo lo hereda y www-data puede escribir.
+RUN mkdir -p /var/www/phpactor && chown www-data:www-data /var/www/phpactor
+
 FROM base AS prod
 
 RUN mv "$PHP_INI_DIR/php.ini-production" "$PHP_INI_DIR/php.ini"
