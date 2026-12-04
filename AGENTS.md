@@ -18,6 +18,7 @@ App web personal para importar extractos bancarios (Excel), categorizarlos y ver
 - Dependencias backend (tras clonar o si cambia composer.lock): `docker compose exec php composer install`
 - Parar: `docker compose down`
 - Tests backend: `docker compose exec php bin/phpunit`
+- Estilo backend (php-cs-fixer, reglas en backend/.php-cs-fixer.dist.php): `docker compose exec php vendor/bin/php-cs-fixer fix` (`--dry-run --diff` para solo ver los cambios)
 - Tests frontend: `docker compose exec node npm run test:unit -- --run` (sin `--run` se queda vigilando cambios)
 - Tests e2e: `docker compose run --rm playwright` (arranca su propio Vite y simula la API; no necesita backend ni BD). Uno solo: `docker compose run --rm playwright npx playwright test e2e/auth.spec.ts`. Informe: `docker compose run --rm -p 9323:9323 playwright npx playwright show-report --host 0.0.0.0` → http://localhost:9323
 - Migraciones: `docker compose exec php bin/console doctrine:migrations:migrate -n`
@@ -28,7 +29,7 @@ App web personal para importar extractos bancarios (Excel), categorizarlos y ver
 - Simple y legible. Sin sobreingeniería: nada de capas, abstracciones o dependencias "por si acaso".
 - Ante un error, buscar y entender la causa raíz antes de tocar código. Nada de parches a ciegas.
 - SOLID con sentido común: controladores finos, lógica en servicios pequeños con una responsabilidad.
-- Buenas prácticas: nombres claros, funciones cortas, tipado estricto (`declare(strict_types=1)`), sin código muerto.
+- Buenas prácticas: nombres claros, funciones cortas, tipos declarados en parámetros, propiedades y retornos, sin código muerto.
 - Cada dato se filtra siempre por el usuario autenticado. Nunca exponer datos de otro usuario.
 - Toda lógica de negocio nueva lleva su test.
 - Librerías de terceros (front y back): leer el código de la librería ayuda a entenderla, pero no basta para diseñar la solución. Hay que consultar también su documentación oficial para la versión instalada (ver composer.lock / package-lock.json), y la solución debe usar la librería como indica esa documentación. Si la documentación no cubre el caso, no existe o contradice el código, decirlo explícitamente y explicar en qué se basa la solución antes de implementarla.

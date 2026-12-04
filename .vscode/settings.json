@@ -1,0 +1,9 @@
+{
+    "php-cs-fixer.executablePath": "${workspaceFolder}/backend/bin/php-cs-fixer-docker",
+    "php-cs-fixer.config": "backend/.php-cs-fixer.dist.php",
+    "php-cs-fixer.allowRisky": true,
+    "php-cs-fixer.onsave": true,
+    "[php]": {
+        "editor.defaultFormatter": "junstyle.php-cs-fixer"
+    }
+}

@@ -1,0 +1,39 @@
+#!/usr/bin/env bash
+# Ejecuta php-cs-fixer dentro del contenedor `php` con los mismos argumentos.
+# Lo usa la extensión de VS Code junstyle.php-cs-fixer (php-cs-fixer.executablePath).
+#
+# - Las rutas del host bajo backend/ se traducen a /var/www/backend.
+# - Al formatear, la extensión pasa una copia del documento en el directorio temporal
+#   del sistema, que no existe en el contenedor: se copia a backend/var, se arregla
+#   allí y se devuelve el resultado al fichero original.
+set -euo pipefail
+
+backend_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+container_dir=/var/www/backend
+work_dir=""
+outside_file=""
+inside_file=""
+
+cleanup() { [[ -n "$work_dir" ]] && rm -rf "$work_dir"; }
+trap cleanup EXIT
+
+args=()
+for arg in "$@"; do
+    if [[ "$arg" != -* && -f "$arg" && "$(realpath "$arg")" != "$backend_dir"/* ]]; then
+        work_dir="$(mktemp -d "$backend_dir/var/vscode-cs-fixer.XXXXXX")"
+        outside_file="$arg"
+        inside_file="$work_dir/$(basename "$arg")"
+        cp "$arg" "$inside_file"
+        arg="$inside_file"
+    fi
+    args+=("${arg//"$backend_dir"/"$container_dir"}")
+done
+
+status=0
+docker compose --project-directory "$backend_dir/.." exec -T php vendor/bin/php-cs-fixer "${args[@]}" || status=$?
+
+if [[ -n "$outside_file" ]]; then
+    cp "$inside_file" "$outside_file"
+fi
+
+exit "$status"
