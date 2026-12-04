@@ -1,0 +1,6 @@
+{
+    "version": 1,
+    "projectRoots": ["backend"],
+    "phpCommand": ["docker", "compose", "exec", "-T", "-e", "XDEBUG_MODE=off", "php", "php"],
+    "containerProjectRoot": "/var/www/backend"
+}
