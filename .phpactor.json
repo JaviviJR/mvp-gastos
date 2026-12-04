@@ -1,0 +1,13 @@
+{
+    "composer.autoloader_path": "%project_root%/backend/vendor/autoload.php",
+    "indexer.exclude_patterns": [
+        "/frontend/**/*",
+        "/backend/var/**/*",
+        "/backend/vendor/**/Tests/**/*",
+        "/backend/vendor/**/tests/**/*",
+        "/backend/vendor/composer/**/*"
+    ],
+    "symfony.enabled": true,
+    "symfony.xml_path": "%project_root%/backend/var/cache/dev/App_KernelDevDebugContainer.xml",
+    "phpunit.enabled": true
+}

@@ -34,6 +34,10 @@ Saltar a una versión mayor (p. ej. 8.x → 9.0): pasar antes por la última men
 - Frontend: `docker compose exec node npm outdated` → `npm update` → `npm run test:unit -- --run`.
 - Si cambia la versión mayor de un paquete, leer su changelog y actualizarlo por separado.
 
+## Phpactor (solo dev, para VS Code)
+
+Va como PHAR fijado en `docker/php/Dockerfile` (etapa `dev`). Para actualizarlo: mirar https://github.com/phpactor/phpactor/releases, cambiar la versión en la URL del `ADD`, `docker compose build php` y recargar VS Code. Comprobar con `backend/bin/phpactor-docker /usr/local/bin/phpactor status`.
+
 ## Playwright
 
 El tag de la imagen del servicio `playwright` en `compose.yaml` (`mcr.microsoft.com/playwright:v1.65.2-noble`) debe ser la versión de `@playwright/test` de `frontend/package-lock.json`; si no, Playwright no encuentra los navegadores ([Docker › Image tags](https://playwright.dev/docs/docker#image-tags)). La sincronización es manual: no hay CI y Compose no puede leer la versión del lock ([Interpolation](https://docs.docker.com/compose/how-tos/environment-variables/variable-interpolation/#ways-to-set-variables-with-interpolation)).

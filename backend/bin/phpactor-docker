@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+# Ejecuta php dentro de un contenedor nuevo del servicio `php`, con los mismos argumentos.
+# Lo usa la extensión de VS Code phpactor.vscode-phpactor (phpactor.executablePath), que
+# lanza `<executablePath> <phpactor.path> language-server` y habla LSP por stdin/stdout.
+#
+# - LSP usa rutas absolutas (file:///...) y phpactor no tiene forma de traducirlas, así que
+#   el proyecto se monta en el contenedor con la misma ruta que en el host. Por eso es un
+#   `run` y no un `exec`: el contenedor en marcha solo tiene backend/ en /var/www/backend.
+# - Usuario www-data (mismo UID que el host): lo que escriba phpactor no queda de root.
+# - HOME en el volumen mvp-gastos-phpactor: la caché del índice y la confianza en el
+#   proyecto sobreviven entre arranques. Compose no lo gestiona (`docker compose run -v`
+#   no usa los volúmenes del proyecto); se borra con `docker volume rm mvp-gastos-phpactor`.
+# - XDEBUG_MODE=off: Xdebug intenta conectar con VS Code y escribe avisos.
+set -euo pipefail
+
+project_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
+
+exec docker compose --project-directory "$project_dir" run --rm --no-deps -T \
+    --user www-data \
+    --env HOME=/var/www/phpactor \
+    --env XDEBUG_MODE=off \
+    --volume "$project_dir:$project_dir" \
+    --volume mvp-gastos-phpactor:/var/www/phpactor \
+    --workdir "$project_dir" \
+    php php "$@"
