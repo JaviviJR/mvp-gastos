@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ejemplo · Dónde mostrar la fecha valor</title>
+<!-- Abrir con un servidor local desde docs/: python3 -m http.server → http://localhost:8000/examples/fecha-valor.html -->
+<link rel="stylesheet" href="../design/Gastos/tokens.css">
+<link rel="stylesheet" href="../design/Gastos/components/bundle.css">
+<style>
+  body { margin: 0; background: var(--bg); color: var(--text); font: var(--text-body); }
+  main { max-width: 1100px; margin: 0 auto; padding: var(--space-8); display: flex; flex-direction: column; gap: var(--space-8); }
+  h1 { margin: 0; font: var(--text-display); letter-spacing: -0.02em; }
+  h2 { margin: 0 0 var(--space-1); font: var(--text-title); }
+  p { margin: 0 0 var(--space-3); color: var(--text-muted); }
+  .head { display: grid; gap: var(--space-4); align-items: center; padding: 10px 24px; font: 600 12px/16px var(--font-sans); letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-muted); border-bottom: 1px solid var(--border); }
+  .g-list__day { padding: 8px 24px; }
+  .g-row { gap: var(--space-4); padding: var(--space-3) 24px; }
+  .right { text-align: right; }
+  .income { color: var(--income); }
+  .muted { color: var(--text-muted); font-variant-numeric: tabular-nums; }
+  /* A y C: las columnas del diseño (Main.dc.html). B: una columna más para la fecha valor. */
+  .cols-a { grid-template-columns: 40px minmax(0,1fr) 170px 130px 120px; }
+  .cols-b { grid-template-columns: 40px minmax(0,1fr) 110px 170px 130px 120px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>¿Dónde va la fecha valor?</h1>
+
+  <!-- ───────────── Opción A ───────────── -->
+  <section>
+    <h2>A · Bajo la descripción, siempre</h2>
+    <p>En la línea gris de la fila (<code>g-row__meta</code>). La fecha contable es la cabecera del día.</p>
+    <div class="g-card g-card--flush">
+      <div class="g-listbar"><span>5 movimientos</span></div>
+      <div class="head cols-a"><span></span><span>Concepto</span><span>Categoría</span><span class="right">Importe</span><span class="right">Saldo</span></div>
+      <ul class="g-list">
+        <li class="g-list__day"><span>Martes, 24/11/2026</span><span class="g-num">+2.117,70 €</span></li>
+        <li><div class="g-row cols-a">
+          <span class="g-row__icon" aria-hidden="true">?</span>
+          <span class="g-row__main"><span class="g-row__concept" style="display:block">NOMINA EMPRESA EJEMPLO SL</span><span class="g-row__meta" style="display:block">Valor 24/11/2026</span></span>
+          <span><span class="g-chip" style="background: var(--surface-muted)"><span class="g-chip__dot" style="background: var(--sin-categoria)"></span>Sin categoría</span></span>
+          <span class="g-row__amount income">+2.150,00 €</span><span class="g-row__balance right">3.980,25 €</span>
+        </div></li>
+        <li><div class="g-row cols-a">
+          <span class="g-row__icon" aria-hidden="true">?</span>
+          <span class="g-row__main"><span class="g-row__concept" style="display:block">COMPRA TARJ. 1234 SUPERMERCADO EL BARRIO</span><span class="g-row__meta" style="display:block">Valor 22/11/2026</span></span>
+          <span><span class="g-chip" style="background: var(--surface-muted)"><span class="g-chip__dot" style="background: var(--sin-categoria)"></span>Sin categoría</span></span>
+          <span class="g-row__amount">−32,30 €</span><span class="g-row__balance right">1.830,25 €</span>
+        </div></li>
+        <li class="g-list__day"><span>Lunes, 23/11/2026</span><span class="g-num">−71,49 €</span></li>
+        <li><div class="g-row cols-a">
+          <span class="g-row__icon" aria-hidden="true">?</span>
+          <span class="g-row__main"><span class="g-row__concept" style="display:block">RECIBO COMPAÑIA ELECTRICA</span><span class="g-row__meta" style="display:block">Valor 23/11/2026</span></span>
+          <span><span class="g-chip" style="background: var(--surface-muted)"><span class="g-chip__dot" style="background: var(--sin-categoria)"></span>Sin categoría</span></span>
+          <span class="g-row__amount">−58,50 €</span><span class="g-row__balance right">1.862,55 €</span>
+        </div></li>
+        <li><div class="g-row cols-a">
+          <span class="g-row__icon" aria-hidden="true">?</span>
+          <span class="g-row__main"><span class="g-row__concept" style="display:block">COMPRA TARJ. 1234 CAFETERIA LA ESQUINA</span><span class="g-row__meta" style="display:block">Valor 21/11/2026</span></span>
+          <span><span class="g-chip" style="background: var(--surface-muted)"><span class="g-chip__dot" style="background: var(--sin-categoria)"></span>Sin categoría</span></span>
+          <span class="g-row__amount">−4,80 €</span><span class="g-row__balance right">1.921,05 €</span>
+        </div></li>
+        <li><div class="g-row cols-a">
+          <span class="g-row__icon" aria-hidden="true">?</span>
+          <span class="g-row__main"><span class="g-row__concept" style="display:block">SUSCRIPCION PLATAFORMA VIDEO</span><span class="g-row__meta" style="display:block">Valor 23/11/2026</span></span>
+          <span><span class="g-chip" style="background: var(--surface-muted)"><span class="g-chip__dot" style="background: var(--sin-categoria)"></span>Sin categoría</span></span>
+          <span class="g-row__amount">−8,19 €</span><span class="g-row__balance right">1.925,85 €</span>
+        </div></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ───────────── Opción B ───────────── -->
+  <section>
+    <h2>B · Columna propia</h2>
+    <p>Columna «Fecha valor» entre Concepto y Categoría. Quita ancho a la descripción.</p>
+    <div class="g-card g-card--flush">
+      <div class="g-listbar"><span>5 movimientos</span></div>
+      <div class="head cols-b"><span></span><span>Concepto</span><span>Fecha valor</span><span>Categoría</span><span class="right">Importe</span><span class="right">Saldo</span></div>
+      <ul class="g-list">
+        <li class="g-list__day"><span>Martes, 24/11/2026</span><span class="g-num">+2.117,70 €</span></li>
+        <li><div class="g-row cols-b">
+          <span class="g-row__icon" aria-hidden="true">?</span>
+          <span class="g-row__main"><span class="g-row__concept" style="display:block">NOMINA EMPRESA EJEMPLO SL</span></span>
+          <span class="muted">24/11/2026</span>
+          <span><span class="g-chip" style="background: var(--surface-muted)"><span class="g-chip__dot" style="background: var(--sin-categoria)"></span>Sin categoría</span></span>
+          <span class="g-row__amount income">+2.150,00 €</span><span class="g-row__balance right">3.980,25 €</span>
+        </div></li>
+        <li><div class="g-row cols-b">
+          <span class="g-row__icon" aria-hidden="true">?</span>
+          <span class="g-row__main"><span class="g-row__concept" style="display:block">COMPRA TARJ. 1234 SUPERMERCADO EL BARRIO</span></span>
+          <span class="muted">22/11/2026</span>
+          <span><span class="g-chip" style="background: var(--surface-muted)"><span class="g-chip__dot" style="background: var(--sin-categoria)"></span>Sin categoría</span></span>
+          <span class="g-row__amount">−32,30 €</span><span class="g-row__balance right">1.830,25 €</span>
+        </div></li>
+        <li class="g-list__day"><span>Lunes, 23/11/2026</span><span class="g-num">−71,49 €</span></li>
+        <li><div class="g-row cols-b">
+          <span class="g-row__icon" aria-hidden="true">?</span>
+          <span class="g-row__main"><span class="g-row__concept" style="display:block">RECIBO COMPAÑIA ELECTRICA</span></span>
+          <span class="muted">23/11/2026</span>
+          <span><span class="g-chip" style="background: var(--surface-muted)"><span class="g-chip__dot" style="background: var(--sin-categoria)"></span>Sin categoría</span></span>
+          <span class="g-row__amount">−58,50 €</span><span class="g-row__balance right">1.862,55 €</span>
+        </div></li>
+        <li><div class="g-row cols-b">
+          <span class="g-row__icon" aria-hidden="true">?</span>
+          <span class="g-row__main"><span class="g-row__concept" style="display:block">COMPRA TARJ. 1234 CAFETERIA LA ESQUINA</span></span>
+          <span class="muted">21/11/2026</span>
+          <span><span class="g-chip" style="background: var(--surface-muted)"><span class="g-chip__dot" style="background: var(--sin-categoria)"></span>Sin categoría</span></span>
+          <span class="g-row__amount">−4,80 €</span><span class="g-row__balance right">1.921,05 €</span>
+        </div></li>
+        <li><div class="g-row cols-b">
+          <span class="g-row__icon" aria-hidden="true">?</span>
+          <span class="g-row__main"><span class="g-row__concept" style="display:block">SUSCRIPCION PLATAFORMA VIDEO</span></span>
+          <span class="muted">23/11/2026</span>
+          <span><span class="g-chip" style="background: var(--surface-muted)"><span class="g-chip__dot" style="background: var(--sin-categoria)"></span>Sin categoría</span></span>
+          <span class="g-row__amount">−8,19 €</span><span class="g-row__balance right">1.925,85 €</span>
+        </div></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ───────────── Opción C ───────────── -->
+  <section>
+    <h2>C · Bajo la descripción, solo si es distinta de la contable</h2>
+    <p>Como A, pero la línea gris solo aparece cuando la fecha valor no coincide con la del día. Menos ruido.</p>
+    <div class="g-card g-card--flush">
+      <div class="g-listbar"><span>5 movimientos</span></div>
+      <div class="head cols-a"><span></span><span>Concepto</span><span>Categoría</span><span class="right">Importe</span><span class="right">Saldo</span></div>
+      <ul class="g-list">
+        <li class="g-list__day"><span>Martes, 24/11/2026</span><span class="g-num">+2.117,70 €</span></li>
+        <li><div class="g-row cols-a">
+          <span class="g-row__icon" aria-hidden="true">?</span>
+          <span class="g-row__main"><span class="g-row__concept" style="display:block">NOMINA EMPRESA EJEMPLO SL</span></span>
+          <span><span class="g-chip" style="background: var(--surface-muted)"><span class="g-chip__dot" style="background: var(--sin-categoria)"></span>Sin categoría</span></span>
+          <span class="g-row__amount income">+2.150,00 €</span><span class="g-row__balance right">3.980,25 €</span>
+        </div></li>
+        <li><div class="g-row cols-a">
+          <span class="g-row__icon" aria-hidden="true">?</span>
+          <span class="g-row__main"><span class="g-row__concept" style="display:block">COMPRA TARJ. 1234 SUPERMERCADO EL BARRIO</span><span class="g-row__meta" style="display:block">Valor 22/11/2026</span></span>
+          <span><span class="g-chip" style="background: var(--surface-muted)"><span class="g-chip__dot" style="background: var(--sin-categoria)"></span>Sin categoría</span></span>
+          <span class="g-row__amount">−32,30 €</span><span class="g-row__balance right">1.830,25 €</span>
+        </div></li>
+        <li class="g-list__day"><span>Lunes, 23/11/2026</span><span class="g-num">−71,49 €</span></li>
+        <li><div class="g-row cols-a">
+          <span class="g-row__icon" aria-hidden="true">?</span>
+          <span class="g-row__main"><span class="g-row__concept" style="display:block">RECIBO COMPAÑIA ELECTRICA</span></span>
+          <span><span class="g-chip" style="background: var(--surface-muted)"><span class="g-chip__dot" style="background: var(--sin-categoria)"></span>Sin categoría</span></span>
+          <span class="g-row__amount">−58,50 €</span><span class="g-row__balance right">1.862,55 €</span>
+        </div></li>
+        <li><div class="g-row cols-a">
+          <span class="g-row__icon" aria-hidden="true">?</span>
+          <span class="g-row__main"><span class="g-row__concept" style="display:block">COMPRA TARJ. 1234 CAFETERIA LA ESQUINA</span><span class="g-row__meta" style="display:block">Valor 21/11/2026</span></span>
+          <span><span class="g-chip" style="background: var(--surface-muted)"><span class="g-chip__dot" style="background: var(--sin-categoria)"></span>Sin categoría</span></span>
+          <span class="g-row__amount">−4,80 €</span><span class="g-row__balance right">1.921,05 €</span>
+        </div></li>
+        <li><div class="g-row cols-a">
+          <span class="g-row__icon" aria-hidden="true">?</span>
+          <span class="g-row__main"><span class="g-row__concept" style="display:block">SUSCRIPCION PLATAFORMA VIDEO</span></span>
+          <span><span class="g-chip" style="background: var(--surface-muted)"><span class="g-chip__dot" style="background: var(--sin-categoria)"></span>Sin categoría</span></span>
+          <span class="g-row__amount">−8,19 €</span><span class="g-row__balance right">1.925,85 €</span>
+        </div></li>
+      </ul>
+    </div>
+  </section>
+</main>
+</body>
+</html>

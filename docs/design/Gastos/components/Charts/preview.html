@@ -1,0 +1,35 @@
+<!-- @dsCard group="Datos" height=560 subtitle="Cifras, barras por mes con Chart.js y gasto por categoría" -->
+<div style="padding:24px;display:flex;flex-direction:column;gap:16px;background:var(--bg)">
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:520px">
+<div class="g-kpi"><div class="g-kpi__label"><span class="g-key" style="background:var(--chart-in)"></span>Ingresos</div><div class="g-kpi__value">2.175,00 €</div><div class="g-kpi__delta">↑ 1,2 % vs octubre</div></div>
+<div class="g-kpi"><div class="g-kpi__label"><span class="g-key" style="background:var(--chart-out)"></span>Gastos</div><div class="g-kpi__value">2.308,39 €</div><div class="g-kpi__delta">↑ 18,1 % vs octubre</div></div>
+</div>
+<section class="g-card" style="padding:20px">
+<div class="g-card__head" style="margin-bottom:8px"><div style="display:flex;gap:16px;font-size:13px;line-height:18px"><span style="display:flex;align-items:center;gap:6px"><span class="g-key" style="background:var(--chart-in)"></span>Ingresos</span><span style="display:flex;align-items:center;gap:6px"><span class="g-key" style="background:var(--chart-out)"></span>Gastos</span></div><button class="g-btn g-btn--ghost g-btn--sm">Ver como tabla</button></div>
+<div style="position:relative;height:190px"><canvas id="c" role="img" aria-label="Ingresos y gastos de junio a noviembre de 2026"></canvas></div>
+</section>
+<section class="g-card" style="padding:20px;display:flex;flex-direction:column;gap:12px" id="cats"></section>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script>
+const v=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const m=[["Jun",2150,1861.3],["Jul",4300,2699.94],["Ago",2150,2338.44],["Sep",2185,1961.4],["Oct",2150,1954.89],["Nov",2175,2308.39]];
+const eur=new Intl.NumberFormat("es-ES",{style:"currency",currency:"EUR",useGrouping:"always"});
+const eur0=new Intl.NumberFormat("es-ES",{style:"currency",currency:"EUR",maximumFractionDigits:0,useGrouping:"always"});
+function draw(){
+  if(window.Chart===undefined)return;
+  const bar={borderRadius:4,borderSkipped:"bottom",categoryPercentage:.7,barPercentage:.9,maxBarThickness:26};
+  return new Chart(document.getElementById("c"),{type:"bar",
+    data:{labels:m.map(x=>x[0]),datasets:[{label:"Ingresos",data:m.map(x=>x[1]),backgroundColor:v("--chart-in"),...bar},{label:"Gastos",data:m.map(x=>x[2]),backgroundColor:v("--chart-out"),...bar}]},
+    options:{maintainAspectRatio:false,interaction:{mode:"index",intersect:false},
+      plugins:{legend:{display:false},tooltip:{backgroundColor:v("--surface"),borderColor:v("--border"),borderWidth:1,titleColor:v("--text"),bodyColor:v("--text"),footerColor:v("--text"),padding:12,cornerRadius:10,boxWidth:10,boxHeight:10,
+        callbacks:{label:c=>" "+c.dataset.label+": "+eur.format(c.raw),footer:i=>"Ahorro: "+eur.format(i[0].raw-i[1].raw).replace("-","−")}}},
+      scales:{x:{grid:{display:false},border:{display:false},ticks:{color:v("--text-muted")}},y:{beginAtZero:true,border:{display:false},grid:{color:v("--border")},ticks:{color:v("--text-muted"),maxTicksLimit:4,callback:x=>eur0.format(x)}}}}});
+}
+let ch=draw();
+new MutationObserver(()=>{if(ch){ch.destroy();ch=draw();}}).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme","class","style"]});
+const cats=[["naranja","shopping-cart","Supermercado",412.3],["morado","house","Hogar",839.9],["azul","car","Coche",98.45],["ambar","receipt","Recibos",133.44],[null,"?","Sin categoría",89.9]];
+const ic={ "shopping-cart":"M2.05 2.05l1.099-.028a1 1 0 0 1 1.008.815l2.69 14.347A1 1 0 0 0 7.83 18H18M4.563 5h16.435a1 1 0 0 1 .981 1.204l-1.026 6.226A2 2 0 0 1 18.962 14H6.25M16 20a2 2 0 1 0 4 0a2 2 0 1 0 -4 0M6 20a2 2 0 1 0 4 0a2 2 0 1 0 -4 0","house":"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z","car":"M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2M5 17a2 2 0 1 0 4 0a2 2 0 1 0 -4 0M9 17h6M15 17a2 2 0 1 0 4 0a2 2 0 1 0 -4 0","receipt":"M12 17V7M16 8h-6a2 2 0 0 0 0 4h4a2 2 0 0 1 0 4H8M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z","?":"M9 9.5a3 2.5 0 016 0c0 2-2 2-3 3.5M12 17h.01" };
+const tot=cats.reduce((a,c)=>a+c[3],0),mx=839.9;
+document.getElementById("cats").innerHTML='<h3 class="g-card__title" style="font-size:16px;line-height:24px">Gasto por categoría</h3>'+cats.map(([c,i,n,x])=>{const col=c?`var(--cat-${c})`:"var(--sin-categoria)";return `<div style="display:grid;grid-template-columns:28px 120px minmax(0,1fr) 90px 44px;gap:12px;align-items:center;font-size:13px"><span style="width:28px;height:28px;border-radius:999px;background:${col};color:var(--on-cat);display:grid;place-items:center"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${ic[i]}"/></svg></span><span>${n}</span><span style="height:8px;border-radius:999px;background:var(--surface-muted)"><span style="display:block;height:100%;width:${x/mx*100}%;border-radius:999px;background:${col}"></span></span><span class="g-num" style="text-align:right;font-weight:600">${eur.format(x)}</span><span class="g-num" style="text-align:right;color:var(--text-muted)">${Math.round(x/tot*100)} %</span></div>`}).join("");
+</script>

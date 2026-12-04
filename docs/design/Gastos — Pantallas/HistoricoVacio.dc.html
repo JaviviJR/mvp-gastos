@@ -1,0 +1,148 @@
+<!doctype html>
+<meta charset="utf-8"><style data-dc-design-system-vars>@layer{:root{--bg:#f4f6f9;--surface:#ffffff;--surface-muted:#eef1f5;--border:#dde3ea;--border-strong:#8593a3;--text:#16202b;--text-muted:#596677;--primary:#0b7a6c;--on-primary:#ffffff;--primary-soft:#dff2ee;--secondary:#1f2f48;--on-secondary:#ffffff;--accent:#f5a524;--on-accent:#2a1a00;--income:#137a43;--expense:#c0352f;--focus:#0b7a6c;--cat-naranja:#d65a0b;--cat-ambar:#9a6a00;--cat-rojo:#d63a3a;--cat-rosa:#c4307a;--cat-morado:#8a3fc4;--cat-azul:#1f6fd6;--cat-turquesa:#0a7f86;--cat-verde:#2f8a3a;--cat-marron:#7a5236;--sin-categoria:#66717f;--on-cat:#ffffff;--chart-in:#0b8a7a;--chart-out:#c2410c;--scrim:#16202b73;--shadow-card:0 1px 2px rgba(22, 32, 43, 0.04), 0 4px 16px rgba(22, 32, 43, 0.06);--shadow-raised:0 2px 4px rgba(22, 32, 43, 0.06), 0 12px 32px rgba(22, 32, 43, 0.10);--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:20px;--space-6:24px;--space-8:32px;--space-12:48px;--radius-sm:8px;--radius-md:12px;--radius-lg:16px;--radius-xl:24px;--radius-full:999px;--font-sans:Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;--text-display:700 28px/34px var(--font-sans);--text-title:600 20px/28px var(--font-sans);--text-subtitle:600 16px/24px var(--font-sans);--text-body:400 15px/22px var(--font-sans);--text-body-strong:600 15px/22px var(--font-sans);--text-small:400 13px/18px var(--font-sans);--text-label:500 13px/18px var(--font-sans);--text-overline:600 12px/16px var(--font-sans);--text-amount:600 15px/22px var(--font-sans);--text-amount-lg:700 34px/40px var(--font-sans);}}</style>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Histórico — vacío</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+<link rel="stylesheet" href="ds/gastos/tokens.css">
+<link rel="stylesheet" href="ds/gastos/components/bundle.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#0b7a6c}a:hover{color:#075e53}
+.t{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+.t a{color:var(--primary)}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.t a.g-btn--primary{color:var(--on-primary)}
+.t a.g-nav__link,.t a.g-tab,.t a.g-menu__item,.t a.g-nav__brand{color:inherit}
+.t a.g-nav__link{color:var(--text-muted)}
+.t a.g-nav__link[aria-current="page"]{color:var(--text)}
+.t a.g-tab[aria-current="page"]{color:var(--primary)}
+.dlg > .g-modal__head{border-radius:0}
+</style>
+</helmet>
+<div class="t" data-theme="{{ themeAttr }}" style="position: relative; background: var(--bg); color: var(--text); min-height: 100vh; font-size: 15px; line-height: 22px;">
+<header class="g-nav">
+<div class="g-nav__in">
+<a class="g-nav__brand" href="Main.dc.html"><span class="g-nav__mark" aria-hidden="true"></span>Gastos</a>
+<nav class="g-nav__links" aria-label="Principal">
+<a class="g-nav__link" href="Main.dc.html">Movimientos</a>
+<a class="g-nav__link" href="Resumen.dc.html">Resumen</a>
+<a class="g-nav__link" href="Categorias.dc.html">Categorías</a>
+<a class="g-nav__link" href="Historico.dc.html" aria-current="page">Histórico</a>
+</nav>
+<div class="g-nav__tools">
+<div class="g-seg g-seg--icons" role="group" aria-label="Tema">
+<sc-for list="{{ themeOpts }}" as="th" hint-placeholder-count="3">
+<button class="g-seg__opt" type="button" aria-pressed="{{ th.pressed }}" aria-label="{{ th.label }}" title="{{ th.label }}" onClick="{{ th.pick }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ th.icon }}"></path></svg></button>
+</sc-for>
+</div>
+<a class="g-btn g-btn--primary" href="Carga.dc.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M17 8l-5-5-5 5M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path></svg>Cargar extracto</a>
+<a class="g-btn g-btn--secondary g-btn--icon" href="Login.dc.html" aria-label="Cerrar sesión" title="Cerrar sesión" style="border-color: transparent; color: var(--text);"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 17l5-5-5-5M21 12H9M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path></svg></a>
+</div>
+</div>
+</header>
+<main style="max-width: 1440px; margin: 0 auto; padding: 32px; display: flex; flex-direction: column; gap: 24px; box-sizing: border-box;">
+<div><h1 style="margin: 0; font-size: 28px; line-height: 34px; font-weight: 700; letter-spacing: -0.02em;">Histórico de importaciones</h1>
+<p style="margin: 4px 0 0; color: var(--text-muted);">Los extractos que has cargado y qué pasó con sus movimientos. Solo consulta.</p></div>
+<sc-if value="{{ hasRows }}" hint-placeholder-val="{{ true }}">
+<section class="g-card g-card--flush" aria-labelledby="h-cap">
+<div style="overflow-x: auto;">
+<table style="width: 100%; border-collapse: collapse; font-size: 14px; line-height: 20px; min-width: 980px;">
+<caption id="h-cap" class="g-sr">Histórico de importaciones</caption>
+<thead><tr>
+<th scope="col" style="padding: 10px 16px; font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-muted); text-align: left; border-bottom: 1px solid var(--border); padding-left: 24px;">Fecha</th><th scope="col" style="padding: 10px 16px; font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-muted); text-align: left; border-bottom: 1px solid var(--border);">Fichero</th><th scope="col" style="padding: 10px 16px; font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-muted); text-align: left; border-bottom: 1px solid var(--border);">Periodo</th>
+<th scope="col" style="padding: 10px 16px; font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-muted); text-align: right; border-bottom: 1px solid var(--border);">Nuevos</th><th scope="col" style="padding: 10px 16px; font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-muted); text-align: right; border-bottom: 1px solid var(--border);">Categorizados automáticamente</th><th scope="col" style="padding: 10px 16px; font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-muted); text-align: right; border-bottom: 1px solid var(--border);">Duplicados</th><th scope="col" style="padding: 10px 16px; font-size: 12px; line-height: 16px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-muted); text-align: right; border-bottom: 1px solid var(--border); padding-right: 24px;">Pendientes ignorados</th>
+</tr></thead>
+<tbody>
+<sc-for list="{{ rows }}" as="r" hint-placeholder-count="5">
+<tr>
+<td class="num" style="padding: 14px 16px; border-bottom: 1px solid var(--border); padding-left: 24px;">{{ r.date }}</td>
+<td style="padding: 14px 16px; border-bottom: 1px solid var(--border);"><span style="display: inline-flex; align-items: center; gap: 8px;"><span style="color: var(--text-muted); display: flex;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M12 18v-6M9 15l3-3 3 3"></path></svg></span>{{ r.file }}</span></td>
+<td class="num" style="padding: 14px 16px; border-bottom: 1px solid var(--border); color: var(--text-muted);">{{ r.period }}</td>
+<td class="num" style="padding: 14px 16px; border-bottom: 1px solid var(--border); text-align: right; font-weight: 600;">{{ r.nuevos }}</td><td class="num" style="padding: 14px 16px; border-bottom: 1px solid var(--border); text-align: right; font-weight: 600;">{{ r.auto }}</td><td class="num" style="padding: 14px 16px; border-bottom: 1px solid var(--border); text-align: right; font-weight: 600;">{{ r.dup }}</td><td class="num" style="padding: 14px 16px; border-bottom: 1px solid var(--border); text-align: right; font-weight: 600; padding-right: 24px;">{{ r.pend }}</td>
+</tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+</section>
+<p style="margin: 0; font-size: 13px; line-height: 18px; color: var(--text-muted);">Los duplicados ya estaban cargados. Los pendientes son movimientos que el banco aún no había liquidado: no se importan y llegan en un extracto posterior.</p>
+</sc-if>
+<sc-if value="{{ noRows }}" hint-placeholder-val="{{ false }}">
+<section class="g-empty" aria-labelledby="he-title" style="">
+<span class="g-empty__icon" aria-hidden="true"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8M3 3v5h5M12 7v5l4 2"></path></svg></span>
+<h2 id="he-title" style="margin: 8px 0 0; font-size: 24px; line-height: 1.2; font-weight: 700; letter-spacing: -0.02em;">Aún no has importado ningún extracto</h2>
+<p style="margin: 0; max-width: 480px; color: var(--text-muted);">Cada vez que cargues el Excel de tu banco, aquí verás qué se importó y qué se descartó.</p>
+<a class="g-btn g-btn--primary" href="Carga.dc.html" style="margin-top: 8px;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M17 8l-5-5-5 5M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path></svg>Cargar extracto</a>
+</section>
+</sc-if>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme": {"editor": "enum", "options": ["claro", "oscuro"], "default": "claro"}, "estado": {"editor": "enum", "options": ["con datos", "vacío"], "default": "vacío"}, "$preview": {"width": 1440, "height": 900}}'>
+var THEME_ICONS = { claro: 'M8 12a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41', oscuro: 'M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401', sistema: 'M4 3h16a2 2 0 0 1 2 2v10a2 2 0 0 1 -2 2h-16a2 2 0 0 1 -2 -2v-10a2 2 0 0 1 2 -2zM8 21L16 21M12 17L12 21' };
+function themeVals(self, propTheme) {
+  var choice = self.state.themeChoice || 'sistema';
+  var base = propTheme === 'oscuro' ? 'dark' : 'light';
+  var masOn = self.state.mas !== undefined ? self.state.mas : !!self.props.mas;
+  var attr = choice === 'claro' ? 'light' : choice === 'oscuro' ? 'dark' : base;
+  return {
+    themeAttr: attr,
+    themeOpts: [['claro', 'Claro'], ['oscuro', 'Oscuro'], ['sistema', 'Sistema']].map(function (t) {
+      return { label: t[1], icon: THEME_ICONS[t[0]], pressed: choice === t[0] ? 'true' : 'false', pick: function () { self.setState({ themeChoice: t[0] }); } };
+    }),
+    masOpen: masOn, masExpanded: masOn ? 'true' : 'false',
+    toggleMas: function () { self.setState({ mas: !masOn }); }
+  };
+}
+function mkDd(self, id, opts, value, onPick) {
+  var open = self.state.dd === id;
+  var cur = opts.filter(function (o) { return o.key === value; })[0] || opts[0];
+  return {
+    open: open, expanded: open ? 'true' : 'false', chevron: open ? 'rotate(180deg)' : 'none',
+    label: cur.label, short: cur.short || cur.label, color: cur.color || 'transparent', icon: cur.icon || '', hasIcon: !!cur.icon, isNew: !!cur.isNew,
+    toggle: function () { self.setState({ dd: open ? null : id }); },
+    options: opts.map(function (o) {
+      var on = o.key === value;
+      return { label: o.label, hasIcon: !!o.icon, icon: o.icon || '', color: o.color || 'transparent', isNew: !!o.isNew,
+        sel: on ? 'true' : 'false', isSel: on, cls: on ? 'is-on' : '',
+        pick: function () { self.setState({ dd: null }); onPick(o.key); } };
+    })
+  };
+}
+var EUR = new Intl.NumberFormat('es-ES', { style: 'currency', currency: 'EUR', useGrouping: 'always' });
+function money(v) { return EUR.format(v).replace('-', '−'); }
+function signed(v) { return (v > 0 ? '+' : v < 0 ? '−' : '') + EUR.format(Math.abs(v)); }
+function ddmm(s) { var p = s.split('-'); return p[2] + '/' + p[1] + '/' + p[0]; }
+
+var DATA = [
+  { date: '25/11/2026', file: 'extracto_noviembre.xlsx', period: '18/11/2026 – 24/11/2026', nuevos: 16, auto: 13, dup: 3, pend: 2 },
+  { date: '18/11/2026', file: 'extracto_noviembre_1.xlsx', period: '01/11/2026 – 17/11/2026', nuevos: 31, auto: 28, dup: 0, pend: 1 },
+  { date: '02/11/2026', file: 'extracto_octubre.xlsx', period: '01/10/2026 – 31/10/2026', nuevos: 42, auto: 37, dup: 2, pend: 0 },
+  { date: '03/10/2026', file: 'extracto_septiembre.xlsx', period: '01/09/2026 – 30/09/2026', nuevos: 38, auto: 30, dup: 0, pend: 3 },
+  { date: '05/09/2026', file: 'extracto_agosto.xlsx', period: '01/08/2026 – 31/08/2026', nuevos: 45, auto: 33, dup: 4, pend: 0 }
+];
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = {}; }
+  renderVals() {
+    var self = this, P = this.props;
+    var rows = (P.estado ?? 'con datos') === 'vacío' ? [] : DATA;
+    return Object.assign(themeVals(self, P.theme ?? 'claro'), {
+      hasRows: rows.length > 0, noRows: rows.length === 0,
+      countLabel: rows.length + ' importaciones',
+      rows: rows.map(function (r) { return { date: r.date, file: r.file, period: r.period, nuevos: String(r.nuevos), auto: String(r.auto), dup: String(r.dup), pend: String(r.pend) }; })
+    });
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,112 @@
+<!doctype html>
+<meta charset="utf-8"><style data-dc-design-system-vars>@layer{:root{--bg:#f4f6f9;--surface:#ffffff;--surface-muted:#eef1f5;--border:#dde3ea;--border-strong:#8593a3;--text:#16202b;--text-muted:#596677;--primary:#0b7a6c;--on-primary:#ffffff;--primary-soft:#dff2ee;--secondary:#1f2f48;--on-secondary:#ffffff;--accent:#f5a524;--on-accent:#2a1a00;--income:#137a43;--expense:#c0352f;--focus:#0b7a6c;--cat-naranja:#d65a0b;--cat-ambar:#9a6a00;--cat-rojo:#d63a3a;--cat-rosa:#c4307a;--cat-morado:#8a3fc4;--cat-azul:#1f6fd6;--cat-turquesa:#0a7f86;--cat-verde:#2f8a3a;--cat-marron:#7a5236;--sin-categoria:#66717f;--on-cat:#ffffff;--chart-in:#0b8a7a;--chart-out:#c2410c;--scrim:#16202b73;--shadow-card:0 1px 2px rgba(22, 32, 43, 0.04), 0 4px 16px rgba(22, 32, 43, 0.06);--shadow-raised:0 2px 4px rgba(22, 32, 43, 0.06), 0 12px 32px rgba(22, 32, 43, 0.10);--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:20px;--space-6:24px;--space-8:32px;--space-12:48px;--radius-sm:8px;--radius-md:12px;--radius-lg:16px;--radius-xl:24px;--radius-full:999px;--font-sans:Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;--text-display:700 28px/34px var(--font-sans);--text-title:600 20px/28px var(--font-sans);--text-subtitle:600 16px/24px var(--font-sans);--text-body:400 15px/22px var(--font-sans);--text-body-strong:600 15px/22px var(--font-sans);--text-small:400 13px/18px var(--font-sans);--text-label:500 13px/18px var(--font-sans);--text-overline:600 12px/16px var(--font-sans);--text-amount:600 15px/22px var(--font-sans);--text-amount-lg:700 34px/40px var(--font-sans);}}</style>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Login — oscuro</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+<link rel="stylesheet" href="ds/gastos/tokens.css">
+<link rel="stylesheet" href="ds/gastos/components/bundle.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#0b7a6c}a:hover{color:#075e53}
+.t{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+.t a{color:var(--primary)}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.t a.g-btn--primary{color:var(--on-primary)}
+.t a.g-nav__link,.t a.g-tab,.t a.g-menu__item,.t a.g-nav__brand{color:inherit}
+.t a.g-nav__link{color:var(--text-muted)}
+.t a.g-nav__link[aria-current="page"]{color:var(--text)}
+.t a.g-tab[aria-current="page"]{color:var(--primary)}
+.dlg > .g-modal__head{border-radius:0}
+</style>
+</helmet>
+<div class="t" data-theme="{{ themeAttr }}" style="position: relative; background: var(--bg); color: var(--text); min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 48px 16px; box-sizing: border-box; font-size: 15px; line-height: 22px;">
+<main style="width: 100%; max-width: 420px;">
+<div style="display: flex; align-items: center; gap: 10px; justify-content: center; margin-bottom: 24px; font-size: 22px; line-height: 28px; font-weight: 700; letter-spacing: -0.02em;"><span class="g-nav__mark" aria-hidden="true"></span>Gastos</div>
+<form class="g-card" aria-labelledby="lg-title" onSubmit="{{ submit }}" style="padding: 40px; display: flex; flex-direction: column; gap: 20px;">
+<div>
+<h1 id="lg-title" style="margin: 0; font-size: 24px; line-height: 30px; font-weight: 700; letter-spacing: -0.02em;">Entra en tu cuenta</h1>
+<p style="margin: 4px 0 0; color: var(--text-muted); font-size: 15px;">Tus movimientos te esperan donde los dejaste.</p>
+</div>
+<sc-if value="{{ isError }}" hint-placeholder-val="{{ false }}">
+<div class="g-banner g-banner--error" role="alert">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0M12 8v5M12 16h.01"></path></svg>
+<span><strong>Usuario o contraseña incorrectos</strong><br><span style="color: var(--text-muted);">Revísalos e inténtalo de nuevo. Ojo con las mayúsculas.</span></span>
+</div>
+</sc-if>
+<label class="g-field {{ fieldCls }}">
+<span class="g-field__label">Usuario</span>
+<input class="g-input" type="text" autocomplete="username" value="{{ user }}" aria-invalid="{{ invalid }}" onChange="{{ onUser }}">
+</label>
+<label class="g-field {{ fieldCls }}">
+<span class="g-field__label">Contraseña</span>
+<input class="g-input" type="password" autocomplete="current-password" value="{{ pass }}" aria-invalid="{{ invalid }}" onChange="{{ onPass }}">
+</label>
+<button class="g-btn g-btn--primary" type="submit" onClick="{{ submit }}" style="width: 100%;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 11h14a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2zM7 11V7a5 5 0 0 1 10 0v4"></path></svg>Entrar</button>
+</form>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme": {"editor": "enum", "options": ["claro", "oscuro"], "default": "oscuro"}, "error": {"editor": "boolean", "default": false}, "$preview": {"width": 1440, "height": 900}}'>
+var THEME_ICONS = { claro: 'M8 12a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41', oscuro: 'M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401', sistema: 'M4 3h16a2 2 0 0 1 2 2v10a2 2 0 0 1 -2 2h-16a2 2 0 0 1 -2 -2v-10a2 2 0 0 1 2 -2zM8 21L16 21M12 17L12 21' };
+function themeVals(self, propTheme) {
+  var choice = self.state.themeChoice || 'sistema';
+  var base = propTheme === 'oscuro' ? 'dark' : 'light';
+  var masOn = self.state.mas !== undefined ? self.state.mas : !!self.props.mas;
+  var attr = choice === 'claro' ? 'light' : choice === 'oscuro' ? 'dark' : base;
+  return {
+    themeAttr: attr,
+    themeOpts: [['claro', 'Claro'], ['oscuro', 'Oscuro'], ['sistema', 'Sistema']].map(function (t) {
+      return { label: t[1], icon: THEME_ICONS[t[0]], pressed: choice === t[0] ? 'true' : 'false', pick: function () { self.setState({ themeChoice: t[0] }); } };
+    }),
+    masOpen: masOn, masExpanded: masOn ? 'true' : 'false',
+    toggleMas: function () { self.setState({ mas: !masOn }); }
+  };
+}
+function mkDd(self, id, opts, value, onPick) {
+  var open = self.state.dd === id;
+  var cur = opts.filter(function (o) { return o.key === value; })[0] || opts[0];
+  return {
+    open: open, expanded: open ? 'true' : 'false', chevron: open ? 'rotate(180deg)' : 'none',
+    label: cur.label, short: cur.short || cur.label, color: cur.color || 'transparent', icon: cur.icon || '', hasIcon: !!cur.icon, isNew: !!cur.isNew,
+    toggle: function () { self.setState({ dd: open ? null : id }); },
+    options: opts.map(function (o) {
+      var on = o.key === value;
+      return { label: o.label, hasIcon: !!o.icon, icon: o.icon || '', color: o.color || 'transparent', isNew: !!o.isNew,
+        sel: on ? 'true' : 'false', isSel: on, cls: on ? 'is-on' : '',
+        pick: function () { self.setState({ dd: null }); onPick(o.key); } };
+    })
+  };
+}
+var EUR = new Intl.NumberFormat('es-ES', { style: 'currency', currency: 'EUR', useGrouping: 'always' });
+function money(v) { return EUR.format(v).replace('-', '−'); }
+function signed(v) { return (v > 0 ? '+' : v < 0 ? '−' : '') + EUR.format(Math.abs(v)); }
+function ddmm(s) { var p = s.split('-'); return p[2] + '/' + p[1] + '/' + p[0]; }
+
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { user: undefined, pass: undefined, err: undefined }; }
+  renderVals() {
+    var self = this, st = this.state, P = this.props;
+    var err = st.err !== undefined ? st.err : !!(P.error ?? false);
+    return Object.assign(themeVals(self, P.theme ?? 'oscuro'), {
+      isError: err, fieldCls: err ? 'g-field--error' : '', invalid: err ? 'true' : 'false',
+      user: st.user !== undefined ? st.user : (err ? 'javier' : ''),
+      pass: st.pass !== undefined ? st.pass : (err ? 'contraseña' : ''),
+      onUser: function (e) { self.setState({ user: e.target.value }); },
+      onPass: function (e) { self.setState({ pass: e.target.value }); },
+      submit: function (e) { if (e && e.preventDefault) e.preventDefault(); self.setState({ err: true }); }
+    });
+  }
+}
+</script>
+</body>
+</html>

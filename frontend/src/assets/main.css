@@ -1,0 +1,4 @@
+/* tokens.css y componentes.css son copia sin cambios de docs/design/ (ver frontend/AGENTS.md). */
+@import './tokens.css';
+@import './componentes.css';
+@import './base.css';

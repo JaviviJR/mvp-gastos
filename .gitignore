@@ -1,0 +1,11 @@
+# Secretos y configuración local
+/.env
+.env*.local
+.env.local.php
+
+# Dependencias y artefactos
+vendor/
+node_modules/
+var/
+dist/
+.phpunit.cache/

@@ -1,0 +1,26 @@
+<!-- @dsCard group="Contenedores" height=300 subtitle="Saldo destacado, resumen por categoría y zona de carga" -->
+<div style="padding:24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px;background:var(--bg)">
+  <section class="g-card g-card--hero">
+    <div class="g-overline">Saldo a 24/11/2026</div>
+    <div class="g-amount-lg" style="margin:8px 0 16px">12.480,35 €</div>
+    <div style="display:flex;gap:24px;font-size:13px;line-height:18px">
+      <div><div style="opacity:.8">Ingresos</div><div class="g-num" style="font-weight:600">+2.150,00 €</div></div>
+      <div><div style="opacity:.8">Gastos</div><div class="g-num" style="font-weight:600">−1.234,56 €</div></div>
+    </div>
+  </section>
+  <section class="g-card">
+    <div class="g-card__head"><h3 class="g-card__title">Noviembre</h3><button class="g-btn g-btn--ghost g-btn--sm">Detalle</button></div>
+    <div id="bars" style="display:flex;flex-direction:column;gap:12px"></div>
+  </section>
+  <section class="g-card g-card--drop">
+    <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="var(--primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 18v-6M9 15l3-3 3 3"/></svg>
+    <h3 class="g-card__title" style="margin:8px 0 4px;font-size:16px;line-height:24px">Arrastra tu extracto</h3>
+    <p style="margin:0 0 16px;color:var(--text-muted);font-size:13px;line-height:18px">Excel (.xlsx) de tu banco · hasta 10 MB</p>
+    <button class="g-btn g-btn--primary g-btn--sm">Elegir fichero</button>
+  </section>
+</div>
+<script>
+const d=[["naranja","Supermercado",412.3],["morado","Hogar",650],["azul","Coche",98.45],["turquesa","Ocio",73.81]];
+const max=650,f=new Intl.NumberFormat("es-ES",{style:"currency",currency:"EUR",useGrouping:"always"});
+document.getElementById("bars").innerHTML=d.map(([k,n,v])=>`<div><div style="display:flex;justify-content:space-between;font-size:13px;line-height:18px;margin-bottom:4px"><span>${n}</span><span class="g-num" style="font-weight:600">${f.format(v)}</span></div><div style="height:8px;border-radius:999px;background:var(--surface-muted)"><div style="height:100%;width:${v/max*100}%;border-radius:999px;background:var(--cat-${k})"></div></div></div>`).join("");
+</script>

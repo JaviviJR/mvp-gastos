@@ -1,0 +1,635 @@
+{
+  "artboards": [
+    {
+      "file": "Main.dc.html",
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 2050,
+      "title": "Escritorio · claro",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "MainOscuro.dc.html",
+      "x": 1520,
+      "y": 0,
+      "w": 1440,
+      "h": 2050,
+      "title": "Escritorio · oscuro",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "Movil.dc.html",
+      "x": 0,
+      "y": 2170,
+      "w": 390,
+      "h": 844,
+      "title": "Móvil · claro",
+      "is_interactive": true,
+      "radius": 32
+    },
+    {
+      "file": "MovilOscuro.dc.html",
+      "x": 470,
+      "y": 2170,
+      "w": 390,
+      "h": 844,
+      "title": "Móvil · oscuro",
+      "is_interactive": true,
+      "radius": 32
+    },
+    {
+      "file": "Carga.dc.html",
+      "x": 0,
+      "y": 3400,
+      "w": 1440,
+      "h": 2050,
+      "title": "Modal carga · subir fichero",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "CargaError.dc.html",
+      "x": 1520,
+      "y": 3400,
+      "w": 1440,
+      "h": 2050,
+      "title": "Modal carga · error",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "CargaListo.dc.html",
+      "x": 4560,
+      "y": 3400,
+      "w": 1440,
+      "h": 2050,
+      "title": "Modal carga · listo",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "Detalle.dc.html",
+      "x": 0,
+      "y": 5836,
+      "w": 1440,
+      "h": 2050,
+      "title": "Detalle · claro",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "DetalleOscuro.dc.html",
+      "x": 1520,
+      "y": 5836,
+      "w": 1440,
+      "h": 2050,
+      "title": "Detalle · oscuro",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "MovilDetalle.dc.html",
+      "x": 940,
+      "y": 2170,
+      "w": 390,
+      "h": 844,
+      "title": "Móvil · detalle",
+      "is_interactive": true,
+      "radius": 32
+    },
+    {
+      "file": "MovilCarga.dc.html",
+      "x": 1410,
+      "y": 2170,
+      "w": 390,
+      "h": 844,
+      "title": "Móvil · cargar extracto",
+      "is_interactive": true,
+      "radius": 32
+    },
+    {
+      "file": "Vacio.dc.html",
+      "x": 0,
+      "y": 8272,
+      "w": 1440,
+      "h": 1100,
+      "title": "Primer uso · claro",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "VacioOscuro.dc.html",
+      "x": 1520,
+      "y": 8272,
+      "w": 1440,
+      "h": 1100,
+      "title": "Primer uso · oscuro",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "MovilVacio.dc.html",
+      "x": 3040,
+      "y": 8272,
+      "w": 390,
+      "h": 844,
+      "title": "Primer uso · móvil",
+      "is_interactive": true,
+      "radius": 32
+    },
+    {
+      "file": "Resumen.dc.html",
+      "x": 0,
+      "y": 9758,
+      "w": 1440,
+      "h": 1100,
+      "title": "Resumen · claro",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "ResumenOscuro.dc.html",
+      "x": 1520,
+      "y": 9758,
+      "w": 1440,
+      "h": 1100,
+      "title": "Resumen · oscuro",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "MovilResumen.dc.html",
+      "x": 3040,
+      "y": 9758,
+      "w": 390,
+      "h": 844,
+      "title": "Resumen · móvil",
+      "is_interactive": true,
+      "radius": 32
+    },
+    {
+      "file": "MovilResumenOscuro.dc.html",
+      "x": 3510,
+      "y": 9758,
+      "w": 390,
+      "h": 844,
+      "title": "Resumen · móvil oscuro",
+      "is_interactive": true,
+      "radius": 32
+    },
+    {
+      "file": "MovilCargaListo.dc.html",
+      "x": 1880,
+      "y": 2170,
+      "w": 390,
+      "h": 844,
+      "title": "Móvil · carga lista",
+      "is_interactive": true,
+      "radius": 32
+    },
+    {
+      "file": "FiltroPeriodo.dc.html",
+      "x": 0,
+      "y": 11244,
+      "w": 1440,
+      "h": 2050,
+      "title": "Filtro de periodo · personalizado",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "Importado.dc.html",
+      "x": 1520,
+      "y": 11244,
+      "w": 1440,
+      "h": 2050,
+      "title": "Aviso tras importar",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "MovilFiltros.dc.html",
+      "x": 3040,
+      "y": 11244,
+      "w": 390,
+      "h": 844,
+      "title": "Móvil · más filtros",
+      "is_interactive": true,
+      "radius": 32
+    },
+    {
+      "file": "MovilMas.dc.html",
+      "x": 3510,
+      "y": 11244,
+      "w": 390,
+      "h": 844,
+      "title": "Móvil · menú Más",
+      "is_interactive": true,
+      "radius": 32
+    },
+    {
+      "file": "DetalleSugerencia.dc.html",
+      "x": 0,
+      "y": 13680,
+      "w": 1440,
+      "h": 2050,
+      "title": "Panel · sugerencia",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "DetalleSugerenciaCargando.dc.html",
+      "x": 1520,
+      "y": 13680,
+      "w": 1440,
+      "h": 2050,
+      "title": "Panel · sugerencia cargando",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "DetalleSugerenciaError.dc.html",
+      "x": 3040,
+      "y": 13680,
+      "w": 1440,
+      "h": 2050,
+      "title": "Panel · sugerencia con error",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "Seleccion.dc.html",
+      "x": 4560,
+      "y": 13680,
+      "w": 1440,
+      "h": 2050,
+      "title": "Lista · modo selección",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "Sugerencias.dc.html",
+      "x": 0,
+      "y": 16116,
+      "w": 1440,
+      "h": 2050,
+      "title": "Revisar sugerencias · claro",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "SugerenciasOscuro.dc.html",
+      "x": 1520,
+      "y": 16116,
+      "w": 1440,
+      "h": 2050,
+      "title": "Revisar sugerencias · oscuro",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "SugerenciasCargando.dc.html",
+      "x": 3040,
+      "y": 16116,
+      "w": 1440,
+      "h": 2050,
+      "title": "Revisar sugerencias · cargando",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "SugerenciasError.dc.html",
+      "x": 4560,
+      "y": 16116,
+      "w": 1440,
+      "h": 2050,
+      "title": "Revisar sugerencias · error",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "MovilSeleccion.dc.html",
+      "x": 0,
+      "y": 18552,
+      "w": 390,
+      "h": 844,
+      "title": "Móvil · modo selección",
+      "is_interactive": true,
+      "radius": 32
+    },
+    {
+      "file": "MovilSugerencias.dc.html",
+      "x": 470,
+      "y": 18552,
+      "w": 390,
+      "h": 844,
+      "title": "Móvil · revisar sugerencias",
+      "is_interactive": true,
+      "radius": 32
+    },
+    {
+      "file": "MovilDetalleSugerencia.dc.html",
+      "x": 940,
+      "y": 18552,
+      "w": 390,
+      "h": 844,
+      "title": "Móvil · sugerencia en el detalle",
+      "is_interactive": true,
+      "radius": 32
+    },
+    {
+      "file": "Login.dc.html",
+      "x": 0,
+      "y": 19782,
+      "w": 1440,
+      "h": 900,
+      "title": "Login · claro",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "LoginOscuro.dc.html",
+      "x": 1520,
+      "y": 19782,
+      "w": 1440,
+      "h": 900,
+      "title": "Login · oscuro",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "LoginError.dc.html",
+      "x": 3040,
+      "y": 19782,
+      "w": 1440,
+      "h": 900,
+      "title": "Login · credenciales incorrectas",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "MovilLogin.dc.html",
+      "x": 4560,
+      "y": 19782,
+      "w": 390,
+      "h": 844,
+      "title": "Login · móvil",
+      "is_interactive": true,
+      "radius": 32
+    },
+    {
+      "file": "MovilLoginError.dc.html",
+      "x": 5030,
+      "y": 19782,
+      "w": 390,
+      "h": 844,
+      "title": "Login · móvil, error",
+      "is_interactive": true,
+      "radius": 32
+    },
+    {
+      "file": "Categorias.dc.html",
+      "x": 0,
+      "y": 21068,
+      "w": 1440,
+      "h": 1100,
+      "title": "Categorías · claro",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "CategoriasOscuro.dc.html",
+      "x": 1520,
+      "y": 21068,
+      "w": 1440,
+      "h": 1100,
+      "title": "Categorías · oscuro",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "CategoriasNueva.dc.html",
+      "x": 3040,
+      "y": 21068,
+      "w": 1440,
+      "h": 1100,
+      "title": "Categorías · nueva",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "CategoriasEditar.dc.html",
+      "x": 4560,
+      "y": 21068,
+      "w": 1440,
+      "h": 1100,
+      "title": "Categorías · editar",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "CategoriasBorrar.dc.html",
+      "x": 0,
+      "y": 22288,
+      "w": 1440,
+      "h": 1100,
+      "title": "Categorías · borrar",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "CategoriasVacio.dc.html",
+      "x": 1520,
+      "y": 22288,
+      "w": 1440,
+      "h": 900,
+      "title": "Categorías · vacío",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "MovilCategorias.dc.html",
+      "x": 3040,
+      "y": 22288,
+      "w": 390,
+      "h": 844,
+      "title": "Categorías · móvil",
+      "is_interactive": true,
+      "radius": 32
+    },
+    {
+      "file": "MovilCategoriasNueva.dc.html",
+      "x": 3510,
+      "y": 22288,
+      "w": 390,
+      "h": 844,
+      "title": "Categorías · móvil, nueva",
+      "is_interactive": true,
+      "radius": 32
+    },
+    {
+      "file": "MovilCategoriasBorrar.dc.html",
+      "x": 3980,
+      "y": 22288,
+      "w": 390,
+      "h": 844,
+      "title": "Categorías · móvil, borrar",
+      "is_interactive": true,
+      "radius": 32
+    },
+    {
+      "file": "Historico.dc.html",
+      "x": 0,
+      "y": 23774,
+      "w": 1440,
+      "h": 900,
+      "title": "Histórico · claro",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "HistoricoOscuro.dc.html",
+      "x": 1520,
+      "y": 23774,
+      "w": 1440,
+      "h": 900,
+      "title": "Histórico · oscuro",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "HistoricoVacio.dc.html",
+      "x": 3040,
+      "y": 23774,
+      "w": 1440,
+      "h": 900,
+      "title": "Histórico · vacío",
+      "expand": "fill",
+      "is_interactive": true
+    },
+    {
+      "file": "MovilHistorico.dc.html",
+      "x": 4560,
+      "y": 23774,
+      "w": 390,
+      "h": 844,
+      "title": "Histórico · móvil",
+      "is_interactive": true,
+      "radius": 32
+    }
+  ],
+  "annotations": [
+    {
+      "id": "carga",
+      "x": 0,
+      "y": 3134,
+      "w": 240,
+      "maxW": 5920,
+      "text": "Modal «Cargar extracto»",
+      "kind": "title1"
+    },
+    {
+      "id": "detalle",
+      "x": 0,
+      "y": 5570,
+      "w": 240,
+      "maxW": 2960,
+      "text": "Detalle del movimiento",
+      "kind": "title1"
+    },
+    {
+      "id": "vacio",
+      "x": 0,
+      "y": 8006,
+      "w": 240,
+      "maxW": 3430,
+      "text": "Primer uso",
+      "kind": "title1"
+    },
+    {
+      "id": "resumen",
+      "x": 0,
+      "y": 9492,
+      "w": 240,
+      "maxW": 3900,
+      "text": "Resumen",
+      "kind": "title1"
+    },
+    {
+      "id": "filtros",
+      "x": 0,
+      "y": 10978,
+      "w": 240,
+      "maxW": 3900,
+      "text": "Filtros, aviso de importación y menú Más",
+      "kind": "title1"
+    },
+    {
+      "id": "ia",
+      "x": 0,
+      "y": 13414,
+      "w": 240,
+      "maxW": 6000,
+      "text": "Sugerencias con IA · panel y modo selección",
+      "kind": "title1"
+    },
+    {
+      "id": "ia2",
+      "x": 0,
+      "y": 15850,
+      "w": 240,
+      "maxW": 6000,
+      "text": "Sugerencias con IA · revisión de varias",
+      "kind": "title1"
+    },
+    {
+      "id": "ia3",
+      "x": 0,
+      "y": 18286,
+      "w": 240,
+      "maxW": 1330,
+      "text": "Sugerencias con IA · móvil",
+      "kind": "title1"
+    },
+    {
+      "id": "login",
+      "x": 0,
+      "y": 19516,
+      "w": 240,
+      "maxW": 5420,
+      "text": "Login",
+      "kind": "title1"
+    },
+    {
+      "id": "categorias",
+      "x": 0,
+      "y": 20802,
+      "w": 240,
+      "maxW": 6000,
+      "text": "Categorías",
+      "kind": "title1"
+    },
+    {
+      "id": "historico",
+      "x": 0,
+      "y": 23508,
+      "w": 240,
+      "maxW": 4950,
+      "text": "Histórico de importaciones",
+      "kind": "title1"
+    },
+    {
+      "id": "chartjs",
+      "x": 3980,
+      "y": 9758,
+      "w": 320,
+      "text": "El gráfico de ingresos y gastos se dibujará con Chart.js. Aquí es una maqueta HTML que sigue sus reglas (Charts): colores chart-in y chart-out, extremos de 4px, una escala, leyenda arriba, tooltip con ahorro y «Ver como tabla»."
+    }
+  ],
+  "launch": {
+    "view": "canvas"
+  }
+}

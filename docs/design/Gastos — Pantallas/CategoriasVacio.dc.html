@@ -1,0 +1,237 @@
+<!doctype html>
+<meta charset="utf-8"><style data-dc-design-system-vars>@layer{:root{--bg:#f4f6f9;--surface:#ffffff;--surface-muted:#eef1f5;--border:#dde3ea;--border-strong:#8593a3;--text:#16202b;--text-muted:#596677;--primary:#0b7a6c;--on-primary:#ffffff;--primary-soft:#dff2ee;--secondary:#1f2f48;--on-secondary:#ffffff;--accent:#f5a524;--on-accent:#2a1a00;--income:#137a43;--expense:#c0352f;--focus:#0b7a6c;--cat-naranja:#d65a0b;--cat-ambar:#9a6a00;--cat-rojo:#d63a3a;--cat-rosa:#c4307a;--cat-morado:#8a3fc4;--cat-azul:#1f6fd6;--cat-turquesa:#0a7f86;--cat-verde:#2f8a3a;--cat-marron:#7a5236;--sin-categoria:#66717f;--on-cat:#ffffff;--chart-in:#0b8a7a;--chart-out:#c2410c;--scrim:#16202b73;--shadow-card:0 1px 2px rgba(22, 32, 43, 0.04), 0 4px 16px rgba(22, 32, 43, 0.06);--shadow-raised:0 2px 4px rgba(22, 32, 43, 0.06), 0 12px 32px rgba(22, 32, 43, 0.10);--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:20px;--space-6:24px;--space-8:32px;--space-12:48px;--radius-sm:8px;--radius-md:12px;--radius-lg:16px;--radius-xl:24px;--radius-full:999px;--font-sans:Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;--text-display:700 28px/34px var(--font-sans);--text-title:600 20px/28px var(--font-sans);--text-subtitle:600 16px/24px var(--font-sans);--text-body:400 15px/22px var(--font-sans);--text-body-strong:600 15px/22px var(--font-sans);--text-small:400 13px/18px var(--font-sans);--text-label:500 13px/18px var(--font-sans);--text-overline:600 12px/16px var(--font-sans);--text-amount:600 15px/22px var(--font-sans);--text-amount-lg:700 34px/40px var(--font-sans);}}</style>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Categorías — vacío</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+<link rel="stylesheet" href="ds/gastos/tokens.css">
+<link rel="stylesheet" href="ds/gastos/components/bundle.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#0b7a6c}a:hover{color:#075e53}
+.t{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+.t a{color:var(--primary)}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.t a.g-btn--primary{color:var(--on-primary)}
+.t a.g-nav__link,.t a.g-tab,.t a.g-menu__item,.t a.g-nav__brand{color:inherit}
+.t a.g-nav__link{color:var(--text-muted)}
+.t a.g-nav__link[aria-current="page"]{color:var(--text)}
+.t a.g-tab[aria-current="page"]{color:var(--primary)}
+.dlg > .g-modal__head{border-radius:0}
+</style>
+</helmet>
+<div class="t" data-theme="{{ themeAttr }}" style="position: relative; background: var(--bg); color: var(--text); min-height: 100vh; font-size: 15px; line-height: 22px;">
+<header class="g-nav">
+<div class="g-nav__in">
+<a class="g-nav__brand" href="Main.dc.html"><span class="g-nav__mark" aria-hidden="true"></span>Gastos</a>
+<nav class="g-nav__links" aria-label="Principal">
+<a class="g-nav__link" href="Main.dc.html">Movimientos</a>
+<a class="g-nav__link" href="Resumen.dc.html">Resumen</a>
+<a class="g-nav__link" href="Categorias.dc.html" aria-current="page">Categorías</a>
+<a class="g-nav__link" href="Historico.dc.html">Histórico</a>
+</nav>
+<div class="g-nav__tools">
+<div class="g-seg g-seg--icons" role="group" aria-label="Tema">
+<sc-for list="{{ themeOpts }}" as="th" hint-placeholder-count="3">
+<button class="g-seg__opt" type="button" aria-pressed="{{ th.pressed }}" aria-label="{{ th.label }}" title="{{ th.label }}" onClick="{{ th.pick }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ th.icon }}"></path></svg></button>
+</sc-for>
+</div>
+<a class="g-btn g-btn--primary" href="Carga.dc.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M17 8l-5-5-5 5M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path></svg>Cargar extracto</a>
+<a class="g-btn g-btn--secondary g-btn--icon" href="Login.dc.html" aria-label="Cerrar sesión" title="Cerrar sesión" style="border-color: transparent; color: var(--text);"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 17l5-5-5-5M21 12H9M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path></svg></a>
+</div>
+</div>
+</header>
+<main style="max-width: 960px; margin: 0 auto; padding: 32px; display: flex; flex-direction: column; gap: 24px;">
+<div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap;">
+<div><h1 style="margin: 0; font-size: 28px; line-height: 34px; font-weight: 700; letter-spacing: -0.02em;">Categorías</h1>
+<p style="margin: 4px 0 0; color: var(--text-muted);">Crea las tuyas, con el color y el icono que quieras.</p></div>
+<sc-if value="{{ hasCats }}" hint-placeholder-val="{{ true }}"><button class="g-btn g-btn--secondary" type="button" onClick="{{ openCreate }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5v14"></path></svg>Nueva categoría</button></sc-if>
+</div>
+<sc-if value="{{ hasCats }}" hint-placeholder-val="{{ true }}">
+<section class="g-card g-card--flush" aria-label="Lista de categorías">
+<div class="g-listbar"><span>{{ countLabel }}</span></div>
+<ul class="g-list">
+<sc-for list="{{ cats }}" as="c" hint-placeholder-count="8">
+<li class="g-row" style="grid-template-columns: 40px minmax(0, 1fr) auto; padding: 12px 16px 12px 24px;">
+<span class="g-row__icon" style="background: {{ c.color }};"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ c.icon }}"></path></svg></span>
+<span class="g-row__main"><span class="g-row__concept" style="display: block; font-weight: 500;">{{ c.name }}</span><span class="g-row__meta" style="display: block;">{{ c.meta }}</span></span>
+<span style="display: flex; gap: 4px;">
+<button class="g-btn g-btn--ghost g-btn--sm" type="button" aria-label="{{ c.editLabel }}" title="{{ c.editLabel }}" onClick="{{ c.edit }}" style=""><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497zM15 5l4 4"></path></svg>Editar</button>
+<button class="g-btn g-btn--ghost g-btn--sm" type="button" aria-label="{{ c.delLabel }}" title="{{ c.delLabel }}" onClick="{{ c.del }}" style=""><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 11v6M14 11v6M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>Borrar</button>
+</span>
+</li>
+</sc-for>
+<li class="g-row" style="grid-template-columns: 40px minmax(0, 1fr) auto; padding: 12px 24px; background: var(--surface-muted);">
+<span class="g-row__icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 9.5a3 2.5 0 016 0c0 2-2 2-3 3.5M12 17h.01"></path></svg></span>
+<span class="g-row__main"><span class="g-row__concept" style="display: block; font-weight: 500;">Sin categoría</span><span class="g-row__meta" style="display: block;">{{ uncatMeta }} · gris reservado, no se puede editar</span></span>
+<span></span>
+</li>
+</ul>
+</section>
+</sc-if>
+<sc-if value="{{ noCats }}" hint-placeholder-val="{{ false }}">
+<section class="g-empty" aria-labelledby="ce-title" style="">
+<span class="g-empty__icon" aria-hidden="true"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.172 2a2 2 0 0 1 1.414.586l6.71 6.71a2.4 2.4 0 0 1 0 3.408l-4.592 4.592a2.4 2.4 0 0 1-3.408 0l-6.71-6.71A2 2 0 0 1 6 9.172V3a1 1 0 0 1 1-1zM2 7v6.172a2 2 0 0 0 .586 1.414l6.71 6.71a2.4 2.4 0 0 0 3.191.193M10 6.5a0.5 0.5 0 1 0 1 0a0.5 0.5 0 1 0 -1 0"></path></svg></span>
+<h2 id="ce-title" style="margin: 8px 0 0; font-size: 24px; line-height: 1.2; font-weight: 700; letter-spacing: -0.02em;">Crea tu primera categoría</h2>
+<p style="margin: 0; max-width: 480px; color: var(--text-muted);">Las categorías te ayudan a ver en qué se va tu dinero. Elige un nombre, un color y un icono.</p>
+<button class="g-btn g-btn--primary" type="button" onClick="{{ openCreate }}" style="margin-top: 8px;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5v14"></path></svg>Nueva categoría</button>
+</section>
+</sc-if>
+</main>
+<sc-if value="{{ formOpen }}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; z-index: 40; background: var(--scrim); display: flex; justify-content: center; align-items: flex-start; padding: 72px 16px;">
+<div class="dlg" role="dialog" aria-modal="true" aria-labelledby="cf-title" style="width: 100%; max-width: 640px; background: var(--bg); border-radius: 24px; box-shadow: var(--shadow-raised); overflow: hidden;">
+<div class="g-modal__head">
+<div><h2 id="cf-title" style="margin: 0; font-size: 20px; line-height: 28px; font-weight: 600;">{{ formTitle }}</h2><p style="margin: 2px 0 0; font-size: 13px; line-height: 18px; color: var(--text-muted);">{{ formHint }}</p></div>
+<button class="g-btn g-btn--icon" type="button" aria-label="Cerrar" onClick="{{ close }}" style="width: 40px; min-height: 40px; background: var(--surface-muted); color: var(--text); flex: none;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg></button>
+</div>
+<div class="g-modal__body" style="">
+<div style="display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-radius: 12px; background: var(--surface);">
+<span aria-hidden="true" style="width: 40px; height: 40px; flex: none; border-radius: 999px; background: {{ draftColor }}; color: var(--on-cat); display: grid; place-items: center;"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="{{ draftIcon }}"></path></svg></span>
+<span style="font-weight: 600;">{{ draftPreview }}</span>
+<span style="margin-left: auto; font-size: 13px; color: var(--text-muted);">Vista previa</span>
+</div>
+<label class="g-field"><span class="g-field__label">Nombre</span><input class="g-input" type="text" placeholder="Por ejemplo: Restaurantes" value="{{ draftName }}" onChange="{{ onName }}"></label>
+<fieldset class="g-swatches" role="radiogroup" aria-labelledby="cf-color">
+<legend id="cf-color" style="width: 100%; margin-bottom: 8px; font-size: 13px; line-height: 18px; font-weight: 500; color: var(--text-muted);">Color</legend>
+<sc-for list="{{ swatches }}" as="sw" hint-placeholder-count="9">
+<button class="g-swatch" type="button" role="radio" aria-checked="{{ sw.checked }}" aria-label="{{ sw.label }}" title="{{ sw.label }}" onClick="{{ sw.pick }}" style="background: {{ sw.color }};"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></button>
+</sc-for>
+</fieldset>
+<fieldset class="g-icons" role="radiogroup" aria-labelledby="cf-icon" style="--c: {{ draftColor }};">
+<legend id="cf-icon" style="margin-bottom: 8px; font-size: 13px; line-height: 18px; font-weight: 500; color: var(--text-muted);">Icono</legend>
+<sc-for list="{{ icons }}" as="ic" hint-placeholder-count="30">
+<button class="g-icon-opt" type="button" role="radio" aria-checked="{{ ic.checked }}" aria-label="{{ ic.label }}" title="{{ ic.label }}" onClick="{{ ic.pick }}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ ic.icon }}"></path></svg></button>
+</sc-for>
+</fieldset>
+<div style="display: flex; justify-content: flex-end; gap: 12px;">
+<button class="g-btn g-btn--secondary" type="button" onClick="{{ close }}">Cancelar</button>
+<button class="g-btn g-btn--primary" type="button" onClick="{{ submit }}">{{ submitLabel }}</button>
+</div>
+</div>
+</div>
+</div>
+</sc-if>
+<sc-if value="{{ delOpen }}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; z-index: 40; background: var(--scrim); display: flex; justify-content: center; align-items: flex-start; padding: 72px 16px;">
+<div class="dlg" role="alertdialog" aria-modal="true" aria-labelledby="cd-title" style="width: 100%; max-width: 440px; background: var(--bg); border-radius: 24px; box-shadow: var(--shadow-raised); overflow: hidden;">
+<div class="g-modal__head" style="border-bottom: 0; padding-bottom: 8px;">
+<div><h2 id="cd-title" style="margin: 0; font-size: 20px; line-height: 28px; font-weight: 600;">{{ delTitle }}</h2><p style="margin: 4px 0 0; font-size: 15px; line-height: 22px; color: var(--text-muted);">{{ delText }}</p></div>
+</div>
+<div style="display: flex; justify-content: flex-end; gap: 12px; padding: 16px 24px 24px; background: var(--surface);">
+<button class="g-btn g-btn--secondary" type="button" onClick="{{ close }}">Cancelar</button>
+<button class="g-btn g-btn--primary" type="button" onClick="{{ confirmDel }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 11v6M14 11v6M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path></svg>Borrar categoría</button>
+</div>
+</div>
+</div>
+</sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme": {"editor": "enum", "options": ["claro", "oscuro"], "default": "claro"}, "modal": {"editor": "enum", "options": ["cerrado", "crear", "editar", "borrar"], "default": "cerrado"}, "estado": {"editor": "enum", "options": ["con datos", "vacío"], "default": "vacío"}, "$preview": {"width": 1440, "height": 900}}'>
+var THEME_ICONS = { claro: 'M8 12a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41', oscuro: 'M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401', sistema: 'M4 3h16a2 2 0 0 1 2 2v10a2 2 0 0 1 -2 2h-16a2 2 0 0 1 -2 -2v-10a2 2 0 0 1 2 -2zM8 21L16 21M12 17L12 21' };
+function themeVals(self, propTheme) {
+  var choice = self.state.themeChoice || 'sistema';
+  var base = propTheme === 'oscuro' ? 'dark' : 'light';
+  var masOn = self.state.mas !== undefined ? self.state.mas : !!self.props.mas;
+  var attr = choice === 'claro' ? 'light' : choice === 'oscuro' ? 'dark' : base;
+  return {
+    themeAttr: attr,
+    themeOpts: [['claro', 'Claro'], ['oscuro', 'Oscuro'], ['sistema', 'Sistema']].map(function (t) {
+      return { label: t[1], icon: THEME_ICONS[t[0]], pressed: choice === t[0] ? 'true' : 'false', pick: function () { self.setState({ themeChoice: t[0] }); } };
+    }),
+    masOpen: masOn, masExpanded: masOn ? 'true' : 'false',
+    toggleMas: function () { self.setState({ mas: !masOn }); }
+  };
+}
+function mkDd(self, id, opts, value, onPick) {
+  var open = self.state.dd === id;
+  var cur = opts.filter(function (o) { return o.key === value; })[0] || opts[0];
+  return {
+    open: open, expanded: open ? 'true' : 'false', chevron: open ? 'rotate(180deg)' : 'none',
+    label: cur.label, short: cur.short || cur.label, color: cur.color || 'transparent', icon: cur.icon || '', hasIcon: !!cur.icon, isNew: !!cur.isNew,
+    toggle: function () { self.setState({ dd: open ? null : id }); },
+    options: opts.map(function (o) {
+      var on = o.key === value;
+      return { label: o.label, hasIcon: !!o.icon, icon: o.icon || '', color: o.color || 'transparent', isNew: !!o.isNew,
+        sel: on ? 'true' : 'false', isSel: on, cls: on ? 'is-on' : '',
+        pick: function () { self.setState({ dd: null }); onPick(o.key); } };
+    })
+  };
+}
+var EUR = new Intl.NumberFormat('es-ES', { style: 'currency', currency: 'EUR', useGrouping: 'always' });
+function money(v) { return EUR.format(v).replace('-', '−'); }
+function signed(v) { return (v > 0 ? '+' : v < 0 ? '−' : '') + EUR.format(Math.abs(v)); }
+function ddmm(s) { var p = s.split('-'); return p[2] + '/' + p[1] + '/' + p[0]; }
+
+var ICONS = {"shopping-cart": "M2.05 2.05l1.099-.028a1 1 0 0 1 1.008.815l2.69 14.347A1 1 0 0 0 7.83 18H18M4.563 5h16.435a1 1 0 0 1 .981 1.204l-1.026 6.226A2 2 0 0 1 18.962 14H6.25M16 20a2 2 0 1 0 4 0a2 2 0 1 0 -4 0M6 20a2 2 0 1 0 4 0a2 2 0 1 0 -4 0", "utensils": "M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2M7 2v20M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7", "coffee": "M10 2v2M14 2v2M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1M6 2v2", "car": "M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2M5 17a2 2 0 1 0 4 0a2 2 0 1 0 -4 0M9 17h6M15 17a2 2 0 1 0 4 0a2 2 0 1 0 -4 0", "fuel": "M14 13h2a2 2 0 0 1 2 2v2a2 2 0 0 0 4 0v-6.998a2 2 0 0 0-.59-1.42L18 5M14 21V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v16M2 21h13M3 9h11", "bus": "M8 6v6M15 6v6M2 12h19.6M18 18h3s.5-1.7.8-2.8c.1-.4.2-.8.2-1.2 0-.4-.1-.8-.2-1.2l-1.4-5C20.1 6.8 19.1 6 18 6H4a2 2 0 0 0-2 2v10h3M5 18a2 2 0 1 0 4 0a2 2 0 1 0 -4 0M9 18h5M14 18a2 2 0 1 0 4 0a2 2 0 1 0 -4 0", "plane": "M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z", "house": "M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z", "zap": "M15.914 4a1.5 1.5 0 00-2.474-1.561l-9 9A1.5 1.5 0 005.5 14h4.002a.5.5 0 01.471.666L8.086 20a1.5 1.5 0 002.475 1.56l9-9A1.5 1.5 0 0018.5 10h-3.997a.5.5 0 01-.472-.667z", "droplet": "M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z", "wifi": "M12 20h.01M2 8.82a15 15 0 0 1 20 0M5 12.859a10 10 0 0 1 14 0M8.5 16.429a5 5 0 0 1 7 0", "smartphone": "M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2v-16a2 2 0 0 1 2 -2zM12 18h.01", "receipt": "M12 17V7M16 8h-6a2 2 0 0 0 0 4h4a2 2 0 0 1 0 4H8M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z", "repeat": "M17 2l4 4-4 4M3 11v-1a4 4 0 0 1 4-4h14M7 22l-4-4 4-4M21 13v1a4 4 0 0 1-4 4H3", "shirt": "M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z", "shopping-bag": "M16 10a4 4 0 0 1-8 0M3.103 6.034h17.794M3.4 5.467a2 2 0 0 0-.4 1.2V20a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6.667a2 2 0 0 0-.4-1.2l-2-2.667A2 2 0 0 0 17 2H7a2 2 0 0 0-1.6.8z", "heart-pulse": "M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5M3.22 13H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27", "pill": "M10.5 20.5l10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7ZM8.5 8.5l7 7", "dumbbell": "M17.596 12.768a2 2 0 1 0 2.829-2.829l-1.768-1.767a2 2 0 0 0 2.828-2.829l-2.828-2.828a2 2 0 0 0-2.829 2.828l-1.767-1.768a2 2 0 1 0-2.829 2.829zM2.5 21.5l1.4-1.4M20.1 3.9l1.4-1.4M5.343 21.485a2 2 0 1 0 2.829-2.828l1.767 1.768a2 2 0 1 0 2.829-2.829l-6.364-6.364a2 2 0 1 0-2.829 2.829l1.768 1.767a2 2 0 0 0-2.828 2.829zM9.6 14.4l4.8-4.8", "graduation-cap": "M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0zM22 10v6M6 12.5V16a6 3 0 0 0 12 0v-3.5", "baby": "M10 16c.5.3 1.2.5 2 .5s1.5-.2 2-.5M15 12h.01M19.38 6.813A9 9 0 0 1 20.8 10.2a2 2 0 0 1 0 3.6 9 9 0 0 1-17.6 0 2 2 0 0 1 0-3.6A9 9 0 0 1 12 3c2 0 3.5 1.1 3.5 2.5s-.9 2.5-2 2.5c-.8 0-1.5-.4-1.5-1M9 12h.01", "paw-print": "M9 4a2 2 0 1 0 4 0a2 2 0 1 0 -4 0M16 8a2 2 0 1 0 4 0a2 2 0 1 0 -4 0M18 16a2 2 0 1 0 4 0a2 2 0 1 0 -4 0M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045Q6.52 17.48 4.46 16.84A3.5 3.5 0 0 1 5.5 10Z", "gift": "M12 7v14M20 11v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8M7.5 7a1 1 0 0 1 0-5A4.8 8 0 0 1 12 7a4.8 8 0 0 1 4.5-5 1 1 0 0 1 0 5M4 7h16a1 1 0 0 1 1 1v2a1 1 0 0 1 -1 1h-16a1 1 0 0 1 -1 -1v-2a1 1 0 0 1 1 -1z", "clapperboard": "M12.296 3.464l3.02 3.956M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3zM3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM6.18 5.276l3.1 3.899", "gamepad-2": "M6 11L10 11M8 9L8 13M15 12L15.01 12M18 10L18.01 10M17.32 5H6.68a4 4 0 0 0-3.978 3.59c-.006.052-.01.101-.017.152C2.604 9.416 2 14.456 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.414-1.414A2 2 0 0 1 9.828 16h4.344a2 2 0 0 1 1.414.586L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.545-.604-6.584-.685-7.258-.007-.05-.011-.1-.017-.151A4 4 0 0 0 17.32 5z", "briefcase": "M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16M4 6h16a2 2 0 0 1 2 2v10a2 2 0 0 1 -2 2h-16a2 2 0 0 1 -2 -2v-10a2 2 0 0 1 2 -2z", "piggy-bank": "M11 17h3v2a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1v-3a3.16 3.16 0 0 0 2-2h1a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1h-1a5 5 0 0 0-2-4V3a4 4 0 0 0-3.2 1.6l-.3.4H11a6 6 0 0 0-6 6v1a5 5 0 0 0 2 4v3a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1zM16 10h.01M2 8v1a2 2 0 0 0 2 2h1", "landmark": "M10 18v-7M11.119 2.205a2 2 0 0 1 1.762 0l7.84 3.846A.5.5 0 0 1 20.5 7h-17a.5.5 0 0 1-.22-.949zM14 18v-7M18 18v-7M3 22h18M6 18v-7", "banknote": "M4 6h16a2 2 0 0 1 2 2v8a2 2 0 0 1 -2 2h-16a2 2 0 0 1 -2 -2v-8a2 2 0 0 1 2 -2zM10 12a2 2 0 1 0 4 0a2 2 0 1 0 -4 0M6 12h.01M18 12h.01", "wrench": "M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z"};
+var LABELS = {"shopping-cart": "Supermercado", "utensils": "Restaurantes", "coffee": "Cafeterías", "car": "Coche", "fuel": "Gasolina", "bus": "Transporte público", "plane": "Viajes", "house": "Hogar", "zap": "Luz", "droplet": "Agua", "wifi": "Internet", "smartphone": "Móvil", "receipt": "Recibos", "repeat": "Suscripciones", "shirt": "Ropa", "shopping-bag": "Compras", "heart-pulse": "Salud", "pill": "Farmacia", "dumbbell": "Deporte", "graduation-cap": "Formación", "baby": "Hijos", "paw-print": "Mascotas", "gift": "Regalos", "clapperboard": "Ocio", "gamepad-2": "Juegos", "briefcase": "Nómina", "piggy-bank": "Ahorro", "landmark": "Banco e impuestos", "banknote": "Efectivo", "wrench": "Reparaciones"};
+var PALETTE = [["naranja", "Naranja"], ["ambar", "Ámbar"], ["rojo", "Rojo"], ["rosa", "Rosa"], ["morado", "Morado"], ["azul", "Azul"], ["turquesa", "Turquesa"], ["verde", "Verde"], ["marron", "Marrón"]];
+var HELP = "M9 9.5a3 2.5 0 016 0c0 2-2 2-3 3.5M12 17h.01";
+var START = [
+  { id: 1, n: 'Supermercado', c: 'naranja', i: 'shopping-cart', count: 42 },
+  { id: 2, n: 'Recibos', c: 'ambar', i: 'receipt', count: 18 },
+  { id: 3, n: 'Compras', c: 'rosa', i: 'shopping-bag', count: 15 },
+  { id: 4, n: 'Hogar', c: 'morado', i: 'house', count: 9 },
+  { id: 5, n: 'Transporte', c: 'azul', i: 'car', count: 21 },
+  { id: 6, n: 'Ingresos', c: 'turquesa', i: 'banknote', count: 8 },
+  { id: 7, n: 'Salud', c: 'verde', i: 'heart-pulse', count: 11 },
+  { id: 8, n: 'Ocio', c: 'marron', i: 'clapperboard', count: 12 }
+];
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { cats: undefined, modal: undefined, edit: undefined, draft: null }; }
+  renderVals() {
+    var self = this, st = this.state, P = this.props;
+    var cats = st.cats || ((P.estado ?? 'con datos') === 'vacío' ? [] : START);
+    var modal = st.modal !== undefined ? st.modal : (P.modal ?? 'cerrado');
+    var editId = st.edit !== undefined ? st.edit : (modal === 'editar' || modal === 'borrar' ? 8 : null);
+    var editing = cats.filter(function (c) { return c.id === editId; })[0];
+    var used = {}; cats.forEach(function (c) { used[c.c] = (used[c.c] || 0) + 1; });
+    var freeColor = PALETTE.slice().sort(function (a, b) { return (used[a[0]] || 0) - (used[b[0]] || 0); })[0][0];
+    var draft = st.draft || (modal === 'editar' && editing ? { n: editing.n, c: editing.c, i: editing.i } : modal === 'crear' ? { n: (P.modal ?? '') === 'crear' && !st.modal ? 'Restaurantes' : '', c: (P.modal ?? '') === 'crear' && !st.modal ? 'rojo' : freeColor, i: (P.modal ?? '') === 'crear' && !st.modal ? 'utensils' : 'shopping-bag' } : { n: '', c: freeColor, i: 'shopping-bag' });
+    var setDraft = function (patch) { self.setState({ draft: Object.assign({}, draft, patch) }); };
+    var close = function () { self.setState({ modal: 'cerrado', edit: null, draft: null }); };
+    return Object.assign(themeVals(self, P.theme ?? 'claro'), {
+      hasCats: cats.length > 0, noCats: cats.length === 0,
+      countLabel: cats.length === 1 ? '1 categoría' : cats.length + ' categorías',
+      cats: cats.map(function (c) {
+        return { name: c.n, color: 'var(--cat-' + c.c + ')', icon: ICONS[c.i], meta: c.count === 1 ? '1 movimiento' : c.count + ' movimientos',
+          editLabel: 'Editar «' + c.n + '»', delLabel: 'Borrar «' + c.n + '»',
+          edit: function () { self.setState({ modal: 'editar', edit: c.id, draft: { n: c.n, c: c.c, i: c.i } }); },
+          del: function () { self.setState({ modal: 'borrar', edit: c.id }); } };
+      }),
+      uncatMeta: '4 movimientos',
+      openCreate: function () { self.setState({ modal: 'crear', edit: null, draft: { n: '', c: freeColor, i: 'shopping-bag' } }); },
+      formOpen: modal === 'crear' || modal === 'editar', delOpen: modal === 'borrar' && !!editing,
+      formTitle: modal === 'editar' ? 'Editar categoría' : 'Nueva categoría',
+      formHint: modal === 'editar' ? 'Cambia el nombre, el color o el icono. Se aplica a todos sus movimientos.' : 'Elige un nombre, un color y un icono.',
+      submitLabel: modal === 'editar' ? 'Guardar cambios' : 'Crear categoría',
+      draftName: draft.n, draftColor: 'var(--cat-' + draft.c + ')', draftIcon: ICONS[draft.i], draftPreview: draft.n || 'Nombre de la categoría',
+      onName: function (e) { setDraft({ n: e.target.value }); },
+      swatches: PALETTE.map(function (p) { var on = p[0] === draft.c; return { label: p[1], color: 'var(--cat-' + p[0] + ')', checked: on ? 'true' : 'false', pick: function () { setDraft({ c: p[0] }); } }; }),
+      icons: Object.keys(LABELS).map(function (k) { var on = k === draft.i; return { label: LABELS[k], icon: ICONS[k], checked: on ? 'true' : 'false', pick: function () { setDraft({ i: k }); } }; }),
+      submit: function () {
+        if (!draft.n.trim()) return;
+        var list = cats.slice();
+        if (modal === 'editar') list = list.map(function (c) { return c.id === editId ? Object.assign({}, c, { n: draft.n.trim(), c: draft.c, i: draft.i }) : c; });
+        else list.push({ id: Date.now(), n: draft.n.trim(), c: draft.c, i: draft.i, count: 0 });
+        self.setState({ cats: list, modal: 'cerrado', edit: null, draft: null });
+      },
+      close: close,
+      delTitle: editing ? '¿Borrar «' + editing.n + '»?' : '',
+      delText: editing ? (editing.count === 1 ? 'Su movimiento quedará sin categoría.' : 'Sus ' + editing.count + ' movimientos quedarán sin categoría.') + ' No se borra ningún movimiento.' : '',
+      confirmDel: function () { self.setState({ cats: cats.filter(function (c) { return c.id !== editId; }), modal: 'cerrado', edit: null }); }
+    });
+  }
+}
+</script>
+</body>
+</html>

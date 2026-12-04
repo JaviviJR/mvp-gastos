@@ -1,0 +1,334 @@
+<!doctype html>
+<meta charset="utf-8"><style data-dc-design-system-vars>@layer{:root{--bg:#f4f6f9;--surface:#ffffff;--surface-muted:#eef1f5;--border:#dde3ea;--border-strong:#8593a3;--text:#16202b;--text-muted:#596677;--primary:#0b7a6c;--on-primary:#ffffff;--primary-soft:#dff2ee;--secondary:#1f2f48;--on-secondary:#ffffff;--accent:#f5a524;--on-accent:#2a1a00;--income:#137a43;--expense:#c0352f;--focus:#0b7a6c;--cat-naranja:#d65a0b;--cat-ambar:#9a6a00;--cat-rojo:#d63a3a;--cat-rosa:#c4307a;--cat-morado:#8a3fc4;--cat-azul:#1f6fd6;--cat-turquesa:#0a7f86;--cat-verde:#2f8a3a;--cat-marron:#7a5236;--sin-categoria:#66717f;--on-cat:#ffffff;--chart-in:#0b8a7a;--chart-out:#c2410c;--scrim:#16202b73;--shadow-card:0 1px 2px rgba(22, 32, 43, 0.04), 0 4px 16px rgba(22, 32, 43, 0.06);--shadow-raised:0 2px 4px rgba(22, 32, 43, 0.06), 0 12px 32px rgba(22, 32, 43, 0.10);--space-1:4px;--space-2:8px;--space-3:12px;--space-4:16px;--space-5:20px;--space-6:24px;--space-8:32px;--space-12:48px;--radius-sm:8px;--radius-md:12px;--radius-lg:16px;--radius-xl:24px;--radius-full:999px;--font-sans:Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;--text-display:700 28px/34px var(--font-sans);--text-title:600 20px/28px var(--font-sans);--text-subtitle:600 16px/24px var(--font-sans);--text-body:400 15px/22px var(--font-sans);--text-body-strong:600 15px/22px var(--font-sans);--text-small:400 13px/18px var(--font-sans);--text-label:500 13px/18px var(--font-sans);--text-overline:600 12px/16px var(--font-sans);--text-amount:600 15px/22px var(--font-sans);--text-amount-lg:700 34px/40px var(--font-sans);}}</style>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Resumen — escritorio</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+<link rel="stylesheet" href="ds/gastos/tokens.css">
+<link rel="stylesheet" href="ds/gastos/components/bundle.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#0b7a6c}a:hover{color:#075e53}
+.t{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+.t a{color:var(--primary)}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border-radius:12px;border:1px solid transparent;font-weight:600;font-size:15px;line-height:22px;font-family:inherit;cursor:pointer;text-decoration:none}
+.btn:focus-visible,.inp:focus-visible,.chip:focus-visible,.nav:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+.btn-p{background:var(--primary);color:var(--on-primary)!important}
+.btn-p:hover{box-shadow:inset 0 0 0 999px rgba(0,0,0,.08)}
+.btn-s{background:var(--surface);color:var(--text)!important;border-color:var(--border-strong)}
+.btn-s:hover{background:var(--surface-muted)}
+.inp{box-sizing:border-box;width:100%;height:44px;padding:0 16px;background:var(--surface);color:var(--text);border:1px solid var(--border-strong);border-radius:12px;font-weight:400;font-size:15px;line-height:22px;font-family:inherit}
+.inp::placeholder{color:var(--text-muted)}
+.dd-btn{display:flex;align-items:center;gap:10px;text-align:left;cursor:pointer}
+.dd-btn[aria-expanded="true"]{border-color:var(--primary);box-shadow:0 0 0 3px var(--primary-soft)}
+.dd-btn:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+.dd-opt{display:flex;align-items:center;gap:10px;width:100%;min-height:40px;padding:4px 10px;margin:0;border:0;border-radius:9px;background:transparent;color:var(--text);font:inherit;font-size:14px;line-height:20px;text-align:left;cursor:pointer}
+.dd-opt:hover{background:var(--surface-muted)}
+.dd-opt.is-on{background:var(--primary-soft);font-weight:600}
+.dd-opt:focus-visible{outline:2px solid var(--primary);outline-offset:-2px}
+select.inp{appearance:none;padding-right:40px;background-image:linear-gradient(45deg,transparent 50%,var(--text-muted) 50%),linear-gradient(135deg,var(--text-muted) 50%,transparent 50%);background-position:calc(100% - 20px) 50%,calc(100% - 15px) 50%;background-size:5px 5px;background-repeat:no-repeat}
+.inp:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px var(--primary-soft)}
+.chip{height:36px;padding:0 16px;border-radius:999px;font-weight:500;font-size:13px;line-height:18px;font-family:inherit;cursor:pointer;border:1px solid var(--border-strong);background:var(--surface);color:var(--text)}
+.nav{padding:8px 14px;border-radius:999px;font-weight:500;font-size:15px;text-decoration:none;color:var(--text-muted)!important}
+.nav:hover{background:var(--surface-muted)}
+.row{display:grid;grid-template-columns:40px minmax(0,1fr) 170px 140px 130px;align-items:center;gap:16px;border-bottom:1px solid var(--border)}
+.row:hover{background:var(--surface-muted)}
+.rowbtn{width:100%;margin:0;background:transparent;border:0;border-bottom:1px solid var(--border);text-align:left;font:inherit;color:inherit;cursor:pointer}
+.rowbtn:focus-visible{outline:2px solid var(--primary);outline-offset:-2px}
+.catbtn{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px 0 6px;border-radius:999px;font:inherit;font-size:13px;font-weight:500;color:var(--text);cursor:pointer;border:1px solid var(--border)}
+.catbtn:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+@media (max-width:760px){.drawer{width:100%!important}}
+.cards{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:24px}
+.filters{display:grid;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr));gap:16px;align-items:end}
+@media (max-width:1100px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.is-sel{background:var(--primary-soft)!important}
+.side{position:sticky;top:24px}
+@media (max-width:1100px){.side{position:static}}
+@media (max-width:760px){.cards,.filters{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:40px minmax(0,1fr) auto}.hide-sm{display:none!important}.navs{display:none!important}}
+.t a.g-btn--primary{color:var(--on-primary)!important}
+.t a.g-nav__link,.t a.g-tab,.t a.g-menu__item,.t a.g-nav__brand{color:inherit}
+.t a.g-nav__link{color:var(--text-muted)}
+.t a.g-nav__link[aria-current="page"]{color:var(--text)}
+.t a.g-tab[aria-current="page"]{color:var(--primary)}
+</style>
+</helmet>
+<div class="t" data-theme="{{ themeAttr }}" style="position: relative; background: var(--bg); color: var(--text); min-height: 100vh; font-size: 15px; line-height: 22px;">
+<header class="g-nav">
+<div class="g-nav__in">
+<a class="g-nav__brand" href="Main.dc.html"><span class="g-nav__mark" aria-hidden="true"></span>Gastos</a>
+<nav class="g-nav__links" aria-label="Principal">
+<a class="g-nav__link" href="Main.dc.html">Movimientos</a>
+<a class="g-nav__link" href="Resumen.dc.html" aria-current="page">Resumen</a>
+<a class="g-nav__link" href="Categorias.dc.html">Categorías</a>
+<a class="g-nav__link" href="Historico.dc.html">Histórico</a>
+</nav>
+<div class="g-nav__tools">
+<div class="g-seg g-seg--icons" role="group" aria-label="Tema">
+<sc-for list="{{ themeOpts }}" as="th" hint-placeholder-count="3">
+<button class="g-seg__opt" type="button" aria-pressed="{{ th.pressed }}" aria-label="{{ th.label }}" title="{{ th.label }}" onClick="{{ th.pick }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ th.icon }}"></path></svg></button>
+</sc-for>
+</div>
+<a class="g-btn g-btn--primary" href="Carga.dc.html"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M17 8l-5-5-5 5M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path></svg>Cargar extracto</a>
+<a class="g-btn g-btn--secondary g-btn--icon" href="Login.dc.html" aria-label="Cerrar sesión" title="Cerrar sesión" style="border-color: transparent; color: var(--text);"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 17l5-5-5-5M21 12H9M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path></svg></a>
+</div>
+</div>
+</header>
+
+<main style="max-width: 1440px; margin: 0 auto; padding: 32px; display: flex; flex-direction: column; gap: 24px;">
+
+<div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap;">
+<div>
+<h1 style="margin: 0; font-size: 28px; line-height: 34px; font-weight: 700; letter-spacing: -0.02em;">Resumen</h1>
+<p style="margin: 4px 0 0; color: var(--text-muted); font-size: 15px;">Cuenta nómina ·· 4821</p>
+</div>
+<div style="position: relative; width: 300px; max-width: 100%;">
+<span id="lbl-month" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;">Mes</span>
+<button class="inp dd-btn" type="button" aria-haspopup="listbox" aria-expanded="{{ ddMonth.expanded }}" aria-labelledby="lbl-month" onClick="{{ ddMonth.toggle }}" style="">
+<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; color: var(--text-muted);"><rect x="3" y="5" width="18" height="16" rx="2"></rect><path d="M3 10h18M8 3v4M16 3v4"></path></svg>
+<span style="overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">{{ ddMonth.label }}</span>
+<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="margin-left: auto; flex: none; color: var(--text-muted); transform: {{ ddMonth.chevron }};"><path d="M6 9l6 6 6-6"></path></svg>
+</button>
+<sc-if value="{{ ddMonth.open }}" hint-placeholder-val="{{ false }}">
+<div aria-hidden="true" onClick="{{ closeDd }}" style="position: fixed; inset: 0; z-index: 30;"></div>
+<div role="listbox" aria-labelledby="lbl-month" style="position: absolute; top: calc(100% + 6px); left: 0; z-index: 31; min-width: 100%; box-sizing: border-box; max-height: 340px; overflow-y: auto; padding: 6px; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; box-shadow: var(--shadow-raised);">
+<sc-for list="{{ ddMonth.options }}" as="o" hint-placeholder-count="6">
+<button type="button" role="option" aria-selected="{{ o.sel }}" class="dd-opt {{ o.cls }}" onClick="{{ o.pick }}">
+<sc-if value="{{ o.hasIcon }}" hint-placeholder-val="{{ false }}"><span aria-hidden="true" style="width: 28px; height: 28px; flex: none; border-radius: 999px; background: {{ o.color }}; color: var(--on-cat); display: grid; place-items: center;"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="{{ o.icon }}"></path></svg></span></sc-if>
+<span style="flex-grow: 1; white-space: nowrap;">{{ o.label }}</span>
+<sc-if value="{{ o.isSel }}" hint-placeholder-val="{{ false }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; color: var(--primary);"><path d="M20 6L9 17l-5-5"></path></svg></sc-if>
+</button>
+</sc-for>
+</div>
+</sc-if>
+</div>
+
+</div>
+
+<section aria-label="Cifras del mes" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px;">
+<sc-for list="{{ kpis }}" as="k" hint-placeholder-count="4">
+<div style="background: var(--surface); border-radius: 16px; padding: 18px 20px; box-shadow: var(--shadow-card); display: flex; flex-direction: column; gap: 4px;">
+<div style="display: flex; align-items: center; gap: 8px; font-size: 13px; line-height: 18px; font-weight: 500; color: var(--text-muted);"><span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 3px; background: {{ k.accent }};"></span>{{ k.label }}</div>
+<div class="num" style="font-size: 26px; line-height: 32px; font-weight: 700; letter-spacing: -0.01em;">{{ k.value }}</div>
+<div style="display: flex; align-items: center; gap: 4px; font-size: 13px; line-height: 18px; color: var(--text-muted);">
+<sc-if value="{{ k.hasArrow }}" hint-placeholder-val="{{ true }}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ k.arrow }}"></path></svg></sc-if>
+<span>{{ k.delta }}</span>
+</div>
+</div>
+</sc-for>
+</section>
+
+<div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start;">
+
+<section aria-labelledby="ev-title" style="flex: 3 1 560px; min-width: 0; background: var(--surface); border-radius: 16px; padding: 24px; box-shadow: var(--shadow-card); display: flex; flex-direction: column; gap: 16px;">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;">
+<h2 id="ev-title" style="margin: 0; font-size: 20px; line-height: 28px; font-weight: 600;">Ingresos y gastos por mes</h2>
+<div style="display: flex; align-items: center; gap: 16px; font-size: 13px; line-height: 18px;">
+<span style="display: inline-flex; align-items: center; gap: 6px;"><span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 3px; background: var(--chart-in);"></span>Ingresos</span>
+<span style="display: inline-flex; align-items: center; gap: 6px;"><span aria-hidden="true" style="width: 10px; height: 10px; border-radius: 3px; background: var(--chart-out);"></span>Gastos</span>
+<button type="button" onClick="{{ toggleTable }}" style="border: 0; background: transparent; color: var(--primary); font: inherit; font-weight: 600; cursor: pointer; padding: 4px;">{{ tableToggle }}</button>
+</div>
+</div>
+<sc-if value="{{ showChart }}" hint-placeholder-val="{{ true }}">
+<div style="position: relative; height: 260px; margin: 8px 0 0 72px;">
+<sc-for list="{{ grid }}" as="g" hint-placeholder-count="3">
+<div aria-hidden="true" style="position: absolute; left: 0; right: 0; top: {{ g.pos }}; border-top: 1px solid var(--border);"><span class="num" style="position: absolute; right: calc(100% + 12px); top: -9px; font-size: 12px; line-height: 18px; color: var(--text-muted);">{{ g.label }}</span></div>
+</sc-for>
+<div style="position: absolute; inset: 0; display: flex; gap: 8px;">
+<sc-for list="{{ months }}" as="m" hint-placeholder-count="6">
+<button type="button" aria-label="{{ m.aria }}" aria-pressed="{{ m.sel }}" onClick="{{ m.pick }}" onMouseEnter="{{ m.enter }}" onMouseLeave="{{ m.leave }}" onFocus="{{ m.enter }}" onBlur="{{ m.leave }}" style="position: relative; flex: 1; height: 100%; display: flex; align-items: flex-end; justify-content: center; gap: 3px; padding: 0; border: 0; border-radius: 10px 10px 0 0; background: {{ m.bg }}; cursor: pointer;">
+<span aria-hidden="true" style="width: 34%; max-width: 26px; height: {{ m.hIn }}; background: var(--chart-in); border-radius: 4px 4px 0 0;"></span>
+<span aria-hidden="true" style="width: 34%; max-width: 26px; height: {{ m.hOut }}; background: var(--chart-out); border-radius: 4px 4px 0 0;"></span>
+<sc-if value="{{ m.hover }}" hint-placeholder-val="{{ false }}">
+<span role="tooltip" style="position: absolute; top: 8px; left: {{ m.tipLeft }}; right: {{ m.tipRight }}; transform: {{ m.tipShift }}; z-index: 5; min-width: 180px; padding: 10px 12px; border-radius: 10px; background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow-raised); text-align: left; font-size: 13px; line-height: 20px; color: var(--text); pointer-events: none;">
+<span style="display: block; font-weight: 600; margin-bottom: 2px;">{{ m.tipTitle }}</span>
+<span style="display: flex; justify-content: space-between; gap: 12px;"><span style="display: inline-flex; align-items: center; gap: 6px;"><span style="width: 8px; height: 8px; border-radius: 2px; background: var(--chart-in);"></span>Ingresos</span><span class="num">{{ m.tipIn }}</span></span>
+<span style="display: flex; justify-content: space-between; gap: 12px;"><span style="display: inline-flex; align-items: center; gap: 6px;"><span style="width: 8px; height: 8px; border-radius: 2px; background: var(--chart-out);"></span>Gastos</span><span class="num">{{ m.tipOut }}</span></span>
+<span style="display: flex; justify-content: space-between; gap: 12px; border-top: 1px solid var(--border); margin-top: 4px; padding-top: 4px;"><span>Ahorro</span><span class="num" style="font-weight: 600;">{{ m.tipSave }}</span></span>
+</span>
+</sc-if>
+</button>
+</sc-for>
+</div>
+</div>
+<div style="display: flex; gap: 8px; margin-left: 72px;">
+<sc-for list="{{ months }}" as="m" hint-placeholder-count="6">
+<span style="flex: 1; text-align: center; font-size: 13px; line-height: 18px; font-weight: {{ m.labelWeight }}; color: {{ m.labelColor }};">{{ m.ab }}</span>
+</sc-for>
+</div>
+<p style="margin: 0; font-size: 12px; line-height: 16px; color: var(--text-muted);">Pulsa un mes para ver su detalle. Julio incluye la paga extra.</p>
+</sc-if>
+<sc-if value="{{ showTable }}" hint-placeholder-val="{{ false }}">
+<div style="overflow-x: auto;">
+<table style="width: 100%; border-collapse: collapse; font-size: 14px; line-height: 20px;">
+<thead><tr style="text-align: left; color: var(--text-muted); font-size: 13px;"><th style="padding: 8px 0; font-weight: 600;">Mes</th><th style="padding: 8px 0; font-weight: 600; text-align: right;">Ingresos</th><th style="padding: 8px 0; font-weight: 600; text-align: right;">Gastos</th><th style="padding: 8px 0; font-weight: 600; text-align: right;">Ahorro</th></tr></thead>
+<tbody>
+<sc-for list="{{ tableRows }}" as="r" hint-placeholder-count="6">
+<tr style="border-top: 1px solid var(--border);"><td style="padding: 10px 0;">{{ r.label }}</td><td class="num" style="padding: 10px 0; text-align: right;">{{ r.inc }}</td><td class="num" style="padding: 10px 0; text-align: right;">{{ r.out }}</td><td class="num" style="padding: 10px 0; text-align: right; font-weight: 600;">{{ r.save }}</td></tr>
+</sc-for>
+</tbody>
+</table>
+</div>
+</sc-if>
+</section>
+
+<section aria-labelledby="cat-title" style="flex: 2 1 420px; min-width: 0; background: var(--surface); border-radius: 16px; padding: 24px; box-shadow: var(--shadow-card); display: flex; flex-direction: column; gap: 4px;">
+<div style="display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 8px;">
+<h2 id="cat-title" style="margin: 0; font-size: 20px; line-height: 28px; font-weight: 600;">Gasto por categoría</h2>
+<span style="font-size: 13px; color: var(--text-muted);">{{ monthName }} · vs mes anterior</span>
+</div>
+<sc-for list="{{ cats }}" as="c" hint-placeholder-count="8">
+<div style="display: grid; grid-template-columns: 32px minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 8px 0; border-bottom: 1px solid var(--border);">
+<span aria-hidden="true" style="width: 32px; height: 32px; border-radius: 999px; background: {{ c.color }}; color: var(--on-cat); display: grid; place-items: center;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="{{ c.icon }}"></path></svg></span>
+<span style="display: block; min-width: 0;">
+<span style="display: flex; justify-content: space-between; gap: 8px; font-size: 14px; line-height: 20px;"><span>{{ c.name }}</span><span class="num" style="color: var(--text-muted);">{{ c.share }}</span></span>
+<span aria-hidden="true" style="display: block; height: 8px; margin-top: 4px; border-radius: 999px; background: var(--surface-muted);"><span style="display: block; height: 100%; width: {{ c.w }}; border-radius: 999px; background: {{ c.color }};"></span></span>
+</span>
+<span style="display: block; text-align: right; min-width: 104px;">
+<span class="num" style="display: block; font-weight: 600; font-size: 14px; line-height: 20px;">{{ c.amount }}</span>
+<span style="display: inline-flex; align-items: center; gap: 2px; font-size: 12px; line-height: 16px; color: var(--text-muted);"><sc-if value="{{ c.hasArrow }}" hint-placeholder-val="{{ true }}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ c.arrow }}"></path></svg></sc-if><span class="num">{{ c.delta }}</span></span>
+</span>
+</div>
+</sc-for>
+</section>
+
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"theme":{"editor":"enum","options":["claro","oscuro"],"default":"claro"},"$preview":{"width":1440,"height":1100}}'>
+var THEME_ICONS = { claro: 'M8 12a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41', oscuro: 'M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401', sistema: 'M4 3h16a2 2 0 0 1 2 2v10a2 2 0 0 1 -2 2h-16a2 2 0 0 1 -2 -2v-10a2 2 0 0 1 2 -2zM8 21L16 21M12 17L12 21' };
+function themeVals(self, propTheme) {
+  var choice = self.state.themeChoice || 'sistema';
+  var base = propTheme === 'oscuro' ? 'dark' : 'light';
+  var masOn = self.state.mas !== undefined ? self.state.mas : !!self.props.mas;
+  var attr = choice === 'claro' ? 'light' : choice === 'oscuro' ? 'dark' : base;
+  return {
+    themeAttr: attr,
+    themeOpts: [['claro', 'Claro'], ['oscuro', 'Oscuro'], ['sistema', 'Sistema']].map(function (t) {
+      return { label: t[1], icon: THEME_ICONS[t[0]], pressed: choice === t[0] ? 'true' : 'false', pick: function () { self.setState({ themeChoice: t[0] }); } };
+    }),
+    masOpen: masOn, masExpanded: masOn ? 'true' : 'false',
+    toggleMas: function () { self.setState({ mas: !masOn }); }
+  };
+}
+function mkDd(self, id, opts, value, onPick) {
+  var open = self.state.dd === id;
+  var cur = opts.filter(function (o) { return o.key === value; })[0] || opts[0];
+  return {
+    open: open, expanded: open ? 'true' : 'false', chevron: open ? 'rotate(180deg)' : 'none',
+    label: cur.label, short: cur.short || cur.label,
+    toggle: function () { self.setState({ dd: open ? null : id }); },
+    options: opts.map(function (o) {
+      var on = o.key === value;
+      return { label: o.label, hasIcon: false, icon: '', color: 'transparent', sel: on ? 'true' : 'false', isSel: on, cls: on ? 'is-on' : '',
+        pick: function () { self.setState({ dd: null }); onPick(o.key); } };
+    })
+  };
+}
+var CATS = {
+  supermercado: { n: 'Supermercado', c: 'naranja', i: 'M2.05 2.05l1.099-.028a1 1 0 0 1 1.008.815l2.69 14.347A1 1 0 0 0 7.83 18H18M4.563 5h16.435a1 1 0 0 1 .981 1.204l-1.026 6.226A2 2 0 0 1 18.962 14H6.25M16 20a2 2 0 1 0 4 0a2 2 0 1 0 -4 0M6 20a2 2 0 1 0 4 0a2 2 0 1 0 -4 0' },
+  transporte: { n: 'Transporte', c: 'azul', i: 'M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2M5 17a2 2 0 1 0 4 0a2 2 0 1 0 -4 0M9 17h6M15 17a2 2 0 1 0 4 0a2 2 0 1 0 -4 0' },
+  hogar: { n: 'Hogar', c: 'morado', i: 'M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z' },
+  compras: { n: 'Compras', c: 'rosa', i: 'M16 10a4 4 0 0 1-8 0M3.103 6.034h17.794M3.4 5.467a2 2 0 0 0-.4 1.2V20a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6.667a2 2 0 0 0-.4-1.2l-2-2.667A2 2 0 0 0 17 2H7a2 2 0 0 0-1.6.8z' },
+  ocio: { n: 'Ocio', c: 'marron', i: 'M12.296 3.464l3.02 3.956M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3zM3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM6.18 5.276l3.1 3.899' },
+  salud: { n: 'Salud', c: 'verde', i: 'M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5M3.22 13H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27' },
+  recibos: { n: 'Recibos', c: 'ambar', i: 'M12 17V7M16 8h-6a2 2 0 0 0 0 4h4a2 2 0 0 1 0 4H8M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z' },
+  sin: { n: 'Sin categoría', c: null, i: 'M9 9.5a3 2.5 0 016 0c0 2-2 2-3 3.5M12 17h.01' }
+};
+var KEYS = ['supermercado', 'transporte', 'hogar', 'compras', 'ocio', 'salud', 'recibos', 'sin'];
+var MONTHS = [
+  { key: 'jun', name: 'junio', ab: 'Jun', label: 'Junio 2026', inc: 2150.00, exp: [312.40, 96.20, 850.00, 145.90, 186.30, 48.40, 142.10, 80.00] },
+  { key: 'jul', name: 'julio', ab: 'Jul', label: 'Julio 2026', inc: 4300.00, exp: [298.75, 210.40, 850.00, 389.99, 642.80, 48.40, 139.60, 120.00] },
+  { key: 'ago', name: 'agosto', ab: 'Ago', label: 'Agosto 2026', inc: 2150.00, exp: [276.30, 188.90, 850.00, 92.50, 712.45, 29.99, 128.30, 60.00] },
+  { key: 'sep', name: 'septiembre', ab: 'Sep', label: 'Septiembre 2026', inc: 2185.00, exp: [330.15, 104.60, 850.00, 268.40, 154.20, 62.30, 151.75, 40.00] },
+  { key: 'oct', name: 'octubre', ab: 'Oct', label: 'Octubre 2026', inc: 2150.00, exp: [318.90, 112.35, 850.00, 176.45, 201.60, 48.39, 147.20, 100.00] },
+  { key: 'nov', name: 'noviembre', ab: 'Nov', label: 'Noviembre 2026 · hasta el 24/11', short: 'Nov 2026', inc: 2175.00, exp: [159.31, 58.10, 839.90, 948.95, 60.30, 48.39, 133.44, 60.00] }
+];
+MONTHS.forEach(function (m) { m.out = Math.round(m.exp.reduce(function (a, b) { return a + b; }, 0) * 100) / 100; });
+var EUR = new Intl.NumberFormat('es-ES', { style: 'currency', currency: 'EUR', useGrouping: 'always' });
+var EUR0 = new Intl.NumberFormat('es-ES', { style: 'currency', currency: 'EUR', useGrouping: 'always', maximumFractionDigits: 0 });
+var PCT = new Intl.NumberFormat('es-ES', { maximumFractionDigits: 1 });
+function money(v) { return EUR.format(v).replace('-', '−'); }
+function signed(v) { return (v > 0 ? '+' : v < 0 ? '−' : '') + EUR.format(Math.abs(v)); }
+function delta(cur, prev, prevName) {
+  if (prev === null || prev === undefined || prev === 0) return { text: 'Sin mes anterior', arrow: '' };
+  var d = (cur - prev) / Math.abs(prev) * 100;
+  var r = Math.round(d * 10) / 10;
+  return { text: (r > 0 ? '+' : r < 0 ? '−' : '') + PCT.format(Math.abs(r)) + ' % vs ' + prevName, arrow: r > 0 ? 'M12 19V5M5 12l7-7 7 7' : r < 0 ? 'M12 5v14M5 12l7 7 7-7' : 'M5 12h14' };
+}
+
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { month: 'nov', hover: null, dd: null, table: false };
+  }
+  renderVals() {
+    var self = this, st = this.state;
+    var mi = MONTHS.findIndex(function (m) { return m.key === st.month; });
+    var M = MONTHS[mi], P = mi > 0 ? MONTHS[mi - 1] : null;
+    var save = Math.round((M.inc - M.out) * 100) / 100;
+    var rate = M.inc ? save / M.inc * 100 : 0;
+    var pSave = P ? P.inc - P.out : null;
+    var pRate = P ? (P.inc - P.out) / P.inc * 100 : null;
+    var top = Math.ceil(Math.max.apply(null, MONTHS.map(function (m) { return Math.max(m.inc, m.out); })) / 1000) * 1000;
+    var kp = function (label, value, d, accent) { return { label: label, value: value, delta: d.text, arrow: d.arrow, hasArrow: !!d.arrow, accent: accent }; };
+    var rateDelta = P ? (function () { var r = Math.round((rate - pRate) * 10) / 10; return { text: (r > 0 ? '+' : r < 0 ? '−' : '') + PCT.format(Math.abs(r)) + ' puntos vs ' + P.name, arrow: r > 0 ? 'M12 19V5M5 12l7-7 7 7' : r < 0 ? 'M12 5v14M5 12l7 7 7-7' : 'M5 12h14' }; })() : { text: 'Sin mes anterior', arrow: '' };
+    var cats = KEYS.map(function (k, i) { return { k: k, v: M.exp[i], p: P ? P.exp[i] : null }; }).sort(function (a, b) { if (a.k === 'sin') return 1; if (b.k === 'sin') return -1; return b.v - a.v; });
+    var cmax = Math.max.apply(null, cats.map(function (c) { return c.v; }));
+    var th = themeVals(self, this.props.theme ?? 'claro');
+    return Object.assign(th, {
+      theme: this.props.theme ?? 'claro',
+      ddMonth: mkDd(self, 'month', MONTHS.slice().reverse().map(function (m) { return { key: m.key, label: m.label, short: m.short || m.label }; }), st.month, function (v) { self.setState({ month: v }); }),
+      closeDd: function () { self.setState({ dd: null }); },
+      monthName: M.name,
+      kpis: [
+        kp('Ingresos', EUR.format(M.inc), delta(M.inc, P && P.inc, P && P.name), 'var(--chart-in)'),
+        kp('Gastos', EUR.format(M.out), delta(M.out, P && P.out, P && P.name), 'var(--chart-out)'),
+        kp('Ahorro', signed(save), P ? { text: signed(Math.round((save - pSave) * 100) / 100) + ' vs ' + P.name, arrow: save > pSave ? 'M12 19V5M5 12l7-7 7 7' : save < pSave ? 'M12 5v14M5 12l7 7 7-7' : 'M5 12h14' } : { text: 'Sin mes anterior', arrow: '' }, 'transparent'),
+        kp('Tasa de ahorro', PCT.format(Math.round(rate * 10) / 10).replace('-', '−') + ' %', rateDelta, 'transparent')
+      ],
+      grid: [top, top / 2, 0].map(function (v, i) { return { label: EUR0.format(v), pos: (i * 50) + '%' }; }),
+      months: MONTHS.map(function (m, i) {
+        var on = m.key === st.month, hv = st.hover === i;
+        return {
+          ab: m.ab, hIn: (m.inc / top * 100) + '%', hOut: (m.out / top * 100) + '%',
+          bg: hv ? 'var(--surface-muted)' : 'transparent',
+          labelWeight: on ? '700' : '500', labelColor: on ? 'var(--text)' : 'var(--text-muted)',
+          sel: on ? 'true' : 'false',
+          aria: m.label + ': ingresos ' + EUR.format(m.inc) + ', gastos ' + EUR.format(m.out),
+          hover: hv, tipLeft: i >= MONTHS.length - 2 ? 'auto' : '50%', tipRight: i >= MONTHS.length - 2 ? '0' : 'auto', tipShift: i >= MONTHS.length - 2 ? 'none' : 'translateX(-50%)',
+          tipTitle: m.label, tipIn: EUR.format(m.inc), tipOut: EUR.format(m.out), tipSave: signed(Math.round((m.inc - m.out) * 100) / 100),
+          enter: function () { self.setState({ hover: i }); },
+          leave: function () { self.setState({ hover: null }); },
+          pick: function () { self.setState({ month: m.key }); }
+        };
+      }),
+      tableRows: MONTHS.map(function (m) { return { label: m.label, inc: EUR.format(m.inc), out: EUR.format(m.out), save: signed(Math.round((m.inc - m.out) * 100) / 100) }; }),
+      showChart: !st.table, showTable: !!st.table,
+      tableToggle: st.table ? 'Ver gráfico' : 'Ver como tabla',
+      toggleTable: function () { self.setState({ table: !st.table }); },
+      cats: cats.map(function (c) {
+        var d = c.p === null ? { text: '—', arrow: '' } : delta(c.v, c.p, P.name);
+        return {
+          name: CATS[c.k].n, icon: CATS[c.k].i, color: CATS[c.k].c ? 'var(--cat-' + CATS[c.k].c + ')' : 'var(--sin-categoria)',
+          w: (c.v / cmax * 100) + '%', amount: EUR.format(c.v), share: PCT.format(Math.round(c.v / M.out * 1000) / 10) + ' %',
+          delta: c.p === null ? '—' : d.text.replace(' vs ' + P.name, ''), arrow: d.arrow, hasArrow: !!d.arrow
+        };
+      }),
+      prevName: P ? P.name : ''
+    });
+  }
+}
+</script>
+</body>
+</html>

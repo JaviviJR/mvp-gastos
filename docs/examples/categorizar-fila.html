@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ejemplo · Categorizar: selector en la fila (A)</title>
+<!-- Abrir con un servidor local desde docs/: python3 -m http.server → http://localhost:8000/examples/categorizar-fila.html -->
+<link rel="stylesheet" href="../design/Gastos/tokens.css">
+<link rel="stylesheet" href="../design/Gastos/components/bundle.css">
+<style>
+  body { margin: 0; background: var(--bg); color: var(--text); font: var(--text-body); }
+  main { max-width: 1100px; margin: 0 auto; padding: var(--space-8); display: flex; flex-direction: column; gap: var(--space-6); }
+  h1 { margin: 0; font: var(--text-display); letter-spacing: -0.02em; }
+  .intro { margin: 0; color: var(--text-muted); max-width: 760px; }
+  .intro li { margin-top: var(--space-1); }
+  .cols { display: grid; grid-template-columns: 40px minmax(0,1fr) 200px 130px 120px; gap: var(--space-4); align-items: center; }
+  .head { padding: 10px 24px; font: 600 12px/16px var(--font-sans); letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-muted); border-bottom: 1px solid var(--border); }
+  .g-list__day, .g-row { padding-left: 24px; padding-right: 24px; }
+  .block { display: block; }
+  .right { text-align: right; }
+  .income { color: var(--income); }
+
+  /* El chip de la fila hace de botón del desplegable. */
+  .chip-btn { border: 1px solid transparent; cursor: pointer; max-width: 100%; }
+  .chip-btn:hover { border-color: var(--border-strong); }
+  .chip-btn:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+  .chip-btn[aria-expanded="true"] { border-color: var(--focus); box-shadow: 0 0 0 3px var(--primary-soft); }
+  .chip-btn .chev { width: 14px; height: 14px; color: var(--text-muted); }
+  .chip-btn .name { overflow: hidden; text-overflow: ellipsis; }
+
+  /* El desplegable se pinta fuera de la tarjeta (g-card--flush recorta con overflow: hidden):
+     en Vue sería un <Teleport to="body"> con posición calculada. */
+  .popup { position: absolute; top: 0; left: 0; width: 300px; min-width: 0; max-height: none; }
+  .popup [role="listbox"] { max-height: 280px; overflow-y: auto; }
+  .popup__foot { margin-top: 6px; padding: 10px 6px 4px; border-top: 1px solid var(--border); }
+  .cat-circle { width: 28px; height: 28px; flex: none; border-radius: 999px; background: var(--c, var(--sin-categoria)); color: var(--on-cat); display: grid; place-items: center; }
+  .cat-circle svg { width: 15px; height: 15px; }
+  .opt-label { flex-grow: 1; white-space: nowrap; }
+  .tick { width: 16px; height: 16px; flex: none; color: var(--primary); }
+
+  .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 50; box-shadow: var(--shadow-raised); }
+  .toast[hidden] { display: none; }
+
+  @media (max-width: 720px) {
+    main { padding: var(--space-4); }
+    .cols { grid-template-columns: 40px minmax(0,1fr) auto; }
+    .head, .col-balance { display: none; }
+    /* En estrecho la categoría baja bajo el concepto para que el chip siga siendo pulsable. */
+    .col-cat { grid-column: 2; grid-row: 2; }
+    .g-row .g-row__amount { grid-column: 3; grid-row: 1; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>A · Selector de categoría en la fila</h1>
+  <ul class="intro">
+    <li>Pulsa el chip de la columna Categoría: se abre el desplegable con las categorías y «Sin categoría» al final.</li>
+    <li>Al pie, la casilla «Aplicar también a N…» (solo si hay otros con la misma descripción). Hay que marcarla o desmarcarla <em>antes</em> de elegir.</li>
+    <li>Elegir guarda en el momento y muestra «N movimientos actualizados». Teclado: flechas, Inicio/Fin, Intro, Escape; Tab pasa a la casilla.</li>
+  </ul>
+
+  <section class="g-card g-card--flush" aria-label="Lista de movimientos">
+    <div class="g-listbar"><span id="count"></span></div>
+    <div class="cols head" aria-hidden="true"><span></span><span>Concepto</span><span>Categoría</span><span class="right">Importe</span><span class="right">Saldo</span></div>
+    <ul class="g-list" id="list"></ul>
+  </section>
+</main>
+
+<div class="g-banner toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<div class="g-dd__list popup" id="popup" hidden>
+  <!-- Una casilla no puede ir dentro de role="listbox": la lista y el pie son hermanos. -->
+  <div role="listbox" id="listbox" aria-label="Categoría"></div>
+  <div class="popup__foot" id="foot">
+    <label class="g-check"><input type="checkbox" id="propagate" checked><span class="g-check__text"><strong id="propagate-text"></strong></span></label>
+  </div>
+</div>
+
+<script>
+// ───── Iconos de Lucide (trazos copiados de lucide.dev) ─────
+const ICONS = {
+  'shopping-cart': '<circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/><path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/>',
+  'coffee': '<path d="M10 2v2"/><path d="M14 2v2"/><path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1"/><path d="M6 2v2"/>',
+  'zap': '<path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/>',
+  'repeat': '<path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/>',
+  'briefcase': '<path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/>',
+  'help': '<path d="M9 9.5a3 2.5 0 016 0c0 2-2 2-3 3.5M12 17h.01"/>', // «?» de circle-help sin el aro
+  'chevron-down': '<path d="m6 9 6 6 6-6"/>',
+  'check': '<path d="M20 6 9 17l-5-5"/>',
+  'circle-check': '<circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/>',
+};
+const svg = (name, cls = '') => `<svg class="${cls}" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[name]}</svg>`;
+
+// ───── Datos inventados ─────
+const CATS = [
+  { id: 1, name: 'Supermercado', color: 'naranja', icon: 'shopping-cart' },
+  { id: 2, name: 'Cafeterías', color: 'marron', icon: 'coffee' },
+  { id: 3, name: 'Luz', color: 'ambar', icon: 'zap' },
+  { id: 4, name: 'Suscripciones', color: 'morado', icon: 'repeat' },
+  { id: 5, name: 'Nómina', color: 'verde', icon: 'briefcase' },
+];
+const MOVS = [
+  { id: 1, day: '2026-11-24', value: '2026-11-24', desc: 'NOMINA EMPRESA EJEMPLO SL', amount: 2150.00, balance: 3980.25, cat: 5 },
+  { id: 2, day: '2026-11-24', value: '2026-11-22', desc: 'COMPRA TARJ. 1234 SUPERMERCADO EL BARRIO', amount: -32.30, balance: 1830.25, cat: null },
+  { id: 3, day: '2026-11-24', value: '2026-11-23', desc: 'COMPRA TARJ. 1234 CAFETERIA LA ESQUINA', amount: -4.80, balance: 1862.55, cat: null },
+  { id: 4, day: '2026-11-23', value: '2026-11-23', desc: 'RECIBO COMPAÑIA ELECTRICA', amount: -58.50, balance: 1867.35, cat: null },
+  { id: 5, day: '2026-11-23', value: '2026-11-23', desc: 'SUSCRIPCION PLATAFORMA VIDEO', amount: -8.19, balance: 1925.85, cat: 4 },
+  { id: 6, day: '2026-11-23', value: '2026-11-22', desc: 'COMPRA TARJ. 1234 CAFETERIA LA ESQUINA', amount: -2.10, balance: 1934.04, cat: null },
+  { id: 7, day: '2026-11-21', value: '2026-11-20', desc: 'COMPRA TARJ. 1234 SUPERMERCADO EL BARRIO', amount: -61.75, balance: 1936.14, cat: null },
+  { id: 8, day: '2026-11-21', value: '2026-11-20', desc: 'COMPRA TARJ. 1234 CAFETERIA LA ESQUINA', amount: -4.80, balance: 1997.89, cat: null },
+  { id: 9, day: '2026-11-21', value: '2026-11-21', desc: 'BIZUM ENVIADO CENA CUMPLEAÑOS', amount: -25.00, balance: 2002.69, cat: null },
+];
+// Movimientos con la misma descripción en otras páginas (no se ven aquí, pero cuentan para N).
+const OTHER_PAGES = {
+  'NOMINA EMPRESA EJEMPLO SL': 10, 'COMPRA TARJ. 1234 SUPERMERCADO EL BARRIO': 7,
+  'COMPRA TARJ. 1234 CAFETERIA LA ESQUINA': 9, 'RECIBO COMPAÑIA ELECTRICA': 3, 'SUSCRIPCION PLATAFORMA VIDEO': 5,
+};
+
+// ───── Formato (tabla del README del diseño) ─────
+const eur = new Intl.NumberFormat('es-ES', { style: 'currency', currency: 'EUR', useGrouping: 'always' });
+const fmtEur = (n) => eur.format(Math.abs(n));
+const fmtSigned = (n) => (n > 0 ? '+' : n < 0 ? '−' : '') + fmtEur(n);
+const fmtDate = (iso) => iso.split('-').reverse().join('/');
+const fmtDay = (iso) => {
+  const d = new Date(iso + 'T00:00:00');
+  const w = d.toLocaleDateString('es-ES', { weekday: 'long' });
+  return w[0].toUpperCase() + w.slice(1) + ', ' + fmtDate(iso);
+};
+const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const catOf = (id) => CATS.find((c) => c.id === id) ?? null;
+const plural = (n, one, many) => (n === 1 ? `1 ${one}` : `${n} ${many}`);
+
+// Otros movimientos del usuario con la misma descripción (en esta página y en las demás).
+const sameDescCount = (m) => MOVS.filter((o) => o.desc === m.desc && o.id !== m.id).length + (OTHER_PAGES[m.desc] ?? 0);
+
+// ───── Lista ─────
+const listEl = document.getElementById('list');
+function renderList() {
+  document.getElementById('count').textContent = plural(MOVS.length, 'movimiento', 'movimientos');
+  let html = '', lastDay = null;
+  for (const m of MOVS) {
+    if (m.day !== lastDay) {
+      lastDay = m.day;
+      const net = MOVS.filter((o) => o.day === m.day).reduce((s, o) => s + Math.round(o.amount * 100), 0) / 100;
+      html += `<li class="g-list__day"><span>${fmtDay(m.day)}</span><span class="g-num">${fmtSigned(net)}</span></li>`;
+    }
+    const c = catOf(m.cat);
+    const style = c ? `style="--c: var(--cat-${c.color})"` : '';
+    html += `<li><div class="g-row cols" ${style}>
+      <span class="g-row__icon" aria-hidden="true">${svg(c ? c.icon : 'help')}</span>
+      <span class="g-row__main"><span class="g-row__concept block">${esc(m.desc)}</span><span class="g-row__meta block">Valor ${fmtDate(m.value)}</span></span>
+      <span class="col-cat"><button type="button" class="g-chip chip-btn" data-id="${m.id}" aria-haspopup="listbox" aria-expanded="false"
+        aria-label="Categoría de ${esc(m.desc)}: ${c ? esc(c.name) : 'Sin categoría'}">
+        <span class="g-chip__dot"></span><span class="name">${c ? esc(c.name) : 'Sin categoría'}</span>${svg('chevron-down', 'chev')}</button></span>
+      <span class="g-row__amount ${m.amount > 0 ? 'income' : ''}">${fmtSigned(m.amount)}</span>
+      <span class="g-row__balance right col-balance">${fmtEur(m.balance)}</span>
+    </div></li>`;
+  }
+  listEl.innerHTML = html;
+}
+listEl.addEventListener('click', (e) => {
+  const btn = e.target.closest('.chip-btn');
+  if (btn) open(btn);
+});
+listEl.addEventListener('keydown', (e) => {
+  const btn = e.target.closest('.chip-btn');
+  if (btn && (e.key === 'ArrowDown' || e.key === 'ArrowUp')) { e.preventDefault(); open(btn); }
+});
+
+// ───── Desplegable ─────
+const popup = document.getElementById('popup');
+const listbox = document.getElementById('listbox');
+const foot = document.getElementById('foot');
+const propagate = document.getElementById('propagate');
+let current = null; // { movement, button }
+
+function open(button) {
+  if (current?.button === button) return close(true);
+  close(false);
+  const m = MOVS.find((o) => o.id === Number(button.dataset.id));
+  current = { movement: m, button };
+  const options = [...CATS.map((c) => ({ id: c.id, name: c.name, color: c.color, icon: c.icon })), { id: null, name: 'Sin categoría', color: null, icon: 'help' }];
+  listbox.innerHTML = options.map((o) => {
+    const sel = o.id === m.cat;
+    return `<button type="button" class="g-dd__opt" role="option" tabindex="-1" aria-selected="${sel}" data-cat="${o.id ?? ''}">
+      <span class="cat-circle" aria-hidden="true" ${o.color ? `style="--c: var(--cat-${o.color})"` : ''}>${svg(o.icon)}</span>
+      <span class="opt-label">${o.name}</span>${sel ? svg('check', 'tick') : ''}</button>`;
+  }).join('');
+  const n = sameDescCount(m);
+  foot.hidden = n === 0;
+  propagate.checked = true; // marcada por defecto cada vez que se abre
+  document.getElementById('propagate-text').textContent = `Aplicar también a ${plural(n, 'movimiento', 'movimientos')} con la misma descripción`;
+
+  button.setAttribute('aria-expanded', 'true');
+  popup.hidden = false;
+  place();
+  (listbox.querySelector('[aria-selected="true"]') ?? listbox.firstElementChild).focus();
+}
+
+// Debajo del chip, o encima si no cabe.
+function place() {
+  const r = current.button.getBoundingClientRect();
+  const h = popup.offsetHeight;
+  const below = r.bottom + 6 + h <= window.innerHeight;
+  const top = below ? r.bottom + 6 : r.top - 6 - h;
+  const left = Math.min(r.left, window.innerWidth - popup.offsetWidth - 8);
+  popup.style.top = `${top + window.scrollY}px`;
+  popup.style.left = `${Math.max(8, left) + window.scrollX}px`;
+}
+
+function close(returnFocus) {
+  if (!current) return;
+  current.button.setAttribute('aria-expanded', 'false');
+  popup.hidden = true;
+  if (returnFocus) current.button.focus();
+  current = null;
+}
+
+function pick(catId) {
+  const m = current.movement;
+  const targets = propagate.checked && !foot.hidden ? MOVS.filter((o) => o.desc === m.desc) : [m];
+  targets.forEach((o) => { o.cat = catId; });
+  // Lo que devolvería la API: este movimiento más los propagados (también los de otras páginas).
+  const updated = propagate.checked && !foot.hidden ? 1 + sameDescCount(m) : 1;
+  const id = m.id;
+  close(false);
+  renderList();
+  listEl.querySelector(`.chip-btn[data-id="${id}"]`).focus();
+  toast(`${plural(updated, 'movimiento actualizado', 'movimientos actualizados')}`);
+}
+
+listbox.addEventListener('click', (e) => {
+  const opt = e.target.closest('[role="option"]');
+  if (opt) pick(opt.dataset.cat ? Number(opt.dataset.cat) : null);
+});
+
+popup.addEventListener('keydown', (e) => {
+  const opts = [...listbox.querySelectorAll('[role="option"]')];
+  const i = opts.indexOf(document.activeElement);
+  const go = (j) => { e.preventDefault(); opts[(j + opts.length) % opts.length].focus(); };
+  if (e.key === 'Escape') { e.preventDefault(); close(true); }
+  else if (i >= 0 && e.key === 'ArrowDown') go(i + 1);
+  else if (i >= 0 && e.key === 'ArrowUp') go(i - 1);
+  else if (i >= 0 && e.key === 'Home') go(0);
+  else if (i >= 0 && e.key === 'End') go(opts.length - 1);
+  else if (e.key === 'Tab') {
+    // Tab desde la lista va a la casilla; Tab desde la casilla (o sin casilla) cierra.
+    if (i >= 0 && !e.shiftKey && !foot.hidden) { e.preventDefault(); propagate.focus(); }
+    else if (document.activeElement === propagate && e.shiftKey) { e.preventDefault(); (listbox.querySelector('[aria-selected="true"]') ?? opts[0]).focus(); }
+    else { e.preventDefault(); close(true); }
+  }
+});
+
+document.addEventListener('mousedown', (e) => {
+  if (current && !popup.contains(e.target) && !current.button.contains(e.target)) close(false);
+});
+window.addEventListener('resize', () => close(false));
+window.addEventListener('scroll', () => current && place(), { passive: true });
+
+// ───── Aviso ─────
+const toastEl = document.getElementById('toast');
+let toastTimer;
+function toast(text) {
+  toastEl.innerHTML = `${svg('circle-check')}<span>${text}</span>`;
+  toastEl.hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { toastEl.hidden = true; }, 4000);
+}
+
+renderList();
+</script>
+</body>
+</html>

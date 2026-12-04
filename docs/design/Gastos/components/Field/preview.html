@@ -1,0 +1,14 @@
+<!-- @dsCard group="Formularios" height=330 subtitle="Búsqueda, fecha, importe, rango compacto de importe, contraseña y error" -->
+<div style="padding:24px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px">
+  <label class="g-field" style="grid-column:1/-1">
+    <span class="g-field__label">Buscar</span>
+    <span class="g-field__control"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input class="g-input" placeholder="Concepto, comercio o importe"></span>
+  </label>
+  <label class="g-field"><span class="g-field__label">Desde</span><input class="g-input" value="01/11/2026" inputmode="numeric"><span class="g-field__hint">dd/mm/aaaa</span></label>
+  <label class="g-field"><span class="g-field__label">Importe mínimo</span><input class="g-input g-input--num" value="1.234,56 €"></label>
+  <label class="g-field"><span class="g-field__label">Categoría</span><select class="g-input"><option>Todas</option><option>Supermercado</option><option>Coche</option><option>Sin categoría</option></select></label>
+  <label class="g-field g-field--error"><span class="g-field__label">Hasta</span><input class="g-input" value="31/13/2026" aria-invalid="true"><span class="g-field__hint">Fecha no válida. Usa dd/mm/aaaa.</span></label>
+  <label class="g-field g-field--error"><span class="g-field__label">Contraseña</span><input class="g-input" type="password" value="secreto" autocomplete="current-password" aria-invalid="true"><span class="g-field__hint">Usuario o contraseña incorrectos.</span></label>
+  <div class="g-field" style="grid-column:1/-1"><span class="g-field__label">Importe (barra de filtros)</span><span class="g-range"><input class="g-input g-input--num g-input--sm" placeholder="Mín. €" aria-label="Importe mínimo"><span class="g-range__sep" aria-hidden="true">–</span><input class="g-input g-input--num g-input--sm" placeholder="Máx. €" aria-label="Importe máximo"></span></div>
+</div>
+<script></script>

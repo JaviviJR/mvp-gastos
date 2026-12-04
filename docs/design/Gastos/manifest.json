@@ -1,0 +1,115 @@
+{
+  "manifestVersion": 3,
+  "name": "Gastos",
+  "namespace": "Gastos",
+  "files": [
+    "components/Banner/README.md",
+    "components/Button/README.md",
+    "components/Card/README.md",
+    "components/CategoryChip/README.md",
+    "components/Charts/README.md",
+    "components/Checkbox/README.md",
+    "components/ColorPicker/README.md",
+    "components/DetailPanel/README.md",
+    "components/Dropdown/README.md",
+    "components/EmptyState/README.md",
+    "components/Field/README.md",
+    "components/IconPicker/README.md",
+    "components/Modal/README.md",
+    "components/MovementList/README.md",
+    "components/Navigation/README.md",
+    "components/Segmented/README.md",
+    "components/SummaryStrip/README.md",
+    "components/bundle.css",
+    "tokens.css"
+  ],
+  "libraries": [],
+  "components": [
+    {
+      "name": "Banner",
+      "group": "Datos",
+      "summary": "Aviso en línea, dentro de la página: g-banner (éxito o información, sobre primary-soft) y g-banner--error (borde expense)."
+    },
+    {
+      "name": "Button",
+      "group": "Acciones",
+      "summary": "Botón con esquinas redondeadas en cuatro variantes: principal, secundario, fantasma e icono."
+    },
+    {
+      "name": "Card",
+      "group": "Contenedores",
+      "summary": "Contenedor blanco (o surface en oscuro) con radio radius-lg, padding space-6 y la sombra muy suave shadow-card."
+    },
+    {
+      "name": "CategoryChip",
+      "group": "Datos",
+      "summary": "Píldora con punto de color para mostrar la categoría de un movimiento, más la variante de filtro."
+    },
+    {
+      "name": "Charts",
+      "group": "Datos",
+      "summary": "Cifras del mes (g-kpi), el gráfico de ingresos y gastos por mes (Chart.js) y el gasto por categoría (filas HTML)."
+    },
+    {
+      "name": "Checkbox",
+      "group": "Formularios",
+      "summary": "Casilla de verificación propia: label.g-check › input[type=checkbox] + span.g-check__text (con strong para el texto principal y span para la ayuda)."
+    },
+    {
+      "name": "ColorPicker",
+      "group": "Formularios",
+      "summary": "Selector del color de una categoría entre los de la paleta cat-*: fieldset.g-swatches (role=\"radiogroup\", con legend «Color») y un button.g-swatch por color co…"
+    },
+    {
+      "name": "DetailPanel",
+      "group": "Contenedores",
+      "summary": "Columna fija a la derecha de la lista de movimientos en escritorio: g-layout › g-layout__main + g-panel."
+    },
+    {
+      "name": "Dropdown",
+      "group": "Formularios",
+      "summary": "Desplegable propio para elegir una opción de una lista (periodo, categoría); sustituye al nativo porque su lista abierta no admite estilos."
+    },
+    {
+      "name": "EmptyState",
+      "group": "Contenedores",
+      "summary": "Tarjeta centrada g-empty para cuando no hay datos: icono en g-empty__icon, título, una frase que explica qué hacer, botón principal y, si aplica, el formato ad…"
+    },
+    {
+      "name": "Field",
+      "group": "Formularios",
+      "summary": "Campo de formulario con etiqueta encima, control de 44px y texto de ayuda o error debajo."
+    },
+    {
+      "name": "IconPicker",
+      "group": "Formularios",
+      "summary": "Selector del icono de una categoría entre la lista corta de Lucide del README (sección Iconos): fieldset.g-icons (role=\"radiogroup\", con legend «Icono») y un b…"
+    },
+    {
+      "name": "Modal",
+      "group": "Contenedores",
+      "summary": "Ventana que se abre sobre la pantalla en la que estés, con el fondo scrim."
+    },
+    {
+      "name": "MovementList",
+      "group": "Datos",
+      "summary": "Lista de movimientos agrupada por día, pensada para leer cientos de filas sin cansar la vista."
+    },
+    {
+      "name": "Navigation",
+      "group": "Navegación",
+      "summary": "La navegación principal, en todas las pantallas salvo Login: barra superior en escritorio (g-nav) y barra inferior en móvil (g-tabbar) con una hoja «Más»."
+    },
+    {
+      "name": "Segmented",
+      "group": "Formularios",
+      "summary": "Selector de 2 a 4 opciones excluyentes en una pastilla gris; la elegida se eleva en surface con shadow-card."
+    },
+    {
+      "name": "SummaryStrip",
+      "group": "Contenedores",
+      "summary": "Franja compacta en secondary con el saldo en grande y, a la derecha, ingresos, gastos y saldo inicial en pequeño, separados por líneas finas."
+    }
+  ],
+  "assetGroups": []
+}

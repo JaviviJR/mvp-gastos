@@ -1,0 +1,22 @@
+/* Estilos base de la app, sacados de las pantallas de docs/design/.
+   Los tokens y las clases g-* vienen de tokens.css y componentes.css. */
+:root {
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  font: var(--text-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--primary);
+}

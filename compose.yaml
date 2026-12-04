@@ -1,0 +1,61 @@
+services:
+  nginx:
+    image: nginx:1.30
+    ports:
+      - "8080:80"
+    volumes:
+      - ./docker/nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      - php
+      - node
+
+  php:
+    build: ./docker/php
+    volumes:
+      - ./backend:/var/www/backend
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  node:
+    build: ./docker/node
+    volumes:
+      - ./frontend:/app
+
+  # Tests e2e. Con perfil: `docker compose up` no lo arranca; se lanza con `docker compose run --rm playwright`.
+  # Imagen oficial con los navegadores. El tag debe ser la versión de @playwright/test de
+  # frontend/package-lock.json: https://playwright.dev/docs/docker#image-tags
+  # @playwright/test no viene en la imagen; se usa el node_modules que instala el servicio node.
+  # Los tests arrancan su propio Vite (webServer) y simulan la API: no necesitan nginx, php ni postgres.
+  playwright:
+    image: mcr.microsoft.com/playwright:v1.65.2-noble
+    profiles: [e2e]
+    # La imagen usa root por defecto; con el UID del host los informes no quedan de root.
+    user: "1000:1000"
+    # https://playwright.dev/docs/docker#recommended-docker-configuration
+    init: true
+    working_dir: /app
+    volumes:
+      - ./frontend:/app
+    environment:
+      NPM_CONFIG_UPDATE_NOTIFIER: "false"
+    command: ["npx", "playwright", "test"]
+
+  postgres:
+    image: postgres:18-bookworm
+    environment:
+      POSTGRES_DB: gastos
+      POSTGRES_USER: gastos
+      POSTGRES_PASSWORD: gastos
+    volumes:
+      - postgres_data:/var/lib/postgresql
+    ports:
+      - "25432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U gastos -d gastos"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  postgres_data:
