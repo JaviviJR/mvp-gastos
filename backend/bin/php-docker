@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+# Ejecuta php dentro del contenedor `php` con los mismos argumentos.
+# Lo usa la validación PHP integrada de VS Code (php.validate.executablePath), que lanza
+# `php -l ... -f <fichero>` al guardar o `php -l ...` con el documento por stdin al escribir.
+#
+# El fichero de `-f` es una ruta del host que puede no existir en el contenedor, así que
+# se le pasa su contenido por stdin (`php -l` sin `-f` lee de stdin).
+set -euo pipefail
+
+project_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
+
+args=()
+file=""
+while (($#)); do
+    if [[ "$1" == "-f" && $# -ge 2 ]]; then
+        file="$2"
+        shift 2
+        continue
+    fi
+    args+=("$1")
+    shift
+done
+
+if [[ -n "$file" ]]; then
+    exec docker compose --project-directory "$project_dir" exec -T php php "${args[@]}" < "$file"
+fi
+exec docker compose --project-directory "$project_dir" exec -T php php "${args[@]}"

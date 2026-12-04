@@ -1,4 +1,5 @@
 {
+    "php.validate.executablePath": "backend/bin/php-docker",
     "php-cs-fixer.executablePath": "${workspaceFolder}/backend/bin/php-cs-fixer-docker",
     "php-cs-fixer.config": "backend/.php-cs-fixer.dist.php",
     "php-cs-fixer.allowRisky": true,
