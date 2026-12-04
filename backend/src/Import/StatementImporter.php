@@ -1,7 +1,5 @@
 <?php
 
-declare(strict_types=1);
-
 namespace App\Import;
 
 use App\Entity\Account;
@@ -184,14 +182,14 @@ final class StatementImporter
             ->getResult();
 
         return array_map(
-            static fn (Movement $m): string => (new StatementRow(
+            static fn (Movement $m): string => new StatementRow(
                 $m->getBookingDate(),
                 $m->getValueDate(),
                 $m->getDescription(),
                 $m->getAmount(),
                 $m->getBalance(),
                 $m->getCurrency(),
-            ))->duplicateKey(),
+            )->duplicateKey(),
             $movements,
         );
     }

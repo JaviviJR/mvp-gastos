@@ -1,7 +1,5 @@
 <?php
 
-declare(strict_types=1);
-
 namespace App\Controller;
 
 use App\Category\MovementCategorizer;
@@ -9,8 +7,8 @@ use App\Category\MovementCategoryData;
 use App\Entity\Category;
 use App\Entity\Movement;
 use App\Entity\User;
-use App\Repository\CategoryRepository;
 use App\Movement\MovementFilter;
+use App\Repository\CategoryRepository;
 use App\Repository\MovementRepository;
 use Psr\Log\LoggerInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;

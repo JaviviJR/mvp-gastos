@@ -1,0 +1,15 @@
+# Solo desarrollo. `docker compose` lo carga junto a compose.yaml cuando no se pasa -f;
+# producción usa -f compose.yaml -f compose.prod.yaml y no lo carga.
+# https://docs.docker.com/compose/how-tos/multiple-compose-files/merge/
+services:
+  php:
+    volumes:
+      # Directorio temporal de la extensión de VS Code junstyle.php-cs-fixer (php-cs-fixer.tmpDir
+      # en .vscode/settings.json), con la misma ruta que en el host. create_host_path: false
+      # evita que Docker lo cree como root, porque entonces la extensión no podría escribir
+      # en él. Si falta (se borra al reiniciar): mkdir -p /tmp/php-cs-fixer-vscode
+      - type: bind
+        source: /tmp/php-cs-fixer-vscode
+        target: /tmp/php-cs-fixer-vscode
+        bind:
+          create_host_path: false

@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# Ejecuta php-cs-fixer dentro del contenedor `php` con los mismos argumentos.
+# Lo usa la extensión de VS Code junstyle.php-cs-fixer (php-cs-fixer.executablePath).
+#
+# - Las rutas del host bajo backend/ se traducen a /var/www/backend.
+# - Al formatear, la extensión pasa una copia del documento en php-cs-fixer.tmpDir
+#   (/tmp/php-cs-fixer-vscode), que compose.override.yaml monta con la misma ruta en el
+#   contenedor: esa ruta se pasa tal cual.
+set -euo pipefail
+
+backend_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+container_dir=/var/www/backend
+
+exec docker compose --project-directory "$backend_dir/.." exec -T php \
+    vendor/bin/php-cs-fixer "${@//"$backend_dir"/"$container_dir"}"

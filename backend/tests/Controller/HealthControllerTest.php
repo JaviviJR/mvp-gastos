@@ -1,7 +1,5 @@
 <?php
 
-declare(strict_types=1);
-
 namespace App\Tests\Controller;
 
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
@@ -18,7 +16,7 @@ final class HealthControllerTest extends WebTestCase
         self::assertResponseHeaderSame('Content-Type', 'application/json');
         self::assertSame(
             ['status' => 'ok', 'db' => true],
-            json_decode((string) $client->getResponse()->getContent(), true, flags: JSON_THROW_ON_ERROR),
+            json_decode((string) $client->getResponse()->getContent(), true, flags: \JSON_THROW_ON_ERROR),
         );
     }
 }
