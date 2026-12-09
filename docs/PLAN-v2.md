@@ -196,9 +196,9 @@ Requisitos: [PRD.md](PRD.md). Sustituye a [PLAN.md](PLAN.md) a partir de la part
 **Objetivo:** ver los gastos e ingresos totales por mes y por categoría.
 
 - [x] API `GET /api/summary?from&to` con totales de gastos e ingresos por mes y por categoría (contrato en [docs/api/summary.md](api/summary.md))
-- [ ] Pantalla Resumen según el diseño: tablas de totales con filtro de fechas
-- [ ] Tests: totales correctos con datos conocidos, rango de fechas, "sin categoría" como grupo, aislamiento entre usuarios
-  - Nota: backend hecho (`backend/tests/Controller/SummaryControllerTest.php`); faltan los de la pantalla (Vitest/e2e)
+- [x] Pantalla Resumen según el diseño: tablas de totales con filtro de fechas
+- [x] Tests: totales correctos con datos conocidos, rango de fechas, "sin categoría" como grupo, aislamiento entre usuarios
+  - Nota: backend en `backend/tests/Controller/SummaryControllerTest.php`; pantalla en `frontend/src/views/__tests__/SummaryView.spec.ts` y `frontend/e2e/summary.spec.ts`
 
 **Terminado cuando:**
 - En el navegador, los totales de un mes coinciden con la suma de ese mes filtrada en Movimientos.

@@ -14,6 +14,10 @@ const dates = new Intl.DateTimeFormat('es-ES', {
 
 const weekdays = new Intl.DateTimeFormat('es-ES', { weekday: 'long' })
 
+const months = new Intl.DateTimeFormat('es-ES', { month: 'long', year: 'numeric' })
+
+const percents = new Intl.NumberFormat('es-ES', { style: 'percent', maximumFractionDigits: 1 })
+
 // '-1234.5' → '−1.234,50 €' (los negativos con el signo menos tipográfico U+2212).
 export function formatEuros(amount: string): string {
   return euros.format(Number(amount)).replace('-', '−')
@@ -38,6 +42,16 @@ export function formatTimestamp(isoDateTime: string): string {
 export function formatDayHeader(isoDate: string): string {
   const weekday = weekdays.format(localDate(isoDate))
   return `${weekday.charAt(0).toUpperCase()}${weekday.slice(1)}, ${formatDate(isoDate)}`
+}
+
+// Mes de la API: '2026-11' → 'noviembre de 2026'.
+export function formatMonth(isoMonth: string): string {
+  return months.format(localDate(`${isoMonth}-01`))
+}
+
+// Proporción: 0.1234 → '12,3 %' (negativos con «−», como los importes).
+export function formatPercent(ratio: number): string {
+  return percents.format(ratio).replace('-', '−')
 }
 
 // Medianoche local, para que la zona horaria no cambie el día.

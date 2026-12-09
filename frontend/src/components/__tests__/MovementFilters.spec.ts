@@ -75,52 +75,17 @@ describe('MovementFilters', () => {
     wrapper.unmount()
   })
 
-  it('elige un mes reciente o todas las fechas', async () => {
-    const wrapper = await mountFilters()
+  it('lleva el periodo elegido a los filtros, sin tocar los demás', async () => {
+    const wrapper = await mountFilters({ ...NO_FILTERS, q: 'mercadona' })
     const month = recentMonths(new Date())[1]!
 
     await pick(wrapper, 'Periodo', month.label)
-    expect(lastFilters(wrapper)).toMatchObject({ from: month.from, to: month.to })
-    expect(dropdown(wrapper, 'Periodo').find('button').text()).toBe(month.label)
-
-    await pick(wrapper, 'Periodo', 'Todas las fechas')
-    expect(lastFilters(wrapper)).toMatchObject({ from: '', to: '' })
-    wrapper.unmount()
-  })
-
-  it('aplica un rango personalizado en dd/mm/aaaa, aunque vaya al revés', async () => {
-    const wrapper = await mountFilters()
-    const dd = dropdown(wrapper, 'Periodo')
-    await dd.find('button[aria-haspopup="listbox"]').trigger('click')
-
-    const [from, to] = dd.findAll('.g-dd__range input')
-    await from!.setValue('15/11/2026')
-    await to!.setValue('01/11/2026')
-    await dd
-      .findAll('button')
-      .find((b) => b.text() === 'Aplicar')!
-      .trigger('click')
-
-    expect(lastFilters(wrapper)).toMatchObject({ from: '2026-11-01', to: '2026-11-15' })
-    expect(dd.find('[role="listbox"]').exists()).toBe(false)
-    expect(dd.find('button').text()).toBe('01/11/2026 – 15/11/2026')
-    wrapper.unmount()
-  })
-
-  it('no aplica un rango con fechas no válidas y lo marca', async () => {
-    const wrapper = await mountFilters()
-    const dd = dropdown(wrapper, 'Periodo')
-    await dd.find('button[aria-haspopup="listbox"]').trigger('click')
-
-    await dd.find('.g-dd__range input').setValue('31/02/2026')
-    await dd
-      .findAll('button')
-      .find((b) => b.text() === 'Aplicar')!
-      .trigger('click')
-
-    expect(wrapper.emitted('update:modelValue')).toBeUndefined()
-    expect(dd.find('.g-dd__range input').attributes('aria-invalid')).toBe('true')
-    expect(dd.find('[role="alert"]').exists()).toBe(true)
+    expect(lastFilters(wrapper)).toEqual({
+      ...NO_FILTERS,
+      q: 'mercadona',
+      from: month.from,
+      to: month.to,
+    })
     wrapper.unmount()
   })
 

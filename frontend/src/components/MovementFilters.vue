@@ -1,11 +1,12 @@
 <script setup lang="ts">
 import { computed, onMounted, ref, watch } from 'vue'
-import { Calendar, Search } from '@lucide/vue'
-import { formatDate, parseAmount, parseDate } from '@/utils/format'
-import { recentMonths, UNCATEGORIZED, type MovementFilters } from '@/utils/movementFilters'
+import { Search } from '@lucide/vue'
+import { parseAmount } from '@/utils/format'
+import { UNCATEGORIZED, type MovementFilters } from '@/utils/movementFilters'
 import { useCategoriesStore } from '@/stores/categories'
 import BaseDropdown from './BaseDropdown.vue'
 import CategoryIcon from './CategoryIcon.vue'
+import PeriodFilter, { type Period } from './PeriodFilter.vue'
 
 // Barra de filtros de Movimientos (docs/design/Gastos/README.md, «Movimientos»;
 // pantalla FiltroPeriodo): búsqueda, periodo, categoría, tipo e importe. Cada
@@ -16,8 +17,6 @@ const filters = defineModel<MovementFilters>({ required: true })
 const categories = useCategoriesStore()
 
 const ALL = ''
-const CUSTOM = 'custom'
-const months = recentMonths(new Date())
 
 const KINDS = [
   { value: '', label: 'Todos' },
@@ -35,61 +34,12 @@ onMounted(() => {
   if (!categories.loaded) categories.load().catch(() => {})
 })
 
-// --- Periodo: todas las fechas, un mes reciente o un rango personalizado.
-
-const customLabel = computed(() => {
-  const { from, to } = filters.value
-  if (from && to) return `${formatDate(from)} – ${formatDate(to)}`
-  if (from) return `Desde ${formatDate(from)}`
-  if (to) return `Hasta ${formatDate(to)}`
-  return ''
-})
+// --- Periodo (componente PeriodFilter)
 
 const period = computed({
-  get() {
-    const { from, to } = filters.value
-    if (!from && !to) return ALL
-    return months.find((m) => m.from === from && m.to === to)?.value ?? CUSTOM
-  },
-  set(value: string) {
-    const month = months.find((m) => m.value === value)
-    if (value === ALL) update({ from: '', to: '' })
-    else if (month) update({ from: month.from, to: month.to })
-  },
+  get: () => ({ from: filters.value.from, to: filters.value.to }),
+  set: (value: Period) => update(value),
 })
-
-// El rango activo aparece como opción elegida al final de la lista.
-const periodOptions = computed(() => [
-  { value: ALL, label: 'Todas las fechas' },
-  ...months.map((m) => ({ value: m.value, label: m.label })),
-  ...(period.value === CUSTOM ? [{ value: CUSTOM, label: customLabel.value }] : []),
-])
-
-const fromText = ref('')
-const toText = ref('')
-const rangeInvalid = ref(false)
-
-watch(
-  () => [filters.value.from, filters.value.to],
-  ([from, to]) => {
-    fromText.value = from ? formatDate(from) : ''
-    toText.value = to ? formatDate(to) : ''
-    rangeInvalid.value = false
-  },
-  { immediate: true },
-)
-
-// Hace falta al menos una fecha; si van al revés, se intercambian.
-function applyRange(close: () => void) {
-  const from = fromText.value.trim() ? parseDate(fromText.value) : ''
-  const to = toText.value.trim() ? parseDate(toText.value) : ''
-  if (from === null || to === null || (!from && !to)) {
-    rangeInvalid.value = true
-    return
-  }
-  update(from && to && from > to ? { from: to, to: from } : { from, to })
-  close()
-}
 
 // --- Categoría
 
@@ -149,50 +99,7 @@ function amountText(amount: string) {
       />
     </label>
 
-    <BaseDropdown
-      v-model="period"
-      class="movement-filters__period"
-      :options="periodOptions"
-      label="Periodo"
-    >
-      <template #icon="{ place }">
-        <Calendar v-if="place === 'button'" class="movement-filters__muted" :size="18" />
-      </template>
-      <template #footer="{ close }">
-        <div class="g-dd__range">
-          <label>
-            Desde
-            <input
-              v-model="fromText"
-              class="g-input g-input--sm"
-              type="text"
-              inputmode="numeric"
-              placeholder="dd/mm/aaaa"
-              :aria-invalid="rangeInvalid"
-              @keydown.enter="applyRange(close)"
-            />
-          </label>
-          <label>
-            Hasta
-            <input
-              v-model="toText"
-              class="g-input g-input--sm"
-              type="text"
-              inputmode="numeric"
-              placeholder="dd/mm/aaaa"
-              :aria-invalid="rangeInvalid"
-              @keydown.enter="applyRange(close)"
-            />
-          </label>
-          <p v-if="rangeInvalid" class="movement-filters__error" role="alert">
-            Escribe al menos una fecha como dd/mm/aaaa.
-          </p>
-          <button class="g-btn g-btn--primary g-btn--sm" type="button" @click="applyRange(close)">
-            Aplicar
-          </button>
-        </div>
-      </template>
-    </BaseDropdown>
+    <PeriodFilter v-model="period" class="movement-filters__period" />
 
     <BaseDropdown
       v-model="category"
@@ -273,23 +180,11 @@ function amountText(amount: string) {
   flex: 0 0 220px;
 }
 
-.movement-filters__muted {
-  flex: none;
-  color: var(--text-muted);
-}
-
 .movement-filters__dot {
   flex: none;
   width: 10px;
   height: 10px;
   border-radius: var(--radius-full);
-}
-
-.movement-filters__error {
-  grid-column: 1 / -1;
-  margin: 0;
-  font: var(--text-small);
-  color: var(--expense);
 }
 
 .g-filters [aria-invalid='true'] {
