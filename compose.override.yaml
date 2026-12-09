@@ -7,12 +7,9 @@ services:
     extra_hosts:
       - "host.docker.internal:host-gateway"
     volumes:
-      # Directorio temporal de la extensión de VS Code junstyle.php-cs-fixer (php-cs-fixer.tmpDir
-      # en .vscode/settings.json), con la misma ruta que en el host. create_host_path: false
-      # evita que Docker lo cree como root, porque entonces la extensión no podría escribir
-      # en él. Si falta (se borra al reiniciar): mkdir -p /tmp/php-cs-fixer-vscode
-      - type: bind
-        source: /tmp/php-cs-fixer-vscode
-        target: /tmp/php-cs-fixer-vscode
-        bind:
-          create_host_path: false
+      # /tmp del host, para la extensión de VS Code junstyle.php-cs-fixer: deja la copia del
+      # documento a formatear en php-cs-fixer.tmpDir (/tmp/php-cs-fixer-vscode, en
+      # .vscode/settings.json) y backend/bin/php-cs-fixer-docker traduce la ruta a /host-tmp.
+      # Se monta /tmp entero porque siempre existe; un subdirectorio se borra al reiniciar
+      # y Docker no arrancaría (o lo crearía como root y la extensión no podría escribir).
+      - /tmp:/host-tmp
