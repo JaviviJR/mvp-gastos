@@ -391,3 +391,7 @@ criterio de terminado.
 - «Por categoría» muestra por defecto barras HTML (`components/SummaryCategoryBars.vue`, prop `bars`) y, tras «Ver como tabla / Ver gráfico» (`showCategoriesTable` en la vista, botón oculto con el mes cargando o vacío), la tabla de antes, que da los ingresos por categoría. Las filas salen de `categoryBars(categories, totalExpense)` en `summaryCharts.ts`, que también exporta `share()` (antes local de la vista, la usa también la tasa de ahorro).
 - Decisiones: las categorías sin gasto (Nómina) no salen en las barras; sin ninguna con gasto, «Sin gastos este mes.». Ancho de barra en % del gasto total del mes (céntimos; decisión del propietario, el diseño usaba la categoría de más gasto), igual que el % mostrado; «sin categoría» en `--sin-categoria`; barras `aria-hidden`.
 - Bloque 4: probar a mano que barras y tabla de categorías coinciden en gasto y %, y que el botón «Ver como tabla» de cada tarjeta es independiente. Los tests con importes usan NBSP (`formatEuros`), no espacio normal.
+
+**Bloque 4 (hecho, verificación):**
+- Verde: phpunit (87), Vitest (157), lint, type-check y Playwright (23, Firefox). No hay casillas pendientes en la Parte 11 de docs/PLAN-v2.md.
+- Pendiente: la comprobación manual en el navegador (lista del bloque 4). El mes elegido se queda en un ref de la vista, sin URL (decidido en el bloque 2).

@@ -212,7 +212,7 @@ Requisitos: [PRD.md](PRD.md). Sustituye a [PLAN.md](PLAN.md) a partir de la part
 
 - [x] Gráfico de barras de ingresos y gastos por mes (Chart.js), con la tabla como alternativa («Ver como tabla / Ver gráfico»)
 - [x] Selector de Resumen solo con los últimos 12 meses, sin «Todas las fechas» ni rango personalizado. Movimientos mantiene su selector como está
-- [x] Por defecto, el último mes con movimientos; el mes elegido va en la URL
+- [x] Por defecto, el último mes con movimientos; el mes elegido se guarda en la vista, sin URL
 - [x] Las cifras y «Por categoría» siguen al mes elegido. El gráfico y la tabla de meses muestran siempre los últimos 12 meses (no cambian con el selector), con el mes elegido resaltado; pulsar un mes lo elige
 - [x] Gráfico de gasto por categoría (barras HTML, sin donut: ver el diseño)
 - [x] Usan los datos de `/api/summary` (sin cambios en el backend)
