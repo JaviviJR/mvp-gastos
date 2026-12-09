@@ -6,6 +6,7 @@ import CategoriesView from '../views/CategoriesView.vue'
 import HistoryView from '../views/HistoryView.vue'
 import LoginView from '../views/LoginView.vue'
 import MovementsView from '../views/MovementsView.vue'
+import SummaryView from '../views/SummaryView.vue'
 
 // https://router.vuejs.org/guide/advanced/meta.html#TypeScript
 declare module 'vue-router' {
@@ -26,6 +27,7 @@ const router = createRouter({
       component: AppLayout,
       children: [
         { path: '', name: 'movements', component: MovementsView },
+        { path: 'resumen', name: 'summary', component: SummaryView },
         { path: 'categorias', name: 'categories', component: CategoriesView },
         { path: 'historico', name: 'history', component: HistoryView },
       ],

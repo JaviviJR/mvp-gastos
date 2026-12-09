@@ -34,6 +34,14 @@ describe('router', () => {
     expect(router.currentRoute.value.name).toBe('movements')
   })
 
+  it('con sesión, /resumen abre el Resumen', async () => {
+    mockApi({ 'GET /me': jsonResponse(200, { id: 1, username: 'ana' }) })
+
+    const router = await startAt('/resumen')
+
+    expect(router.currentRoute.value.name).toBe('summary')
+  })
+
   it('con sesión, el login lleva a Movimientos', async () => {
     mockApi({ 'GET /me': jsonResponse(200, { id: 1, username: 'ana' }) })
 

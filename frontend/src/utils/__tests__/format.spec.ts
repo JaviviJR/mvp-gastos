@@ -3,6 +3,8 @@ import {
   formatDate,
   formatDayHeader,
   formatEuros,
+  formatMonth,
+  formatPercent,
   formatSignedEuros,
   formatTimestamp,
   parseAmount,
@@ -75,5 +77,24 @@ describe('parseDate', () => {
     for (const text of ['', '5/3/2026', '2026-03-05', '31/02/2026', '00/01/2026']) {
       expect(parseDate(text)).toBeNull()
     }
+  })
+})
+
+describe('formatMonth', () => {
+  it('pone el nombre del mes en minúscula y el año', () => {
+    expect(formatMonth('2026-11')).toBe('noviembre de 2026')
+    expect(formatMonth('2027-01')).toBe('enero de 2027')
+  })
+})
+
+describe('formatPercent', () => {
+  it('redondea a un decimal, con espacio fijo antes de %', () => {
+    expect(formatPercent(0.1234)).toBe('12,3\u00a0%')
+    expect(formatPercent(1)).toBe('100\u00a0%')
+    expect(formatPercent(0)).toBe('0\u00a0%')
+  })
+
+  it('usa el signo menos tipográfico en negativos', () => {
+    expect(formatPercent(-0.05)).toBe('−5\u00a0%')
   })
 })

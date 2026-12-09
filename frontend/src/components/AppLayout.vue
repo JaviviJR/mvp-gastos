@@ -28,6 +28,7 @@ async function signOut() {
       <!-- RouterLink pone aria-current="page" en el enlace activo. El resto de secciones llegan con sus pantallas. -->
       <nav class="g-nav__links" aria-label="Principal">
         <RouterLink class="g-nav__link" :to="{ name: 'movements' }">Movimientos</RouterLink>
+        <RouterLink class="g-nav__link" :to="{ name: 'summary' }">Resumen</RouterLink>
         <RouterLink class="g-nav__link" :to="{ name: 'categories' }">Categorías</RouterLink>
         <RouterLink class="g-nav__link" :to="{ name: 'history' }">Histórico</RouterLink>
       </nav>
