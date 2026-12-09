@@ -12,7 +12,8 @@ import PeriodFilter, { type Period } from '@/components/PeriodFilter.vue'
 
 // Pantalla Resumen (Resumen.dc.html): ingresos y gastos del periodo, por mes y
 // por categoría, en tablas. Los gráficos del diseño llegan en la Parte 11, en
-// estas mismas tarjetas. Sin la comparación con el mes anterior: la API no la da.
+// estas mismas tarjetas. Sin la variación frente al mes anterior: está pendiente
+// en docs/IDEAS.md (la calculará el backend).
 const route = useRoute()
 const router = useRouter()
 const imports = useImportsStore()
