@@ -61,7 +61,7 @@ Además, como soporte de lo anterior:
 1. **Login**: usuario y contraseña.
 2. **Importar**: subir el fichero y ver el resumen del resultado.
 3. **Movimientos**: tabla con filtros. Desde aquí se asigna la categoría a mano y se piden sugerencias a la IA (de un movimiento o de una selección), que el usuario acepta o modifica.
-4. **Resumen**: totales y gráficos por mes y por categoría, filtrables por rango de fechas.
+4. **Resumen**: totales y gasto por categoría de un mes (por defecto, el último con movimientos) y gráfico de ingresos y gastos de los últimos 12 meses.
 5. **Categorías**: crear, editar (nombre, color e icono) y borrar. Al borrar una categoría, sus movimientos quedan sin categoría.
 6. **Histórico de importaciones**: listado de solo consulta con fecha de importación, nombre del fichero, periodo cubierto, número de movimientos nuevos, categorizados automáticamente y duplicados.
 

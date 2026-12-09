@@ -206,17 +206,22 @@ Requisitos: [PRD.md](PRD.md). Sustituye a [PLAN.md](PLAN.md) a partir de la part
 
 ---
 
-## Parte 11 — Gráficos
+## Parte 11 — Gráficos y Resumen por mes
 
-**Objetivo:** ver el gasto por mes y por categoría en gráficos.
+**Objetivo:** que Resumen muestre un mes (por defecto, el último con movimientos) en las cifras y en el gasto por categoría, y que el gráfico de ingresos y gastos muestre siempre los últimos 12 meses.
 
-- [x] Gráfico de barras: gasto por mes
-- [ ] Gráfico por categoría (barras o donut)
-- [x] Usan los datos de `/api/summary` y el mismo filtro de fechas
-- [ ] Test Vitest: los gráficos reciben los datos esperados (hecho el de meses; falta el gráfico por categoría)
+- [x] Gráfico de barras de ingresos y gastos por mes (Chart.js), con la tabla como alternativa («Ver como tabla / Ver gráfico»)
+- [ ] Selector de Resumen solo con los últimos 12 meses, sin «Todas las fechas» ni rango personalizado. Movimientos mantiene su selector como está
+- [ ] Por defecto, el último mes con movimientos; el mes elegido va en la URL
+- [ ] Las cifras y «Por categoría» siguen al mes elegido. El gráfico y la tabla de meses muestran siempre los últimos 12 meses (no cambian con el selector), con el mes elegido resaltado; pulsar un mes lo elige
+- [ ] Gráfico de gasto por categoría (barras HTML, sin donut: ver el diseño)
+- [ ] Usan los datos de `/api/summary` (sin cambios en el backend)
+- [ ] Tests Vitest: los gráficos reciben los datos esperados (hecho el de meses; faltan el mes por defecto, el selector y el gráfico por categoría)
 
 **Terminado cuando:**
-- En Resumen se ven ambos gráficos y cambian al modificar el rango de fechas.
+- Al abrir Resumen se ve el último mes con movimientos.
+- Al cambiar de mes cambian las cifras y el gasto por categoría, pero no el gráfico de 12 meses; al pulsar un mes en el gráfico, se elige ese mes.
+- Movimientos sigue ofreciendo «Todas las fechas» y el rango personalizado.
 - Tests en verde.
 
 ---
