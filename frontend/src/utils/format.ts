@@ -16,6 +16,15 @@ const weekdays = new Intl.DateTimeFormat('es-ES', { weekday: 'long' })
 
 const months = new Intl.DateTimeFormat('es-ES', { month: 'long', year: 'numeric' })
 
+const shortMonths = new Intl.DateTimeFormat('es-ES', { month: 'short' })
+
+const axisEuros = new Intl.NumberFormat('es-ES', {
+  style: 'currency',
+  currency: 'EUR',
+  useGrouping: 'always',
+  maximumFractionDigits: 0,
+})
+
 const percents = new Intl.NumberFormat('es-ES', { style: 'percent', maximumFractionDigits: 1 })
 
 // '-1234.5' → '−1.234,50 €' (los negativos con el signo menos tipográfico U+2212).
@@ -47,6 +56,17 @@ export function formatDayHeader(isoDate: string): string {
 // Mes de la API: '2026-11' → 'noviembre de 2026'.
 export function formatMonth(isoMonth: string): string {
   return months.format(localDate(`${isoMonth}-01`))
+}
+
+// Mes abreviado de los gráficos: '2026-11' → 'Nov'.
+export function formatShortMonth(isoMonth: string): string {
+  const name = shortMonths.format(localDate(`${isoMonth}-01`))
+  return `${name.charAt(0).toUpperCase()}${name.slice(1)}`
+}
+
+// Etiqueta del eje de importes, sin decimales: 1000 → '1.000 €'.
+export function formatAxisEuros(amount: number): string {
+  return axisEuros.format(amount).replace('-', '−')
 }
 
 // Proporción: 0.1234 → '12,3 %' (negativos con «−», como los importes).

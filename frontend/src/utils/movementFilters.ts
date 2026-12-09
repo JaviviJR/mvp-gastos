@@ -75,17 +75,32 @@ const monthNames = new Intl.DateTimeFormat('es-ES', { month: 'long' })
 
 // El mes de today y los anteriores, del más reciente al más antiguo.
 export function recentMonths(today: Date, count = 12): MonthPeriod[] {
-  return Array.from({ length: count }, (_, i) => {
-    const first = new Date(today.getFullYear(), today.getMonth() - i, 1)
-    const last = new Date(first.getFullYear(), first.getMonth() + 1, 0)
-    const name = monthNames.format(first)
-    return {
-      value: isoDate(first).slice(0, 7),
-      label: `${name.charAt(0).toUpperCase()}${name.slice(1)} ${first.getFullYear()}`,
-      from: isoDate(first),
-      to: isoDate(last),
-    }
-  })
+  return Array.from({ length: count }, (_, i) =>
+    periodOf(new Date(today.getFullYear(), today.getMonth() - i, 1)),
+  )
+}
+
+// Rango de recentMonths: del día 1 del mes más antiguo al último día del de today.
+export function recentMonthsRange(today: Date, count = 12): { from: string; to: string } {
+  const months = recentMonths(today, count)
+  return { from: months[months.length - 1]!.from, to: months[0]!.to }
+}
+
+// Un mes de la API como periodo: '2026-02' → del 2026-02-01 al 2026-02-28.
+export function monthPeriod(isoMonth: string): MonthPeriod {
+  const [year, month] = isoMonth.split('-').map(Number)
+  return periodOf(new Date(year!, month! - 1, 1))
+}
+
+function periodOf(first: Date): MonthPeriod {
+  const last = new Date(first.getFullYear(), first.getMonth() + 1, 0)
+  const name = monthNames.format(first)
+  return {
+    value: isoDate(first).slice(0, 7),
+    label: `${name.charAt(0).toUpperCase()}${name.slice(1)} ${first.getFullYear()}`,
+    from: isoDate(first),
+    to: isoDate(last),
+  }
 }
 
 function isoDate(date: Date): string {

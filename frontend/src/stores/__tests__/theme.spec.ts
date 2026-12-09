@@ -36,13 +36,25 @@ describe('theme store', () => {
 
   it('en modo Sistema se repinta cuando cambia el sistema', () => {
     const query = mockSystemDark(false)
-    freshThemeStore().initTheme()
+    const theme = freshThemeStore()
+    theme.initTheme()
     expect(document.documentElement.dataset.theme).toBe('light')
+    expect(theme.appliedTheme).toBe('light')
 
     query.matches = true
     query.addEventListener.mock.calls[0]![1]()
 
     expect(document.documentElement.dataset.theme).toBe('dark')
+    expect(theme.appliedTheme).toBe('dark')
+  })
+
+  it('expone el tema que se ve al elegirlo', () => {
+    mockSystemDark(false)
+    const theme = freshThemeStore()
+
+    theme.setTheme('dark')
+
+    expect(theme.appliedTheme).toBe('dark')
   })
 
   it('guarda la elección y la recupera al volver', () => {

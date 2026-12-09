@@ -3,8 +3,10 @@ import {
   filtersFromQuery,
   filtersToQuery,
   hasFilters,
+  monthPeriod,
   NO_FILTERS,
   recentMonths,
+  recentMonthsRange,
 } from '../movementFilters'
 
 describe('filtersFromQuery', () => {
@@ -70,5 +72,32 @@ describe('recentMonths', () => {
       '2026-01',
       '2025-12',
     ])
+  })
+})
+
+describe('recentMonthsRange', () => {
+  it('va del día 1 de hace 11 meses al último día del mes actual', () => {
+    expect(recentMonthsRange(new Date(2026, 11, 9))).toEqual({
+      from: '2026-01-01',
+      to: '2026-12-31',
+    })
+  })
+
+  it('cruza el cambio de año', () => {
+    expect(recentMonthsRange(new Date(2026, 1, 15))).toEqual({
+      from: '2025-03-01',
+      to: '2026-02-28',
+    })
+  })
+})
+
+describe('monthPeriod', () => {
+  it('da el primer y el último día del mes', () => {
+    expect(monthPeriod('2028-02')).toEqual({
+      value: '2028-02',
+      label: 'Febrero 2028',
+      from: '2028-02-01',
+      to: '2028-02-29',
+    })
   })
 })

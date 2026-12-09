@@ -1,49 +1,54 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
-import { useRoute, useRouter } from 'vue-router'
-import { ChartColumn, CircleAlert, SearchX, Upload } from '@lucide/vue'
+import { ChartColumn, CircleAlert, Upload } from '@lucide/vue'
 import { api } from '@/api/client'
 import type { Summary } from '@/api/summary'
-import { formatEuros, formatMonth, formatPercent, formatSignedEuros } from '@/utils/format'
-import { filtersFromQuery, filtersToQuery, NO_FILTERS } from '@/utils/movementFilters'
+import { formatEuros, formatMonth, formatSignedEuros } from '@/utils/format'
+import { categoryBars, share } from '@/utils/summaryCharts'
+import { monthPeriod, recentMonths, recentMonthsRange } from '@/utils/movementFilters'
 import { useImportsStore } from '@/stores/imports'
+import BaseDropdown from '@/components/BaseDropdown.vue'
 import CategoryIcon from '@/components/CategoryIcon.vue'
-import PeriodFilter, { type Period } from '@/components/PeriodFilter.vue'
+import SummaryCategoryBars from '@/components/SummaryCategoryBars.vue'
+import SummaryMonthsChart from '@/components/SummaryMonthsChart.vue'
 
-// Pantalla Resumen (Resumen.dc.html): ingresos y gastos del periodo, por mes y
-// por categoría, en tablas. Los gráficos del diseño llegan en la Parte 11, en
-// estas mismas tarjetas. Sin la comparación con el mes anterior: la API no la da.
-const route = useRoute()
-const router = useRouter()
+// Pantalla Resumen (Resumen.dc.html), por meses. Las cifras y «Por categoría»
+// son del mes elegido; el gráfico (o la tabla) de meses, siempre de los últimos
+// 12 meses. Por eso hay dos peticiones a /api/summary: la del mes no se deriva
+// de la de 12 meses porque allí las categorías siguen el orden del rango.
+// Sin la variación frente al mes anterior: está pendiente en docs/IDEAS.md.
 const imports = useImportsStore()
-const summary = ref<Summary | null>(null)
-const loading = ref(false)
-const loadFailed = ref(false)
 
-// El periodo va en la URL (?from=…&to=…) con los nombres de la API y de
-// Movimientos: el mismo mes da los mismos totales en las dos pantallas.
-const period = computed({
-  get: (): Period => {
-    const { from, to } = filtersFromQuery(route.query)
-    return { from, to }
-  },
-  set: (value: Period) => router.push({ query: filtersToQuery({ ...NO_FILTERS, ...value }) }),
+const today = new Date()
+const monthOptions = recentMonths(today).map(({ value, label }) => ({ value, label }))
+
+// Mes elegido. No va en la URL: se pierde al recargar o al salir de Resumen, y
+// al entrar se elige el mes por defecto.
+const selectedMonth = ref<string | null>(null)
+
+const year = ref<Summary | null>(null)
+const yearLoading = ref(true)
+const yearFailed = ref(false)
+const month = ref<Summary | null>(null)
+const monthLoading = ref(true)
+const monthFailed = ref(false)
+const loadFailed = computed(() => yearFailed.value || monthFailed.value)
+
+// Por defecto, el último mes con movimientos: la API da los meses del primero
+// al último con movimientos del rango.
+const defaultMonth = computed(() => {
+  const months = year.value?.months ?? []
+  return months[months.length - 1]?.month ?? null
 })
-const filtered = computed(() => period.value.from !== '' || period.value.to !== '')
 
-const noMovements = computed(() => summary.value?.months.length === 0)
-const isEmpty = computed(() => noMovements.value && !filtered.value)
-const noResults = computed(() => noMovements.value && filtered.value)
+// La tarjeta de meses alterna entre el gráfico y la tabla con los mismos datos.
+const showMonthsTable = ref(false)
 
-// Las proporciones se calculan en céntimos enteros, sin arrastrar decimales.
-const cents = (amount: string) => Math.round(Number(amount) * 100)
-
-function share(part: string, total: string): string {
-  return cents(total) === 0 ? '—' : formatPercent(cents(part) / cents(total))
-}
+const isEmpty = computed(() => year.value?.months.length === 0)
+const monthIsEmpty = computed(() => month.value?.months.length === 0)
 
 const kpis = computed(() => {
-  const totals = summary.value?.totals
+  const totals = month.value?.totals
   if (!totals) return []
   return [
     { label: 'Ingresos', value: formatEuros(totals.income), key: 'var(--chart-in)' },
@@ -54,7 +59,7 @@ const kpis = computed(() => {
 })
 
 const monthRows = computed(() =>
-  (summary.value?.months ?? []).map((m) => ({
+  (year.value?.months ?? []).map((m) => ({
     month: m.month,
     label: formatMonth(m.month),
     income: formatEuros(m.income),
@@ -63,9 +68,17 @@ const monthRows = computed(() =>
   })),
 )
 
+const categoryBarRows = computed(() =>
+  categoryBars(month.value?.categories ?? [], month.value?.totals.expense ?? '0'),
+)
+
+// La tarjeta «Por categoría» alterna entre las barras (solo gasto) y la tabla
+// (gasto e ingresos).
+const showCategoriesTable = ref(false)
+
 const categoryRows = computed(() => {
-  const totalExpense = summary.value?.totals.expense ?? '0'
-  return (summary.value?.categories ?? []).map((c) => ({
+  const totalExpense = month.value?.totals.expense ?? '0'
+  return (month.value?.categories ?? []).map((c) => ({
     key: c.category?.id ?? 'none',
     category: c.category,
     name: c.category?.name ?? 'Sin categoría',
@@ -75,8 +88,9 @@ const categoryRows = computed(() => {
   }))
 })
 
+// Total de los 12 meses, para la tabla de meses.
 const totalRow = computed(() => {
-  const totals = summary.value!.totals
+  const totals = year.value!.totals
   return {
     income: formatEuros(totals.income),
     expense: formatEuros(totals.expense),
@@ -86,19 +100,46 @@ const totalRow = computed(() => {
 
 const SKELETON_ROWS = 4
 
-// Recarga al cambiar el periodo y al terminar una importación.
-watch([period, () => imports.lastImportId], load, { immediate: true })
+// Sin mes elegido, se pone el mes por defecto en cuanto se conoce.
+watch(defaultMonth, (fallback) => {
+  if (!selectedMonth.value && fallback) selectedMonth.value = fallback
+})
+watch(selectedMonth, (selected) => selected && loadMonth(selected))
+// Tras importar cambian los dos; se conserva el mes elegido.
+watch(
+  () => imports.lastImportId,
+  () => {
+    loadYear()
+    if (selectedMonth.value) loadMonth(selectedMonth.value)
+  },
+)
+loadYear()
 
-async function load() {
-  loading.value = true
-  loadFailed.value = false
-  const params = new URLSearchParams(filtersToQuery({ ...NO_FILTERS, ...period.value })).toString()
+async function loadYear() {
+  yearLoading.value = true
+  yearFailed.value = false
+  const params = new URLSearchParams(recentMonthsRange(today)).toString()
   try {
-    summary.value = await api.get<Summary>(params ? `/summary?${params}` : '/summary')
+    year.value = await api.get<Summary>(`/summary?${params}`)
   } catch {
-    loadFailed.value = true
+    yearFailed.value = true
   } finally {
-    loading.value = false
+    yearLoading.value = false
+  }
+}
+
+async function loadMonth(selected: string) {
+  monthLoading.value = true
+  monthFailed.value = false
+  const { from, to } = monthPeriod(selected)
+  try {
+    const summary = await api.get<Summary>(`/summary?${new URLSearchParams({ from, to })}`)
+    // Si entretanto se ha elegido otro mes, esta respuesta ya no vale.
+    if (selected === selectedMonth.value) month.value = summary
+  } catch {
+    monthFailed.value = true
+  } finally {
+    if (selected === selectedMonth.value) monthLoading.value = false
   }
 }
 </script>
@@ -107,7 +148,13 @@ async function load() {
   <div class="summary-view">
     <div class="summary-view__head">
       <h1 class="summary-view__title">Resumen</h1>
-      <PeriodFilter v-if="!isEmpty" v-model="period" class="summary-view__period" />
+      <BaseDropdown
+        v-if="!isEmpty"
+        v-model="selectedMonth"
+        :options="monthOptions"
+        label="Mes"
+        class="summary-view__period"
+      />
     </div>
 
     <div v-if="loadFailed" class="g-banner g-banner--error" role="alert">
@@ -121,27 +168,17 @@ async function load() {
         Aún no hay nada que resumir
       </h2>
       <p class="summary-view__empty-text">
-        Carga el Excel de tu banco y aquí verás cuánto entra y cuánto sale cada mes, y en qué.
+        No hay movimientos en los últimos 12 meses. Carga el Excel de tu banco y aquí verás cuánto
+        entra y cuánto sale cada mes, y en qué.
       </p>
       <button class="g-btn g-btn--primary" type="button" @click="imports.openDialog()">
         <Upload :size="18" />Cargar extracto
       </button>
     </section>
 
-    <section v-else-if="noResults" class="g-empty" aria-labelledby="summary-none-title">
-      <span class="g-empty__icon" aria-hidden="true"><SearchX :size="32" /></span>
-      <h2 id="summary-none-title" class="summary-view__none-title">
-        No hay movimientos en este periodo
-      </h2>
-      <p class="summary-view__empty-text">Prueba con otro periodo.</p>
-      <button class="g-btn g-btn--ghost" type="button" @click="period = { from: '', to: '' }">
-        Ver todas las fechas
-      </button>
-    </section>
-
     <template v-else>
-      <section class="summary-view__kpis" aria-label="Cifras del periodo" :aria-busy="loading">
-        <template v-if="loading">
+      <section class="summary-view__kpis" aria-label="Cifras del mes" :aria-busy="monthLoading">
+        <template v-if="monthLoading">
           <div v-for="n in 4" :key="n" class="g-kpi">
             <span class="g-skel summary-view__skel-label"></span>
             <span class="g-skel summary-view__skel-value"></span>
@@ -166,15 +203,51 @@ async function load() {
         <section
           class="g-card summary-view__months"
           aria-labelledby="summary-months-title"
-          :aria-busy="loading"
+          :aria-busy="yearLoading"
         >
-          <!-- La Parte 11 añade aquí la leyenda, el gráfico y «Ver gráfico / Ver como tabla». -->
-          <div class="g-card__head">
-            <h2 id="summary-months-title" class="g-card__title">Ingresos y gastos por mes</h2>
+          <div class="g-card__head summary-view__months-head">
+            <h2 id="summary-months-title" class="g-card__title">
+              Ingresos y gastos · últimos 12 meses
+            </h2>
+            <div class="summary-view__months-tools">
+              <template v-if="!showMonthsTable">
+                <span class="summary-view__legend">
+                  <span class="g-key" style="background: var(--chart-in)" aria-hidden="true"></span>
+                  Ingresos
+                </span>
+                <span class="summary-view__legend">
+                  <span
+                    class="g-key"
+                    style="background: var(--chart-out)"
+                    aria-hidden="true"
+                  ></span>
+                  Gastos
+                </span>
+              </template>
+              <button
+                class="g-btn g-btn--ghost g-btn--sm"
+                type="button"
+                @click="showMonthsTable = !showMonthsTable"
+              >
+                {{ showMonthsTable ? 'Ver gráfico' : 'Ver como tabla' }}
+              </button>
+            </div>
           </div>
-          <div v-if="loading" class="summary-view__skel">
+          <span
+            v-if="yearLoading && !showMonthsTable"
+            class="g-skel summary-view__skel-chart"
+          ></span>
+          <div v-else-if="yearLoading" class="summary-view__skel">
             <span v-for="n in SKELETON_ROWS" :key="n" class="g-skel"></span>
           </div>
+          <template v-else-if="!showMonthsTable">
+            <SummaryMonthsChart
+              :months="year!.months"
+              :selected="selectedMonth"
+              @select-month="selectedMonth = $event"
+            />
+            <p class="summary-view__hint">Pulsa un mes para ver sus cifras.</p>
+          </template>
           <div v-else class="summary-view__scroll">
             <table class="summary-view__table" aria-labelledby="summary-months-title">
               <thead>
@@ -208,15 +281,26 @@ async function load() {
         <section
           class="g-card summary-view__categories"
           aria-labelledby="summary-categories-title"
-          :aria-busy="loading"
+          :aria-busy="monthLoading"
         >
-          <!-- La Parte 11 añade aquí el gráfico por categoría. -->
           <div class="g-card__head">
             <h2 id="summary-categories-title" class="g-card__title">Por categoría</h2>
+            <button
+              v-if="!monthLoading && !monthIsEmpty"
+              class="g-btn g-btn--ghost g-btn--sm"
+              type="button"
+              @click="showCategoriesTable = !showCategoriesTable"
+            >
+              {{ showCategoriesTable ? 'Ver gráfico' : 'Ver como tabla' }}
+            </button>
           </div>
-          <div v-if="loading" class="summary-view__skel">
+          <div v-if="monthLoading" class="summary-view__skel">
             <span v-for="n in SKELETON_ROWS" :key="n" class="g-skel"></span>
           </div>
+          <p v-else-if="monthIsEmpty" class="summary-view__month-empty">
+            No hay movimientos este mes.
+          </p>
+          <SummaryCategoryBars v-else-if="!showCategoriesTable" :bars="categoryBarRows" />
           <div v-else class="summary-view__scroll">
             <table class="summary-view__table" aria-labelledby="summary-categories-title">
               <thead>
@@ -272,15 +356,10 @@ async function load() {
   flex: 0 1 280px;
 }
 
-.summary-view__empty-title,
-.summary-view__none-title {
+.summary-view__empty-title {
   margin: var(--space-2) 0 0;
   font: var(--text-display);
   letter-spacing: -0.02em;
-}
-
-.summary-view__none-title {
-  font: var(--text-title);
 }
 
 .summary-view__empty-text {
@@ -313,11 +392,48 @@ async function load() {
   min-width: 0;
 }
 
+.summary-view__month-empty {
+  margin: 0;
+  padding-block: var(--space-2);
+  color: var(--text-muted);
+}
+
 .summary-view__skel {
   display: flex;
   flex-direction: column;
   gap: var(--space-4);
   padding-block: var(--space-2);
+}
+
+.summary-view__months-head {
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.summary-view__months-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4);
+  font: var(--text-small);
+}
+
+.summary-view__legend {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.summary-view__skel-chart {
+  display: block;
+  height: 260px;
+}
+
+.summary-view__hint {
+  margin: var(--space-3) 0 0;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--text-muted);
 }
 
 .summary-view__skel-label {
