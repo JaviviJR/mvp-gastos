@@ -9,7 +9,7 @@ App web personal para importar extractos bancarios (Excel), categorizarlos y ver
 - Base de datos: PostgreSQL 18 (imagen `postgres:18-bookworm`, igual que producción; `serverVersion=18` en `DATABASE_URL`). En dev, contenedor propio; en producción, el PostgreSQL ya existente en la red local con un usuario propio (pedir credenciales al propietario cuando haga falta; nunca inventarlas ni commitearlas)
 - Infra: Docker Compose (nginx 1.30 stable + php + node/vite + postgres en dev). Nginx sirve el frontend y pasa `/api` al backend en el mismo dominio
 - Auth: `json_login` de Symfony con cookie de sesión (sin JWT ni CORS)
-- IA: Ollama en la red local (modelo inicial `qwen3.5:4b`, a revisar). `OLLAMA_URL` (con la IP del servidor Ollama) y `OLLAMA_MODEL` en `backend/.env`. Solo se le envían descripciones y nombres de categorías
+- IA: Ollama en la red local (modelo inicial `qwen3.5:4b`, a revisar) mediante Symfony AI 0.15 (`symfony/ai-bundle` + `symfony/ai-ollama-platform`, fijado en `^0.15`; ver docs/UPGRADE.md). `OLLAMA_URL` (con la IP del servidor Ollama), `OLLAMA_MODEL` y `OLLAMA_TIMEOUT` (segundos, 300 por defecto) en `backend/.env`; la IP real, en `backend/.env.local`. Solo se le envían descripciones y nombres de categorías. En test, la IA está simulada (`tests/Support/FakeAiPlatform.php`)
 - Cómo actualizar versiones: [docs/UPGRADE.md](docs/UPGRADE.md)
 
 ## Comandos
@@ -22,6 +22,7 @@ App web personal para importar extractos bancarios (Excel), categorizarlos y ver
 - Tests frontend: `docker compose exec node npm run test:unit -- --run` (sin `--run` se queda vigilando cambios)
 - Tests e2e: `docker compose run --rm playwright` (arranca su propio Vite y simula la API; no necesita backend ni BD). Uno solo: `docker compose run --rm playwright npx playwright test e2e/auth.spec.ts`. Informe: `docker compose run --rm -p 9323:9323 playwright npx playwright show-report --host 0.0.0.0` → http://localhost:9323
 - Migraciones: `docker compose exec php bin/console doctrine:migrations:migrate -n`
+- Probar la IA con movimientos reales (solo lee): `docker compose exec php bin/console app:suggest-categories <usuario> [--limit=10]`
 - Producción: `docker compose -f compose.yaml -f compose.prod.yaml up -d` (sin postgres; `DATABASE_URL` en `.env.prod.local`)
 
 ## Normas de código

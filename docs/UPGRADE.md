@@ -34,6 +34,10 @@ Saltar a una versión mayor (p. ej. 8.x → 9.0): pasar antes por la última men
 - Frontend: `docker compose exec node npm outdated` → `npm update` → `npm run test:unit -- --run`.
 - Si cambia la versión mayor de un paquete, leer su changelog y actualizarlo por separado.
 
+## Symfony AI
+
+`symfony/ai-bundle`, `symfony/ai-platform` y `symfony/ai-ollama-platform` están fijados en `^0.15` (versión 0.x: puede romper entre menores). No se suben sin revisar: leer el CHANGELOG de cada paquete, contrastar con la documentación (solo existe para `main`) y comprobar que `OllamaClient.php` sigue pasando `response_format` a `format` y reenviando `think`, porque `CategorySuggester` se apoya en ello. Después, `bin/phpunit` y `app:suggest-categories` contra el modelo real. Si en la nueva versión existe `PlatformOptions::HTTP_OPTIONS`, el timeout podría pasar del cliente `ollama.client` (framework.yaml) a cada llamada.
+
 ## Phpactor (solo dev, para VS Code)
 
 Va como PHAR fijado en `docker/php/Dockerfile` (etapa `dev`). Para actualizarlo: mirar https://github.com/phpactor/phpactor/releases, cambiar la versión en la URL del `ADD`, `docker compose build php` y recargar VS Code. Comprobar con `backend/bin/phpactor-docker /usr/local/bin/phpactor status`.

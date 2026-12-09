@@ -181,6 +181,27 @@ class MovementRepository extends ServiceEntityRepository
     }
 
     /**
+     * Descripciones distintas de los movimientos sin categoría del usuario, las más recientes primero.
+     *
+     * @return list<string>
+     */
+    public function findUncategorizedDescriptions(User $user, int $limit): array
+    {
+        return $this->createQueryBuilder('m')
+            ->select('m.description', 'MAX(m.bookingDate) AS HIDDEN lastDate')
+            ->join('m.account', 'a')
+            ->where('a.user = :user')
+            ->andWhere('m.category IS NULL')
+            ->groupBy('m.description')
+            ->orderBy('lastDate', 'DESC')
+            ->addOrderBy('m.description', 'ASC')
+            ->setParameter('user', $user)
+            ->setMaxResults($limit)
+            ->getQuery()
+            ->getSingleColumnResult();
+    }
+
+    /**
      * Cuántos movimientos del usuario tiene cada una de las descripciones dadas.
      *
      * @param list<string> $descriptions

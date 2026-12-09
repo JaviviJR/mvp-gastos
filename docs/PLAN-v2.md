@@ -230,8 +230,8 @@ Requisitos: [PRD.md](PRD.md). Sustituye a [PLAN.md](PLAN.md) a partir de la part
 
 **Objetivo:** pedir a la IA una categoría para uno o varios movimientos y que el usuario la confirme.
 
-- [ ] Servicio cliente de Ollama (`OLLAMA_URL` y `OLLAMA_MODEL` en `backend/.env`, modelo inicial `qwen3.5:4b`), detrás de una interfaz para poder simularlo en tests. Consultar la documentación de la API de Ollama para la versión instalada
-- [ ] Solo envía descripciones y nombres de categorías (nunca importes, saldos, IBAN ni datos del usuario)
+- [x] Servicio cliente de Ollama (`OLLAMA_URL` y `OLLAMA_MODEL` en `backend/.env`, modelo inicial `qwen3.5:4b`), detrás de una interfaz para poder simularlo en tests. Consultar la documentación de la API de Ollama para la versión instalada
+- [x] Solo envía descripciones y nombres de categorías (nunca importes, saldos, IBAN ni datos del usuario)
 - [ ] API `POST /api/movements/suggestions` (uno o una selección) → propuesta por movimiento: categoría existente o nueva
 - [ ] Al confirmar: crea la categoría si es nueva, guarda con origen `ai` y propaga como en la parte 7
 - [ ] UI: botón por fila y para la selección; el usuario acepta o cambia cada sugerencia

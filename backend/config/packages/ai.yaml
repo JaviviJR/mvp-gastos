@@ -1,0 +1,7 @@
+ai:
+    # https://symfony.com/doc/current/ai/bundles/ai-bundle.html
+    # Opciones de 0.15 en vendor/symfony/ai-bundle/config/platform/ollama.php: sin
+    # endpoint, se usa http_client tal cual (ya lleva base_uri y timeout).
+    platform:
+        ollama:
+            http_client: ollama.client
