@@ -3,11 +3,13 @@ import { computed, ref, watch } from 'vue'
 import { ChartColumn, CircleAlert, Upload } from '@lucide/vue'
 import { api } from '@/api/client'
 import type { Summary } from '@/api/summary'
-import { formatEuros, formatMonth, formatPercent, formatSignedEuros } from '@/utils/format'
+import { formatEuros, formatMonth, formatSignedEuros } from '@/utils/format'
+import { categoryBars, share } from '@/utils/summaryCharts'
 import { monthPeriod, recentMonths, recentMonthsRange } from '@/utils/movementFilters'
 import { useImportsStore } from '@/stores/imports'
 import BaseDropdown from '@/components/BaseDropdown.vue'
 import CategoryIcon from '@/components/CategoryIcon.vue'
+import SummaryCategoryBars from '@/components/SummaryCategoryBars.vue'
 import SummaryMonthsChart from '@/components/SummaryMonthsChart.vue'
 
 // Pantalla Resumen (Resumen.dc.html), por meses. Las cifras y «Por categoría»
@@ -45,13 +47,6 @@ const showMonthsTable = ref(false)
 const isEmpty = computed(() => year.value?.months.length === 0)
 const monthIsEmpty = computed(() => month.value?.months.length === 0)
 
-// Las proporciones se calculan en céntimos enteros, sin arrastrar decimales.
-const cents = (amount: string) => Math.round(Number(amount) * 100)
-
-function share(part: string, total: string): string {
-  return cents(total) === 0 ? '—' : formatPercent(cents(part) / cents(total))
-}
-
 const kpis = computed(() => {
   const totals = month.value?.totals
   if (!totals) return []
@@ -72,6 +67,14 @@ const monthRows = computed(() =>
     net: formatSignedEuros(m.net),
   })),
 )
+
+const categoryBarRows = computed(() =>
+  categoryBars(month.value?.categories ?? [], month.value?.totals.expense ?? '0'),
+)
+
+// La tarjeta «Por categoría» alterna entre las barras (solo gasto) y la tabla
+// (gasto e ingresos).
+const showCategoriesTable = ref(false)
 
 const categoryRows = computed(() => {
   const totalExpense = month.value?.totals.expense ?? '0'
@@ -280,9 +283,16 @@ async function loadMonth(selected: string) {
           aria-labelledby="summary-categories-title"
           :aria-busy="monthLoading"
         >
-          <!-- La Parte 11 añade aquí el gráfico por categoría. -->
           <div class="g-card__head">
             <h2 id="summary-categories-title" class="g-card__title">Por categoría</h2>
+            <button
+              v-if="!monthLoading && !monthIsEmpty"
+              class="g-btn g-btn--ghost g-btn--sm"
+              type="button"
+              @click="showCategoriesTable = !showCategoriesTable"
+            >
+              {{ showCategoriesTable ? 'Ver gráfico' : 'Ver como tabla' }}
+            </button>
           </div>
           <div v-if="monthLoading" class="summary-view__skel">
             <span v-for="n in SKELETON_ROWS" :key="n" class="g-skel"></span>
@@ -290,6 +300,7 @@ async function loadMonth(selected: string) {
           <p v-else-if="monthIsEmpty" class="summary-view__month-empty">
             No hay movimientos este mes.
           </p>
+          <SummaryCategoryBars v-else-if="!showCategoriesTable" :bars="categoryBarRows" />
           <div v-else class="summary-view__scroll">
             <table class="summary-view__table" aria-labelledby="summary-categories-title">
               <thead>

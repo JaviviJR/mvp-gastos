@@ -76,6 +76,8 @@ async function openSummary(page: Page, withData = true) {
 const YEAR = '?from=2025-12-01&to=2026-11-30'
 const monthsChart = (page: Page) =>
   page.getByRole('img', { name: /^Ingresos y gastos de los últimos 12 meses/ })
+const categoryRows = (page: Page) =>
+  page.getByRole('region', { name: 'Por categoría' }).getByRole('listitem')
 const kpis = (page: Page) => page.getByRole('region', { name: 'Cifras del mes' })
 
 test('al abrir Resumen se ve el último mes con movimientos', async ({ page }) => {
@@ -86,8 +88,7 @@ test('al abrir Resumen se ve el último mes con movimientos', async ({ page }) =
   await expect(kpis(page)).toContainText('42,55 €')
   await expect(page).toHaveURL(/\/resumen$/)
   await expect(monthsChart(page)).toBeVisible()
-  const categories = page.getByRole('table', { name: 'Por categoría' })
-  await expect(categories.getByRole('rowheader')).toHaveText(['Sin categoría'])
+  await expect(categoryRows(page)).toHaveText([/^Sin categoría\s*100\s*%\s*42,55\s*€$/])
   expect(requested).toEqual([YEAR, '?from=2026-11-01&to=2026-11-30'])
 })
 
@@ -106,12 +107,7 @@ test('al elegir otro mes cambian las cifras y las categorías, pero no el gráfi
 
   await expect(page.getByRole('button', { name: 'Mes Octubre 2026' })).toBeVisible()
   await expect(kpis(page)).toContainText('2.150,00 €')
-  const categories = page.getByRole('table', { name: 'Por categoría' })
-  await expect(categories.getByRole('row', { name: /Hogar/ }).getByRole('cell')).toHaveText([
-    '850,00 €',
-    '100 %',
-    '0,00 €',
-  ])
+  await expect(categoryRows(page)).toHaveText([/^Hogar\s*100\s*%\s*850,00\s*€$/])
   await expect(chart).toHaveAttribute('aria-label', label!)
   await expect(page).toHaveURL(/\/resumen$/)
   expect(requested).toEqual([
@@ -139,7 +135,10 @@ test('«Ver como tabla» muestra los meses y el total de los últimos 12 meses',
   await openSummary(page)
   await expect(monthsChart(page)).toBeVisible()
 
-  await page.getByRole('button', { name: 'Ver como tabla' }).click()
+  await page
+    .getByRole('region', { name: 'Ingresos y gastos · últimos 12 meses' })
+    .getByRole('button', { name: 'Ver como tabla' })
+    .click()
   await expect(monthsChart(page)).toBeHidden()
   const months = page.getByRole('table', { name: 'Ingresos y gastos · últimos 12 meses' })
   await expect(months.getByRole('rowheader')).toHaveText([
@@ -152,6 +151,24 @@ test('«Ver como tabla» muestra los meses y el total de los últimos 12 meses',
     '892,55 €',
     '+1.257,65 €',
   ])
+})
+
+test('«Ver como tabla» en «Por categoría» añade los ingresos de cada categoría', async ({
+  page,
+}) => {
+  await openSummary(page)
+  await page.getByRole('button', { name: /^Mes/ }).click()
+  await page.getByRole('option', { name: 'Octubre 2026' }).click()
+  // Nómina (solo ingresos) no sale en las barras.
+  await expect(categoryRows(page)).toHaveCount(1)
+
+  await page
+    .getByRole('region', { name: 'Por categoría' })
+    .getByRole('button', { name: 'Ver como tabla' })
+    .click()
+  const table = page.getByRole('table', { name: 'Por categoría' })
+  await expect(table.getByRole('rowheader')).toHaveText(['Hogar', 'Sin categoría'])
+  await expect(categoryRows(page)).toHaveCount(0)
 })
 
 test('sin movimientos, «Cargar extracto» abre el modal', async ({ page }) => {

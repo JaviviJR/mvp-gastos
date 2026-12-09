@@ -104,6 +104,11 @@ async function chooseMonth(w: VueWrapper, label: string) {
 
 const button = (w: VueWrapper, text: string) => w.findAll('button').find((b) => b.text() === text)!
 
+// La tarjeta «Por categoría» muestra las barras; la tabla, tras «Ver como tabla».
+async function showCategoriesTable(w: VueWrapper) {
+  await w.find('.summary-view__categories').find('button').trigger('click')
+}
+
 const kpiValues = (w: VueWrapper) => w.findAll('.g-kpi__value').map((v) => v.text())
 
 const rowTexts = (t: ReturnType<typeof table>, part: 'tbody' | 'tfoot') =>
@@ -146,7 +151,7 @@ describe('SummaryView', () => {
       'Ingresos',
       'Gastos',
     ])
-    expect(wrapper.findAll('table')).toHaveLength(1)
+    expect(wrapper.findAll('table')).toHaveLength(0)
   })
 
   it('el selector solo ofrece los últimos 12 meses, sin «Todas las fechas»', async () => {
@@ -206,7 +211,7 @@ describe('SummaryView', () => {
 
     await button(wrapper, 'Ver gráfico').trigger('click')
     expect(wrapper.findComponent(SummaryMonthsChart).exists()).toBe(true)
-    expect(wrapper.findAll('table')).toHaveLength(1)
+    expect(wrapper.findAll('table')).toHaveLength(0)
   })
 
   it('la tabla de meses tiene los 12 meses, meses a cero incluidos, y su total', async () => {
@@ -235,6 +240,7 @@ describe('SummaryView', () => {
 
     const { wrapper } = await mountSummary()
     await chooseMonth(wrapper, 'Septiembre 2026')
+    await showCategoriesTable(wrapper)
 
     expect(rowTexts(table(wrapper, 'Por categoría'), 'tbody')).toEqual([
       ['Hogar', '850,00 €', '95,2 %', '0,00 €'],
@@ -242,6 +248,43 @@ describe('SummaryView', () => {
       ['Nómina', '0,00 €', '0 %', '2.150,00 €'],
       ['Sin categoría', '2,55 €', '0,3 %', '0,00 €'],
     ])
+  })
+
+  it('pinta el gasto por categoría con barras relativas al gasto total', async () => {
+    mockApi(withData())
+
+    const { wrapper } = await mountSummary()
+    await chooseMonth(wrapper, 'Septiembre 2026')
+
+    const rows = wrapper.findAll('.category-bars__row')
+    // Nómina no tiene gasto: no sale. «Sin categoría» va la última y en gris.
+    expect(rows.map((r) => r.text())).toEqual([
+      'Hogar95,2 %850,00 €',
+      'Supermercado4,5 %39,90 €',
+      'Sin categoría0,3 %2,55 €',
+    ])
+    const fills = rows.map((r) => r.find('.category-bars__fill').attributes('style'))
+    expect(fills[0]).toContain('width: 95.2')
+    expect(fills[0]).toContain('var(--cat-morado)')
+    expect(fills[1]).toContain('width: 4.4')
+    expect(fills[2]).toContain('var(--sin-categoria)')
+    expect(wrapper.findAll('.summary-view__categories table')).toHaveLength(0)
+  })
+
+  it('«Ver como tabla» alterna las barras con la tabla de categorías', async () => {
+    mockApi(withData())
+
+    const { wrapper } = await mountSummary()
+    await chooseMonth(wrapper, 'Septiembre 2026')
+    await showCategoriesTable(wrapper)
+
+    expect(wrapper.findAll('.category-bars__row')).toHaveLength(0)
+    expect(table(wrapper, 'Por categoría').exists()).toBe(true)
+    expect(wrapper.find('.summary-view__categories').find('button').text()).toBe('Ver gráfico')
+
+    await showCategoriesTable(wrapper)
+
+    expect(wrapper.findAll('.category-bars__row')).toHaveLength(3)
   })
 
   it('resume el mes en cuatro cifras, con la tasa de ahorro sobre los ingresos', async () => {
@@ -273,6 +316,7 @@ describe('SummaryView', () => {
     })
 
     const { wrapper } = await mountSummary()
+    await showCategoriesTable(wrapper)
 
     expect(kpiValues(wrapper)[3]).toBe('—')
     expect(rowTexts(table(wrapper, 'Por categoría'), 'tbody')[0]![2]).toBe('—')
@@ -289,6 +333,8 @@ describe('SummaryView', () => {
       'No hay movimientos este mes.',
     )
     expect(wrapper.findAll('table')).toHaveLength(0)
+    expect(wrapper.findAll('.category-bars__row')).toHaveLength(0)
+    expect(wrapper.find('.summary-view__categories button').exists()).toBe(false)
     expect(wrapper.findComponent(SummaryMonthsChart).exists()).toBe(true)
   })
 

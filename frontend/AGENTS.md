@@ -23,7 +23,7 @@ La documentación de Vue no fija una estructura de carpetas, así que se sigue l
 - `src/assets/`: estilos (`main.css`, que se importa en la primera línea de `main.ts`).
 - Sin equivalente en la plantilla, se toman las carpetas de la [estructura de Nuxt](https://nuxt.com/docs/guide/directory-structure/app/utils), la referencia oficial más cercana del ecosistema Vue. En la raíz de `src/` solo quedan `App.vue` y `main.ts`.
   - `src/api/`: lo que habla con `/api` o describe sus respuestas. `client.ts` (cliente HTTP), `movements.ts` (tipos de la API de movimientos), `imports.ts` (tipos de la API de importaciones) y `summary.ts` (tipos de la API de resumen).
-  - `src/utils/`: funciones puras, sin estado ni marcado. `format.ts` (formatos), `categories.ts` (tipo `Category`, colores e iconos de categoría), `movementFilters.ts` (filtros de Movimientos en la URL, meses del periodo y rango de los últimos 12 meses de Resumen), `keyboard.ts` (teclado de grupos de radio y listas) y `summaryCharts.ts` (datos, opciones y colores del tema para los gráficos de Chart.js de Resumen).
+  - `src/utils/`: funciones puras, sin estado ni marcado. `format.ts` (formatos), `categories.ts` (tipo `Category`, colores e iconos de categoría), `movementFilters.ts` (filtros de Movimientos en la URL, meses del periodo y rango de los últimos 12 meses de Resumen), `keyboard.ts` (teclado de grupos de radio y listas) y `summaryCharts.ts` (datos, opciones y colores del tema para los gráficos de Chart.js de Resumen, y las filas del gasto por categoría).
 - Imports con `@/` al cruzar carpetas; relativos dentro de la misma carpeta o hacia su padre inmediato, como hace la plantilla.
 
 ## Buenas prácticas de Vue.js

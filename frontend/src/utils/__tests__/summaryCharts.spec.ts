@@ -1,7 +1,8 @@
 import { describe, expect, it, vi } from 'vitest'
 import type { ScriptableScaleContext, TooltipItem } from 'chart.js'
-import type { SummaryMonth } from '@/api/summary'
+import type { SummaryCategory, SummaryMonth } from '@/api/summary'
 import {
+  categoryBars,
   categoryPercentage,
   monthsChartData,
   monthsChartLabel,
@@ -9,6 +10,7 @@ import {
   monthTooltipFooter,
   monthTooltipLabel,
   monthTooltipTitle,
+  share,
   type ChartTheme,
 } from '../summaryCharts'
 
@@ -175,5 +177,58 @@ describe('monthsChartLabel', () => {
 
   it('sin meses lo dice', () => {
     expect(monthsChartLabel([])).toBe('Ingresos y gastos de los últimos 12 meses: sin datos.')
+  })
+})
+
+const hogar = { id: 2, name: 'Hogar', color: 'morado', icon: 'house' } as const
+const ocio = { id: 4, name: 'Ocio', color: 'rosa', icon: 'gamepad-2' } as const
+const nomina = { id: 3, name: 'Nómina', color: 'verde', icon: 'banknote' } as const
+const cat = (
+  category: SummaryCategory['category'],
+  income: string,
+  expense: string,
+): SummaryCategory => ({ category, income, expense, net: '0.00' })
+
+describe('share', () => {
+  it('da la proporción en porcentaje y «—» si el total es 0', () => {
+    expect(share('850.00', '892.45')).toBe('95,2 %')
+    expect(share('0.00', '0.00')).toBe('—')
+  })
+})
+
+describe('categoryBars', () => {
+  const categories = [
+    cat(hogar, '0.00', '800.10'),
+    cat(ocio, '0.00', '200.05'),
+    cat(nomina, '2150.00', '0.00'),
+    cat(null, '0.00', '0.10'),
+  ]
+
+  it('deja fuera las categorías sin gasto y mantiene el orden, «sin categoría» la última', () => {
+    const bars = categoryBars(categories, '1000.25')
+
+    expect(bars.map((b) => b.name)).toEqual(['Hogar', 'Ocio', 'Sin categoría'])
+    expect(bars.map((b) => b.key)).toEqual([2, 4, 'none'])
+    expect(bars[2]!.category).toBeNull()
+  })
+
+  it('da importe y % del gasto', () => {
+    const bars = categoryBars(categories, '1000.25')
+
+    expect(bars.map((b) => [b.expense, b.share])).toEqual([
+      ['800,10 €', '80 %'],
+      ['200,05 €', '20 %'],
+      ['0,10 €', '0 %'],
+    ])
+  })
+
+  it('el ancho es el % del gasto total, en céntimos', () => {
+    const bars = categoryBars(categories, '1000.25')
+
+    expect(bars.map((b) => b.width)).toEqual([(80010 / 100025) * 100, (20005 / 100025) * 100, (10 / 100025) * 100])
+  })
+
+  it('sin gasto no hay barras', () => {
+    expect(categoryBars([cat(nomina, '10.00', '0.00')], '0.00')).toEqual([])
   })
 })

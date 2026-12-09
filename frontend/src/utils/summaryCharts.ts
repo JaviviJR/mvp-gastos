@@ -1,9 +1,10 @@
 import type { ChartData, ChartOptions, TooltipItem } from 'chart.js'
-import type { SummaryMonth } from '@/api/summary'
+import type { SummaryCategory, SummaryMonth } from '@/api/summary'
 import {
   formatAxisEuros,
   formatEuros,
   formatMonth,
+  formatPercent,
   formatShortMonth,
   formatSignedEuros,
 } from './format'
@@ -194,4 +195,33 @@ export function monthsChartLabel(months: SummaryMonth[]): string {
     `Ingresos y gastos de los últimos 12 meses, ${range}: ingresos ${sum('income')}, gastos ${sum('expense')}. ` +
     `Mes con más gasto: ${formatMonth(top.month)}, ${formatEuros(top.expense)}.`
   )
+}
+
+// Proporción de `part` sobre `total`, como '95,2 %'; '—' si el total es 0.
+export function share(part: string, total: string): string {
+  return cents(total) === 0 ? '—' : formatPercent(cents(part) / cents(total))
+}
+
+export interface CategoryBar {
+  key: number | 'none'
+  category: SummaryCategory['category']
+  name: string
+  expense: string
+  share: string
+  // Ancho de la barra en %, relativo al gasto total del mes.
+  width: number
+}
+
+// Filas del gasto por categoría. Se omiten las categorías sin gasto (solo
+// ingresos) y se mantiene el orden de la API: «sin categoría» la última.
+export function categoryBars(categories: SummaryCategory[], totalExpense: string): CategoryBar[] {
+  const spending = categories.filter((c) => cents(c.expense) > 0)
+  return spending.map((c) => ({
+    key: c.category?.id ?? 'none',
+    category: c.category,
+    name: c.category?.name ?? 'Sin categoría',
+    expense: formatEuros(c.expense),
+    share: share(c.expense, totalExpense),
+    width: (cents(c.expense) / cents(totalExpense)) * 100,
+  }))
 }
