@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, ref } from 'vue'
 import { Bar } from 'vue-chartjs'
 import { BarElement, CategoryScale, Chart as ChartJS, LinearScale, Tooltip } from 'chart.js'
 import type { SummaryMonth } from '@/api/summary'
@@ -28,12 +28,20 @@ const chartTheme = computed(() => {
   return readChartTheme()
 })
 
-const data = computed(() => monthsChartData(props.months, chartTheme.value))
-const options = computed(() =>
-  monthsChartOptions(props.months, props.selected, chartTheme.value, (month) =>
+// Ancho del gráfico, para juntar las barras de cada mes (categoryPercentage en
+// summaryCharts.ts). Chart.js llama a onResize al dibujarlo y cada vez que
+// cambia de tamaño (documentación de Chart.js, «Responsive Charts»).
+const width = ref(0)
+
+const data = computed(() => monthsChartData(props.months, chartTheme.value, width.value))
+const options = computed(() => ({
+  ...monthsChartOptions(props.months, props.selected, chartTheme.value, (month) =>
     emit('select-month', month),
   ),
-)
+  onResize: (_chart: unknown, size: { width: number }) => {
+    width.value = size.width
+  },
+}))
 const ariaLabel = computed(() => monthsChartLabel(props.months))
 </script>
 

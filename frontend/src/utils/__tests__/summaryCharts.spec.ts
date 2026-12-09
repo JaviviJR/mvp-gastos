@@ -2,6 +2,7 @@ import { describe, expect, it, vi } from 'vitest'
 import type { ScriptableScaleContext, TooltipItem } from 'chart.js'
 import type { SummaryMonth } from '@/api/summary'
 import {
+  categoryPercentage,
   monthsChartData,
   monthsChartLabel,
   monthsChartOptions,
@@ -41,18 +42,18 @@ const item = (dataIndex: number, datasetIndex = 0) =>
 
 describe('monthsChartData', () => {
   it('pone un mes abreviado por barra, meses a cero incluidos', () => {
-    expect(monthsChartData(months, theme).labels).toEqual(['Sept', 'Oct', 'Nov'])
+    expect(monthsChartData(months, theme, 0).labels).toEqual(['Sept', 'Oct', 'Nov'])
   })
 
   it('da los importes de cada serie en euros como número', () => {
-    const [income, expense] = monthsChartData(months, theme).datasets
+    const [income, expense] = monthsChartData(months, theme, 0).datasets
 
     expect(income).toMatchObject({ label: 'Ingresos', data: [2150.1, 0, 0.2] })
     expect(expense).toMatchObject({ label: 'Gastos', data: [892.45, 0, 1200.1] })
   })
 
   it('usa los colores del tema y el estilo de barra del diseño', () => {
-    const [income, expense] = monthsChartData(months, theme).datasets
+    const [income, expense] = monthsChartData(months, theme, 0).datasets
 
     expect(income!.backgroundColor).toBe('#0b8a7a')
     expect(expense!.backgroundColor).toBe('#c2410c')
@@ -63,6 +64,44 @@ describe('monthsChartData', () => {
       barPercentage: 0.9,
       maxBarThickness: 26,
     })
+  })
+})
+
+// Ancho de cada barra y separación entre las dos de un mes, como los calcula
+// Chart.js con grouped: un hueco por serie y la barra centrada en él.
+function bars(monthCount: number, width: number) {
+  const slot = ((width / monthCount) * categoryPercentage(monthCount, width)) / 2
+  const bar = Math.min(26, slot * 0.9)
+  return { bar, gap: slot - bar }
+}
+
+describe('categoryPercentage', () => {
+  it('con pocos meses junta las dos barras de cada mes, al máximo de ancho', () => {
+    const { bar, gap } = bars(4, 500)
+
+    expect(bar).toBeCloseTo(26)
+    expect(gap).toBeCloseTo(2.9, 1)
+    expect(categoryPercentage(4, 500)).toBeLessThan(0.7)
+  })
+
+  it('con 12 meses y barras por debajo del máximo deja el estilo del diseño', () => {
+    expect(categoryPercentage(12, 500)).toBe(0.7)
+    expect(bars(12, 500).bar).toBeLessThan(26)
+  })
+
+  it('sin ancho o sin meses deja el estilo del diseño', () => {
+    expect(categoryPercentage(4, 0)).toBe(0.7)
+    expect(categoryPercentage(0, 500)).toBe(0.7)
+  })
+
+  it('monthsChartData lo aplica a las dos series según el ancho', () => {
+    const datasets = monthsChartData(months, theme, 600).datasets
+
+    expect(datasets.map((d) => d.categoryPercentage)).toEqual([
+      categoryPercentage(3, 600),
+      categoryPercentage(3, 600),
+    ])
+    expect(datasets[0]!.categoryPercentage).toBeLessThan(0.7)
   })
 })
 

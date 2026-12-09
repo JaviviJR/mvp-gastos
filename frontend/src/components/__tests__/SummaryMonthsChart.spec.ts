@@ -100,6 +100,17 @@ describe('SummaryMonthsChart', () => {
     expect(wrapper.emitted('select-month')).toEqual([['2026-11']])
   })
 
+  it('ajusta el ancho del par de barras al tamaño del gráfico', async () => {
+    const { wrapper, data, options } = mountChart({ months })
+    expect(data().datasets[0]!.categoryPercentage).toBe(0.7)
+
+    options().onResize!.call({} as Chart, {} as Chart, { width: 600, height: 260 })
+    await wrapper.vm.$nextTick()
+
+    // Dos meses en 600 px: el par mide 2 × 26 / 0,9 px de los 300 de cada mes.
+    expect(data().datasets[0]!.categoryPercentage).toBeCloseTo((2 * 26) / 0.9 / 300)
+  })
+
   it('vuelve a leer los colores del tema cuando cambia', async () => {
     document.documentElement.style.setProperty('--chart-in', '#0b8a7a')
     const { wrapper, theme, data } = mountChart({ months })

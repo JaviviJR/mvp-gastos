@@ -47,12 +47,33 @@ const capitalize = (text: string) => `${text.charAt(0).toUpperCase()}${text.slic
 const BAR_STYLE = {
   borderRadius: 4,
   borderSkipped: 'bottom',
-  categoryPercentage: 0.7,
   barPercentage: 0.9,
   maxBarThickness: 26,
 } as const
+const CATEGORY_PERCENTAGE = 0.7
 
-export function monthsChartData(months: SummaryMonth[], theme: ChartTheme): ChartData<'bar'> {
+// Parte de cada mes que ocupa el par de barras (categoryPercentage), según el
+// ancho del gráfico en píxeles. Chart.js reparte esa parte en un hueco por
+// serie y centra cada barra en su hueco; maxBarThickness estrecha la barra
+// pero no la mueve, así que con pocos meses las dos barras quedaban separadas.
+// Cuando las barras llegan al máximo, se reduce la parte del mes para que el
+// par mida justo dos barras máximas: quedan juntas, a unos 3 px, como en el
+// diseño. Con muchos meses (barras por debajo del máximo) se queda en 0,7.
+// Documentación de Chart.js, «Bar Chart»: barPercentage vs categoryPercentage
+// y maxBarThickness.
+export function categoryPercentage(monthCount: number, width: number): number {
+  if (monthCount === 0 || width <= 0) return CATEGORY_PERCENTAGE
+  const pairAtMax = (2 * BAR_STYLE.maxBarThickness) / BAR_STYLE.barPercentage
+  return Math.min(CATEGORY_PERCENTAGE, pairAtMax / (width / monthCount))
+}
+
+// width es el ancho del gráfico (onResize de Chart.js); 0 si aún no se conoce.
+export function monthsChartData(
+  months: SummaryMonth[],
+  theme: ChartTheme,
+  width: number,
+): ChartData<'bar'> {
+  const barStyle = { ...BAR_STYLE, categoryPercentage: categoryPercentage(months.length, width) }
   return {
     labels: months.map((m) => formatShortMonth(m.month)),
     datasets: [
@@ -60,13 +81,13 @@ export function monthsChartData(months: SummaryMonth[], theme: ChartTheme): Char
         label: 'Ingresos',
         data: months.map((m) => euros(m.income)),
         backgroundColor: theme.income,
-        ...BAR_STYLE,
+        ...barStyle,
       },
       {
         label: 'Gastos',
         data: months.map((m) => euros(m.expense)),
         backgroundColor: theme.expense,
-        ...BAR_STYLE,
+        ...barStyle,
       },
     ],
   }

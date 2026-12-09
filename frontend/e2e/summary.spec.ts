@@ -81,10 +81,10 @@ const kpis = (page: Page) => page.getByRole('region', { name: 'Cifras del mes' }
 test('al abrir Resumen se ve el último mes con movimientos', async ({ page }) => {
   const requested = await openSummary(page)
 
-  await expect(page).toHaveURL(/\/resumen\?month=2026-11$/)
   await expect(page.getByRole('heading', { name: 'Resumen', level: 1 })).toBeVisible()
   await expect(page.getByRole('button', { name: 'Mes Noviembre 2026' })).toBeVisible()
   await expect(kpis(page)).toContainText('42,55 €')
+  await expect(page).toHaveURL(/\/resumen$/)
   await expect(monthsChart(page)).toBeVisible()
   const categories = page.getByRole('table', { name: 'Por categoría' })
   await expect(categories.getByRole('rowheader')).toHaveText(['Sin categoría'])
@@ -104,7 +104,7 @@ test('al elegir otro mes cambian las cifras y las categorías, pero no el gráfi
   await expect(page.getByRole('option', { name: 'Todas las fechas' })).toHaveCount(0)
   await page.getByRole('option', { name: 'Octubre 2026' }).click()
 
-  await expect(page).toHaveURL(/\/resumen\?month=2026-10$/)
+  await expect(page.getByRole('button', { name: 'Mes Octubre 2026' })).toBeVisible()
   await expect(kpis(page)).toContainText('2.150,00 €')
   const categories = page.getByRole('table', { name: 'Por categoría' })
   await expect(categories.getByRole('row', { name: /Hogar/ }).getByRole('cell')).toHaveText([
@@ -113,6 +113,7 @@ test('al elegir otro mes cambian las cifras y las categorías, pero no el gráfi
     '0,00 €',
   ])
   await expect(chart).toHaveAttribute('aria-label', label!)
+  await expect(page).toHaveURL(/\/resumen$/)
   expect(requested).toEqual([
     YEAR,
     '?from=2026-11-01&to=2026-11-30',
@@ -123,15 +124,15 @@ test('al elegir otro mes cambian las cifras y las categorías, pero no el gráfi
 test('al pulsar un mes en el gráfico, se elige ese mes', async ({ page }) => {
   await openSummary(page)
   const chart = monthsChart(page)
-  await expect(page).toHaveURL(/\/resumen\?month=2026-11$/)
+  await expect(page.getByRole('button', { name: 'Mes Noviembre 2026' })).toBeVisible()
 
   // Dos meses: la mitad izquierda del área del gráfico es octubre.
   const box = (await chart.boundingBox())!
   await chart.click({ position: { x: box.width * 0.35, y: box.height / 2 } })
 
-  await expect(page).toHaveURL(/\/resumen\?month=2026-10$/)
   await expect(page.getByRole('button', { name: 'Mes Octubre 2026' })).toBeVisible()
   await expect(kpis(page)).toContainText('2.150,00 €')
+  await expect(page).toHaveURL(/\/resumen$/)
 })
 
 test('«Ver como tabla» muestra los meses y el total de los últimos 12 meses', async ({ page }) => {

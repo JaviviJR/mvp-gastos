@@ -1,7 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { flushPromises, mount, type VueWrapper } from '@vue/test-utils'
 import { createPinia, setActivePinia } from 'pinia'
-import { createMemoryHistory, createRouter } from 'vue-router'
 import { jsonResponse, mockApi } from '@/__tests__/test-utils'
 import { useImportsStore } from '@/stores/imports'
 import SummaryMonthsChart from '@/components/SummaryMonthsChart.vue'
@@ -74,23 +73,17 @@ const called = (fetchMock: ReturnType<typeof mockApi>) =>
 
 let wrapper: VueWrapper | null = null
 
-async function mountAt(path: string, { flush = true } = {}) {
+async function mountSummary({ flush = true } = {}) {
   const pinia = createPinia()
   setActivePinia(pinia)
-  const router = createRouter({
-    history: createMemoryHistory(),
-    routes: [{ path: '/resumen', name: 'summary', component: SummaryView }],
-  })
-  router.push(path)
-  await router.isReady()
   // El gráfico (canvas) se sustituye por un stub: aquí se prueba lo que recibe
   // y lo que emite; su contenido, en SummaryMonthsChart.spec.ts.
   wrapper = mount(SummaryView, {
-    global: { plugins: [router, pinia], stubs: { SummaryMonthsChart: true } },
+    global: { plugins: [pinia], stubs: { SummaryMonthsChart: true } },
     attachTo: document.body,
   })
   if (flush) await flushPromises()
-  return { wrapper, router }
+  return { wrapper }
 }
 
 const table = (w: VueWrapper, name: string) =>
@@ -98,6 +91,16 @@ const table = (w: VueWrapper, name: string) =>
     const id = t.attributes('aria-labelledby')
     return w.find(`#${id}`).text() === name
   })!
+
+// Elige un mes en el selector y espera a que cargue.
+async function chooseMonth(w: VueWrapper, label: string) {
+  await w.find('.g-dd__btn').trigger('click')
+  await w
+    .findAll('[role="option"]')
+    .find((o) => o.text() === label)!
+    .trigger('click')
+  await flushPromises()
+}
 
 const button = (w: VueWrapper, text: string) => w.findAll('button').find((b) => b.text() === text)!
 
@@ -119,12 +122,11 @@ describe('SummaryView', () => {
     vi.useRealTimers()
   })
 
-  it('por defecto elige el último mes con movimientos y lo pone en la URL', async () => {
+  it('por defecto elige el último mes con movimientos', async () => {
     const fetchMock = mockApi(withData())
 
-    const { wrapper, router } = await mountAt('/resumen')
+    const { wrapper } = await mountSummary()
 
-    expect(router.currentRoute.value.query).toEqual({ month: '2026-11' })
     expect(called(fetchMock)).toEqual([YEAR, NOV])
     expect(wrapper.find('.g-dd__btn').text()).toBe('Noviembre 2026')
     expect(kpiValues(wrapper)).toEqual(['0,20 €', '0,10 €', '+0,10 €', '50 %'])
@@ -133,7 +135,7 @@ describe('SummaryView', () => {
   it('el gráfico recibe los 12 meses y el mes elegido', async () => {
     mockApi(withData())
 
-    const { wrapper } = await mountAt('/resumen')
+    const { wrapper } = await mountSummary()
 
     const chart = wrapper.findComponent(SummaryMonthsChart)
     expect(chart.props()).toEqual({ months: year.months, selected: '2026-11' })
@@ -147,32 +149,9 @@ describe('SummaryView', () => {
     expect(wrapper.findAll('table')).toHaveLength(1)
   })
 
-  it('respeta el mes de la URL', async () => {
-    const fetchMock = mockApi(withData())
-
-    const { wrapper, router } = await mountAt('/resumen?month=2026-09')
-
-    expect(router.currentRoute.value.query).toEqual({ month: '2026-09' })
-    expect(called(fetchMock).sort()).toEqual([SEP, YEAR].sort())
-    expect(wrapper.find('.g-dd__btn').text()).toBe('Septiembre 2026')
-    expect(wrapper.findComponent(SummaryMonthsChart).props('selected')).toBe('2026-09')
-  })
-
-  it.each(['2026-13', '2025-11', 'noviembre'])(
-    'un mes no válido o fuera de los 12 (%s) se cambia por el mes por defecto',
-    async (month) => {
-      const fetchMock = mockApi(withData())
-
-      const { router } = await mountAt(`/resumen?month=${month}`)
-
-      expect(router.currentRoute.value.query).toEqual({ month: '2026-11' })
-      expect(called(fetchMock)).toEqual([YEAR, NOV])
-    },
-  )
-
   it('el selector solo ofrece los últimos 12 meses, sin «Todas las fechas»', async () => {
     mockApi(withData())
-    const { wrapper } = await mountAt('/resumen')
+    const { wrapper } = await mountSummary()
 
     await wrapper.find('.g-dd__btn').trigger('click')
 
@@ -190,16 +169,11 @@ describe('SummaryView', () => {
       ...withData(),
       [SEP]: { ok: true, status: 200, json: () => new Promise((resolve) => (finish = resolve)) },
     })
-    const { wrapper, router } = await mountAt('/resumen')
+    const { wrapper } = await mountSummary()
 
-    await wrapper.find('.g-dd__btn').trigger('click')
-    await wrapper
-      .findAll('[role="option"]')
-      .find((o) => o.text() === 'Septiembre 2026')!
-      .trigger('click')
-    await flushPromises()
+    await chooseMonth(wrapper, 'Septiembre 2026')
 
-    expect(router.currentRoute.value.query).toEqual({ month: '2026-09' })
+    expect(wrapper.find('.g-dd__btn').text()).toBe('Septiembre 2026')
     expect(called(fetchMock)).toEqual([YEAR, NOV, SEP])
     expect(wrapper.find('[aria-label="Cifras del mes"]').attributes('aria-busy')).toBe('true')
     expect(wrapper.findComponent(SummaryMonthsChart).props('selected')).toBe('2026-09')
@@ -212,19 +186,19 @@ describe('SummaryView', () => {
 
   it('al pulsar un mes del gráfico lo elige', async () => {
     const fetchMock = mockApi(withData())
-    const { wrapper, router } = await mountAt('/resumen')
+    const { wrapper } = await mountSummary()
 
     wrapper.findComponent(SummaryMonthsChart).vm.$emit('select-month', '2026-09')
     await flushPromises()
 
-    expect(router.currentRoute.value.query).toEqual({ month: '2026-09' })
     expect(called(fetchMock)).toEqual([YEAR, NOV, SEP])
     expect(wrapper.find('.g-dd__btn').text()).toBe('Septiembre 2026')
+    expect(wrapper.findComponent(SummaryMonthsChart).props('selected')).toBe('2026-09')
   })
 
   it('«Ver como tabla» alterna el gráfico con la tabla de meses', async () => {
     mockApi(withData())
-    const { wrapper } = await mountAt('/resumen')
+    const { wrapper } = await mountSummary()
 
     await button(wrapper, 'Ver como tabla').trigger('click')
     expect(wrapper.findComponent(SummaryMonthsChart).exists()).toBe(false)
@@ -238,7 +212,7 @@ describe('SummaryView', () => {
   it('la tabla de meses tiene los 12 meses, meses a cero incluidos, y su total', async () => {
     mockApi(withData())
 
-    const { wrapper } = await mountAt('/resumen')
+    const { wrapper } = await mountSummary()
     await button(wrapper, 'Ver como tabla').trigger('click')
 
     const months = table(wrapper, 'Ingresos y gastos · últimos 12 meses')
@@ -259,7 +233,8 @@ describe('SummaryView', () => {
   it('muestra las categorías del mes con su gasto, su parte del gasto y sus ingresos', async () => {
     mockApi(withData())
 
-    const { wrapper } = await mountAt('/resumen?month=2026-09')
+    const { wrapper } = await mountSummary()
+    await chooseMonth(wrapper, 'Septiembre 2026')
 
     expect(rowTexts(table(wrapper, 'Por categoría'), 'tbody')).toEqual([
       ['Hogar', '850,00 €', '95,2 %', '0,00 €'],
@@ -272,7 +247,8 @@ describe('SummaryView', () => {
   it('resume el mes en cuatro cifras, con la tasa de ahorro sobre los ingresos', async () => {
     mockApi(withData())
 
-    const { wrapper } = await mountAt('/resumen?month=2026-09')
+    const { wrapper } = await mountSummary()
+    await chooseMonth(wrapper, 'Septiembre 2026')
 
     const kpis = wrapper
       .find('[aria-label="Cifras del mes"]')
@@ -296,7 +272,7 @@ describe('SummaryView', () => {
       }),
     })
 
-    const { wrapper } = await mountAt('/resumen')
+    const { wrapper } = await mountSummary()
 
     expect(kpiValues(wrapper)[3]).toBe('—')
     expect(rowTexts(table(wrapper, 'Por categoría'), 'tbody')[0]![2]).toBe('—')
@@ -305,7 +281,8 @@ describe('SummaryView', () => {
   it('un mes sin movimientos muestra las cifras a cero y lo dice en «Por categoría»', async () => {
     mockApi(withData())
 
-    const { wrapper } = await mountAt('/resumen?month=2026-10')
+    const { wrapper } = await mountSummary()
+    await chooseMonth(wrapper, 'Octubre 2026')
 
     expect(kpiValues(wrapper)).toEqual(['0,00 €', '0,00 €', '0,00 €', '—'])
     expect(wrapper.find('.summary-view__categories').text()).toContain(
@@ -318,7 +295,7 @@ describe('SummaryView', () => {
   it('mientras carga muestra esqueletos', async () => {
     mockApi(withData())
 
-    const { wrapper } = await mountAt('/resumen', { flush: false })
+    const { wrapper } = await mountSummary({ flush: false })
 
     expect(wrapper.findAll('[aria-busy="true"]')).toHaveLength(3)
     expect(wrapper.findAll('.g-skel').length).toBeGreaterThan(0)
@@ -333,7 +310,7 @@ describe('SummaryView', () => {
   it('sin movimientos en los últimos 12 meses muestra el estado vacío, sin selector', async () => {
     const fetchMock = mockApi({ [YEAR]: jsonResponse(200, empty) })
 
-    const { wrapper, router } = await mountAt('/resumen')
+    const { wrapper } = await mountSummary()
 
     expect(wrapper.find('.g-empty h2').text()).toBe('Aún no hay nada que resumir')
     expect(wrapper.find('.g-empty p').text()).toContain(
@@ -341,7 +318,6 @@ describe('SummaryView', () => {
     )
     expect(wrapper.find('table').exists()).toBe(false)
     expect(wrapper.find('.g-dd').exists()).toBe(false)
-    expect(router.currentRoute.value.query).toEqual({})
     expect(called(fetchMock)).toEqual([YEAR])
     await wrapper.find('.g-empty button').trigger('click')
 
@@ -351,7 +327,7 @@ describe('SummaryView', () => {
   it('si falla la carga muestra el aviso', async () => {
     mockApi({ [YEAR]: jsonResponse(500) })
 
-    const { wrapper } = await mountAt('/resumen')
+    const { wrapper } = await mountSummary()
 
     expect(wrapper.find('[role="alert"]').text()).toContain('No hemos podido cargar el resumen')
     expect(wrapper.find('table').exists()).toBe(false)
@@ -359,24 +335,27 @@ describe('SummaryView', () => {
 
   it('tras importar vuelve a pedir los 12 meses y el mes elegido', async () => {
     const fetchMock = mockApi(withData())
-    await mountAt('/resumen?month=2026-09')
+    const { wrapper } = await mountSummary()
+    await chooseMonth(wrapper, 'Septiembre 2026')
     fetchMock.mockClear()
 
     useImportsStore().imported(7)
     await flushPromises()
 
     expect(called(fetchMock).sort()).toEqual([SEP, YEAR].sort())
+    expect(wrapper.find('.g-dd__btn').text()).toBe('Septiembre 2026')
   })
 
   it('si antes no había movimientos, tras importar elige el último mes', async () => {
     mockApi({ [YEAR]: jsonResponse(200, empty) })
-    const { wrapper, router } = await mountAt('/resumen')
-    mockApi(withData())
+    const { wrapper } = await mountSummary()
+    const fetchMock = mockApi(withData())
 
     useImportsStore().imported(7)
     await flushPromises()
 
-    expect(router.currentRoute.value.query).toEqual({ month: '2026-11' })
+    expect(called(fetchMock)).toEqual([YEAR, NOV])
+    expect(wrapper.find('.g-dd__btn').text()).toBe('Noviembre 2026')
     expect(wrapper.find('.g-empty').exists()).toBe(false)
     expect(wrapper.findComponent(SummaryMonthsChart).exists()).toBe(true)
     expect(kpiValues(wrapper)[0]).toBe('0,20 €')

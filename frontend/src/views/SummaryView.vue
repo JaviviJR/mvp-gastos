@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
-import { useRoute, useRouter } from 'vue-router'
 import { ChartColumn, CircleAlert, Upload } from '@lucide/vue'
 import { api } from '@/api/client'
 import type { Summary } from '@/api/summary'
@@ -16,25 +15,14 @@ import SummaryMonthsChart from '@/components/SummaryMonthsChart.vue'
 // 12 meses. Por eso hay dos peticiones a /api/summary: la del mes no se deriva
 // de la de 12 meses porque allí las categorías siguen el orden del rango.
 // Sin la variación frente al mes anterior: está pendiente en docs/IDEAS.md.
-const route = useRoute()
-const router = useRouter()
 const imports = useImportsStore()
 
 const today = new Date()
 const monthOptions = recentMonths(today).map(({ value, label }) => ({ value, label }))
 
-// El mes va en la URL (?month=aaaa-mm). Si no es uno de los del selector, se
-// ignora y se usa el mes por defecto.
-const urlMonth = computed(() => {
-  const month = route.query.month
-  return typeof month === 'string' && monthOptions.some((o) => o.value === month) ? month : null
-})
-const selectedMonth = computed({
-  get: () => urlMonth.value,
-  set: (month: string | null) => {
-    if (month) router.push({ query: { month } })
-  },
-})
+// Mes elegido. No va en la URL: se pierde al recargar o al salir de Resumen, y
+// al entrar se elige el mes por defecto.
+const selectedMonth = ref<string | null>(null)
 
 const year = ref<Summary | null>(null)
 const yearLoading = ref(true)
@@ -109,21 +97,17 @@ const totalRow = computed(() => {
 
 const SKELETON_ROWS = 4
 
-// Sin mes válido en la URL, se pone el mes por defecto en cuanto se conoce.
-watch(
-  [urlMonth, defaultMonth],
-  ([selected, fallback]) => {
-    if (!selected && fallback) router.replace({ query: { month: fallback } })
-  },
-  { immediate: true },
-)
-watch(urlMonth, (selected) => selected && loadMonth(selected), { immediate: true })
-// Tras importar cambian los dos.
+// Sin mes elegido, se pone el mes por defecto en cuanto se conoce.
+watch(defaultMonth, (fallback) => {
+  if (!selectedMonth.value && fallback) selectedMonth.value = fallback
+})
+watch(selectedMonth, (selected) => selected && loadMonth(selected))
+// Tras importar cambian los dos; se conserva el mes elegido.
 watch(
   () => imports.lastImportId,
   () => {
     loadYear()
-    if (urlMonth.value) loadMonth(urlMonth.value)
+    if (selectedMonth.value) loadMonth(selectedMonth.value)
   },
 )
 loadYear()
@@ -148,11 +132,11 @@ async function loadMonth(selected: string) {
   try {
     const summary = await api.get<Summary>(`/summary?${new URLSearchParams({ from, to })}`)
     // Si entretanto se ha elegido otro mes, esta respuesta ya no vale.
-    if (selected === urlMonth.value) month.value = summary
+    if (selected === selectedMonth.value) month.value = summary
   } catch {
     monthFailed.value = true
   } finally {
-    if (selected === urlMonth.value) monthLoading.value = false
+    if (selected === selectedMonth.value) monthLoading.value = false
   }
 }
 </script>
@@ -256,7 +240,7 @@ async function loadMonth(selected: string) {
           <template v-else-if="!showMonthsTable">
             <SummaryMonthsChart
               :months="year!.months"
-              :selected="urlMonth"
+              :selected="selectedMonth"
               @select-month="selectedMonth = $event"
             />
             <p class="summary-view__hint">Pulsa un mes para ver sus cifras.</p>
