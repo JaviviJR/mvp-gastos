@@ -5,6 +5,9 @@ argument-hint: <número de parte> <número de bloque>
 
 Haz SOLO el **bloque $2** de docs/prompts/parte-$1.md.
 
+0. Antes de nada, mira el modelo recomendado en la cabecera del bloque $2. Si
+   no coincide con el modelo con el que estás funcionando, dímelo en una
+   línea (para que lo cambie con `/model`) y detente sin hacer nada más.
 1. Lee AGENTS.md, el prompt del bloque $2 y la sección `## Notas entre
    bloques` de docs/prompts/parte-$1.md. Sigue ese prompt como instrucciones.
 2. Ahorra contexto: lee solo los archivos que indica el bloque y los que

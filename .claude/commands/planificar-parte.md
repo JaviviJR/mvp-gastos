@@ -25,6 +25,18 @@ implementes nada: solo planifica y escribe el fichero de bloques.
    - Pasos, con "espera mi OK" solo donde haya decisiones de diseño reales.
    - Verificación: solo los tests de ese bloque (los completos, en el último).
    - Qué casillas de docs/PLAN-v2.md marca.
+   - Modelo recomendado, en la cabecera del bloque
+     (`## Bloque B — … · Modelo: Opus|Sonnet|Haiku`), con una línea de motivo:
+     - **Opus**: decisiones de diseño o arquitectura, lógica de negocio
+       delicada (seguridad, aislamiento entre usuarios, datos sensibles),
+       integración con librerías o APIs nuevas, depurar causas raíz.
+     - **Sonnet**: implementación normal siguiendo patrones que ya existen en
+       el repo y con el contexto bien resuelto en el bloque (la mayoría).
+     - **Haiku**: tareas mecánicas sin decisiones: ejecutar tests y comprobar
+       el criterio de terminado, marcar casillas, documentación, repetir algo
+       casi idéntico a lo ya hecho.
+     Elige el más barato que pueda hacer el bloque bien; si dudas, el de
+     arriba.
    Al final del fichero, una sección `## Notas entre bloques` vacía.
 5. No pongas nunca credenciales ni secretos en el fichero. Resumen breve y
    detente. No hagas commit.
