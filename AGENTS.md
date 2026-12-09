@@ -9,7 +9,7 @@ App web personal para importar extractos bancarios (Excel), categorizarlos y ver
 - Base de datos: PostgreSQL 18 (imagen `postgres:18-bookworm`, igual que producción; `serverVersion=18` en `DATABASE_URL`). En dev, contenedor propio; en producción, el PostgreSQL ya existente en la red local con un usuario propio (pedir credenciales al propietario cuando haga falta; nunca inventarlas ni commitearlas)
 - Infra: Docker Compose (nginx 1.30 stable + php + node/vite + postgres en dev). Nginx sirve el frontend y pasa `/api` al backend en el mismo dominio
 - Auth: `json_login` de Symfony con cookie de sesión (sin JWT ni CORS)
-- IA: OpenRouter, clave `OPENROUTER_API_KEY` en `.env` (no versionado). Solo se le envían descripciones y nombres de categorías
+- IA: Ollama en la red local (modelo inicial `qwen3.5:4b`, a revisar). `OLLAMA_URL` (con la IP del servidor Ollama) y `OLLAMA_MODEL` en `backend/.env`. Solo se le envían descripciones y nombres de categorías
 - Cómo actualizar versiones: [docs/UPGRADE.md](docs/UPGRADE.md)
 
 ## Comandos
@@ -43,8 +43,8 @@ Con Monolog, inyectando `Psr\Log\LoggerInterface`. Mensaje corto en inglés y lo
 - **INFO**: hechos de negocio normales (login correcto, logout, importación terminada con sus contadores, categoría creada/renombrada/borrada, categorización y movimientos propagados, usuario creado).
 - **WARNING**: situaciones anómalas previstas que la app gestiona (login fallido, IBAN que no coincide, fichero no válido, acceso a un recurso de otro usuario, validación rechazada).
 - **ERROR**: fallos inesperados que hacen fallar una petición pero la app sigue funcionando (error o respuesta inválida de la IA, excepción no controlada).
-- **CRITICAL**: la app no puede funcionar (sin conexión a la BD, falta configuración obligatoria como `APP_SECRET` o `OPENROUTER_API_KEY`).
-- Nunca registrar contraseñas, cookies de sesión, claves de API ni el IBAN completo (como mucho los 4 últimos dígitos). De los movimientos, solo ids y contadores; las descripciones e importes, como mucho en DEBUG.
+- **CRITICAL**: la app no puede funcionar (sin conexión a la BD, falta configuración obligatoria como `APP_SECRET` o `OLLAMA_URL`).
+- Nunca registrar contraseñas, cookies de sesión, secretos ni el IBAN completo (como mucho los 4 últimos dígitos). De los movimientos, solo ids y contadores; las descripciones e importes, como mucho en DEBUG.
 
 ## Flujo de trabajo
 

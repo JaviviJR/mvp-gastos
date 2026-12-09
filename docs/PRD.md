@@ -90,5 +90,5 @@ Además, como soporte de lo anterior:
 - Arquitectura separada: frontend en Vue.js y backend en PHP/Symfony, comunicados mediante una API.
 - Acceso con usuario y contraseña. Los datos de cada usuario están aislados.
 - Solo se soporta el formato de Excel actual del banco del usuario y una única cuenta por usuario.
-- La IA es un servicio externo. Solo recibe descripciones de movimientos y nombres de categorías, nunca importes, saldos, IBAN ni datos del usuario. Requiere conexión a Internet y una clave de API.
+- La IA es un servidor Ollama en la red local, con un modelo pequeño (inicialmente `qwen3.5:4b`). Solo recibe descripciones de movimientos y nombres de categorías, nunca importes, saldos, IBAN ni datos del usuario. No requiere Internet ni clave de API.
 - El proyecto es independiente: no reutiliza nada de fuera de la carpeta `mvp-gastos`.
