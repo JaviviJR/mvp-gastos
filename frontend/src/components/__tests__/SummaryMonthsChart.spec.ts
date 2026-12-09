@@ -2,7 +2,14 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import { mount } from '@vue/test-utils'
 import { createPinia } from 'pinia'
 import { defineComponent, h } from 'vue'
-import type { ActiveElement, Chart, ChartData, ChartEvent, ChartOptions } from 'chart.js'
+import type {
+  ActiveElement,
+  Chart,
+  ChartData,
+  ChartEvent,
+  ChartOptions,
+  ScriptableScaleContext,
+} from 'chart.js'
 import type { SummaryMonth } from '@/api/summary'
 import { useThemeStore } from '@/stores/theme'
 import SummaryMonthsChart from '../SummaryMonthsChart.vue'
@@ -29,10 +36,10 @@ vi.mock('vue-chartjs', () => ({
   }),
 }))
 
-function mountChart(props: { months: SummaryMonth[] }) {
+function mountChart(props: { months: SummaryMonth[]; selected?: string | null }) {
   const pinia = createPinia()
   const wrapper = mount(SummaryMonthsChart, {
-    props,
+    props: { selected: null, ...props },
     global: { plugins: [pinia] },
   })
   const bar = () => wrapper.findComponent({ name: 'BarChartStub' })
@@ -66,6 +73,21 @@ describe('SummaryMonthsChart', () => {
 
     expect(data().labels).toEqual(['Ene'])
     expect(data().datasets[1]!.data).toEqual([5])
+  })
+
+  it('resalta la etiqueta del mes elegido y la cambia con la prop', async () => {
+    document.documentElement.style.setProperty('--text', '#16202b')
+    document.documentElement.style.setProperty('--text-muted', '#596677')
+    const { wrapper, options } = mountChart({ months, selected: '2026-11' })
+    const colors = () => {
+      const color = options().scales!.x!.ticks!.color as (c: ScriptableScaleContext) => string
+      return [0, 1].map((index) => color({ index } as ScriptableScaleContext))
+    }
+    expect(colors()).toEqual(['#596677', '#16202b'])
+
+    await wrapper.setProps({ selected: '2026-10' })
+
+    expect(colors()).toEqual(['#16202b', '#596677'])
   })
 
   it('emite el mes pulsado', () => {

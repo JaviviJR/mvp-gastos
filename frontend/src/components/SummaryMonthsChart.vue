@@ -11,11 +11,12 @@ import {
   readChartTheme,
 } from '@/utils/summaryCharts'
 
-// Barras de ingresos y gastos por mes de Resumen (Chart.js con vue-chartjs).
+// Barras de ingresos y gastos por mes de Resumen (Chart.js con vue-chartjs), con
+// la etiqueta del mes elegido (selected) resaltada.
 // Solo se registran las piezas que usa: la leyenda la pinta la vista en HTML.
 ChartJS.register(BarElement, CategoryScale, LinearScale, Tooltip)
 
-const props = defineProps<{ months: SummaryMonth[] }>()
+const props = defineProps<{ months: SummaryMonth[]; selected: string | null }>()
 const emit = defineEmits<{ 'select-month': [month: string] }>()
 
 const theme = useThemeStore()
@@ -29,7 +30,9 @@ const chartTheme = computed(() => {
 
 const data = computed(() => monthsChartData(props.months, chartTheme.value))
 const options = computed(() =>
-  monthsChartOptions(props.months, chartTheme.value, (month) => emit('select-month', month)),
+  monthsChartOptions(props.months, props.selected, chartTheme.value, (month) =>
+    emit('select-month', month),
+  ),
 )
 const ariaLabel = computed(() => monthsChartLabel(props.months))
 </script>

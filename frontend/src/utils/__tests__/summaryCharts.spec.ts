@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
-import type { TooltipItem } from 'chart.js'
+import type { ScriptableScaleContext, TooltipItem } from 'chart.js'
 import type { SummaryMonth } from '@/api/summary'
 import {
   monthsChartData,
@@ -76,7 +76,7 @@ describe('textos del tooltip', () => {
   })
 
   it('las opciones los usan para el mes señalado', () => {
-    const callbacks = monthsChartOptions(months, theme, vi.fn()).plugins!.tooltip!.callbacks!
+    const callbacks = monthsChartOptions(months, null, theme, vi.fn()).plugins!.tooltip!.callbacks!
     const call = <T>(fn: unknown, arg: unknown): T => (fn as (a: unknown) => T)(arg)
 
     expect(call(callbacks.title, [item(2)])).toBe('Noviembre de 2026')
@@ -87,7 +87,7 @@ describe('textos del tooltip', () => {
 
 describe('monthsChartOptions', () => {
   it('eje y desde 0 con etiquetas en euros y sin leyenda de Chart.js', () => {
-    const options = monthsChartOptions(months, theme, vi.fn())
+    const options = monthsChartOptions(months, null, theme, vi.fn())
     const y = options.scales!.y!
     const callback = y.ticks!.callback as (value: number) => string
 
@@ -98,20 +98,43 @@ describe('monthsChartOptions', () => {
   })
 })
 
+describe('resaltado del mes elegido', () => {
+  // Chart.js llama a las opciones scriptables de los ticks con su contexto.
+  const tickStyle = (selected: string | null, index: number) => {
+    const ticks = monthsChartOptions(months, selected, theme, vi.fn()).scales!.x!.ticks!
+    const ctx = { index } as ScriptableScaleContext
+    return {
+      color: (ticks.color as (c: ScriptableScaleContext) => string)(ctx),
+      weight: (ticks.font as (c: ScriptableScaleContext) => { weight: number })(ctx).weight,
+    }
+  }
+
+  it('pone la etiqueta del mes elegido en negrita y en el color del texto', () => {
+    expect(tickStyle('2026-10', 1)).toEqual({ color: theme.text, weight: 700 })
+    expect(tickStyle('2026-10', 0)).toEqual({ color: theme.textMuted, weight: 500 })
+    expect(tickStyle('2026-10', 2)).toEqual({ color: theme.textMuted, weight: 500 })
+  })
+
+  it('sin mes elegido o si no está en el gráfico no resalta ninguno', () => {
+    expect([0, 1, 2].map((i) => tickStyle(null, i).weight)).toEqual([500, 500, 500])
+    expect([0, 1, 2].map((i) => tickStyle('2025-01', i).weight)).toEqual([500, 500, 500])
+  })
+})
+
 describe('monthsChartLabel', () => {
   it('resume el rango, los totales y el mes con más gasto', () => {
     expect(monthsChartLabel(months)).toBe(
-      'Ingresos y gastos por mes de septiembre de 2026 a noviembre de 2026: ' +
+      'Ingresos y gastos de los últimos 12 meses, de septiembre de 2026 a noviembre de 2026: ' +
         'ingresos 2.150,30 €, gastos 2.092,55 €. ' +
         'Mes con más gasto: noviembre de 2026, 1.200,10 €.',
     )
   })
 
   it('con un solo mes dice «en» ese mes', () => {
-    expect(monthsChartLabel([months[0]!])).toContain('por mes en septiembre de 2026:')
+    expect(monthsChartLabel([months[0]!])).toContain('12 meses, en septiembre de 2026:')
   })
 
   it('sin meses lo dice', () => {
-    expect(monthsChartLabel([])).toBe('Ingresos y gastos por mes: sin datos.')
+    expect(monthsChartLabel([])).toBe('Ingresos y gastos de los últimos 12 meses: sin datos.')
   })
 })

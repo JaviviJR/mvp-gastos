@@ -1,6 +1,12 @@
 import type { ChartData, ChartOptions, TooltipItem } from 'chart.js'
 import type { SummaryMonth } from '@/api/summary'
-import { formatAxisEuros, formatEuros, formatMonth, formatShortMonth, formatSignedEuros } from './format'
+import {
+  formatAxisEuros,
+  formatEuros,
+  formatMonth,
+  formatShortMonth,
+  formatSignedEuros,
+} from './format'
 
 // Datos y opciones de Chart.js para los gráficos de Resumen, según
 // docs/design/Gastos/components/Charts/README.md.
@@ -81,13 +87,19 @@ export function monthTooltipFooter(month: SummaryMonth): string {
   return `Ahorro: ${formatSignedEuros(month.net)}`
 }
 
+// selected es el mes elegido en Resumen ('2026-11'): su etiqueta va en negrita y
+// en el color del texto; las demás, apagadas (Resumen.dc.html). Las opciones de
+// los ticks son scriptables y reciben el índice del tick (documentación de
+// Chart.js, «Scriptable Options» y «Tick Configuration»).
 export function monthsChartOptions(
   months: SummaryMonth[],
+  selected: string | null,
   theme: ChartTheme,
   onSelect: (month: string) => void,
 ): ChartOptions<'bar'> {
   const monthAt = (items: TooltipItem<'bar'>[]) => months[items[0]!.dataIndex]!
   const font = (size: number, weight?: number) => ({ family: theme.font, size, weight })
+  const isSelected = (index: number) => months[index]?.month === selected
 
   return {
     responsive: true,
@@ -101,7 +113,10 @@ export function monthsChartOptions(
       x: {
         grid: { display: false },
         border: { display: false },
-        ticks: { color: theme.textMuted, font: font(13) },
+        ticks: {
+          color: ({ index }) => (isSelected(index) ? theme.text : theme.textMuted),
+          font: ({ index }) => font(13, isSelected(index) ? 700 : 500),
+        },
       },
       y: {
         beginAtZero: true,
@@ -145,7 +160,7 @@ export function monthsChartOptions(
 
 // Resumen del gráfico para lectores de pantalla (aria-label del canvas).
 export function monthsChartLabel(months: SummaryMonth[]): string {
-  if (months.length === 0) return 'Ingresos y gastos por mes: sin datos.'
+  if (months.length === 0) return 'Ingresos y gastos de los últimos 12 meses: sin datos.'
 
   const first = formatMonth(months[0]!.month)
   const last = formatMonth(months[months.length - 1]!.month)
@@ -155,7 +170,7 @@ export function monthsChartLabel(months: SummaryMonth[]): string {
   const top = months.reduce((max, m) => (cents(m.expense) > cents(max.expense) ? m : max))
 
   return (
-    `Ingresos y gastos por mes ${range}: ingresos ${sum('income')}, gastos ${sum('expense')}. ` +
+    `Ingresos y gastos de los últimos 12 meses, ${range}: ingresos ${sum('income')}, gastos ${sum('expense')}. ` +
     `Mes con más gasto: ${formatMonth(top.month)}, ${formatEuros(top.expense)}.`
   )
 }
