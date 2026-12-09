@@ -3,6 +3,7 @@ import {
   filtersFromQuery,
   filtersToQuery,
   hasFilters,
+  monthPeriod,
   NO_FILTERS,
   recentMonths,
 } from '../movementFilters'
@@ -70,5 +71,16 @@ describe('recentMonths', () => {
       '2026-01',
       '2025-12',
     ])
+  })
+})
+
+describe('monthPeriod', () => {
+  it('da el primer y el último día del mes', () => {
+    expect(monthPeriod('2028-02')).toEqual({
+      value: '2028-02',
+      label: 'Febrero 2028',
+      from: '2028-02-01',
+      to: '2028-02-29',
+    })
   })
 })

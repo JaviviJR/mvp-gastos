@@ -5,14 +5,14 @@ import { ChartColumn, CircleAlert, SearchX, Upload } from '@lucide/vue'
 import { api } from '@/api/client'
 import type { Summary } from '@/api/summary'
 import { formatEuros, formatMonth, formatPercent, formatSignedEuros } from '@/utils/format'
-import { filtersFromQuery, filtersToQuery, NO_FILTERS } from '@/utils/movementFilters'
+import { filtersFromQuery, filtersToQuery, monthPeriod, NO_FILTERS } from '@/utils/movementFilters'
 import { useImportsStore } from '@/stores/imports'
 import CategoryIcon from '@/components/CategoryIcon.vue'
 import PeriodFilter, { type Period } from '@/components/PeriodFilter.vue'
+import SummaryMonthsChart from '@/components/SummaryMonthsChart.vue'
 
-// Pantalla Resumen (Resumen.dc.html): ingresos y gastos del periodo, por mes y
-// por categoría, en tablas. Los gráficos del diseño llegan en la Parte 11, en
-// estas mismas tarjetas. Sin la variación frente al mes anterior: está pendiente
+// Pantalla Resumen (Resumen.dc.html): ingresos y gastos del periodo, por mes
+// (gráfico de barras o tabla) y por categoría. Sin la variación frente al mes anterior: está pendiente
 // en docs/IDEAS.md (la calculará el backend).
 const route = useRoute()
 const router = useRouter()
@@ -30,6 +30,15 @@ const period = computed({
   },
   set: (value: Period) => router.push({ query: filtersToQuery({ ...NO_FILTERS, ...value }) }),
 })
+// Pulsar un mes en el gráfico filtra la pantalla por ese mes.
+function selectMonth(month: string) {
+  const { from, to } = monthPeriod(month)
+  period.value = { from, to }
+}
+
+// La tarjeta de meses alterna entre el gráfico y la tabla con los mismos datos.
+const showMonthsTable = ref(false)
+
 const filtered = computed(() => period.value.from !== '' || period.value.to !== '')
 
 const noMovements = computed(() => summary.value?.months.length === 0)
@@ -169,13 +178,36 @@ async function load() {
           aria-labelledby="summary-months-title"
           :aria-busy="loading"
         >
-          <!-- La Parte 11 añade aquí la leyenda, el gráfico y «Ver gráfico / Ver como tabla». -->
-          <div class="g-card__head">
+          <div class="g-card__head summary-view__months-head">
             <h2 id="summary-months-title" class="g-card__title">Ingresos y gastos por mes</h2>
+            <div class="summary-view__months-tools">
+              <template v-if="!showMonthsTable">
+                <span class="summary-view__legend">
+                  <span class="g-key" style="background: var(--chart-in)" aria-hidden="true"></span>
+                  Ingresos
+                </span>
+                <span class="summary-view__legend">
+                  <span class="g-key" style="background: var(--chart-out)" aria-hidden="true"></span>
+                  Gastos
+                </span>
+              </template>
+              <button
+                class="g-btn g-btn--ghost g-btn--sm"
+                type="button"
+                @click="showMonthsTable = !showMonthsTable"
+              >
+                {{ showMonthsTable ? 'Ver gráfico' : 'Ver como tabla' }}
+              </button>
+            </div>
           </div>
-          <div v-if="loading" class="summary-view__skel">
+          <span v-if="loading && !showMonthsTable" class="g-skel summary-view__skel-chart"></span>
+          <div v-else-if="loading" class="summary-view__skel">
             <span v-for="n in SKELETON_ROWS" :key="n" class="g-skel"></span>
           </div>
+          <template v-else-if="!showMonthsTable">
+            <SummaryMonthsChart :months="summary!.months" @select-month="selectMonth" />
+            <p class="summary-view__hint">Pulsa un mes para ver solo ese mes.</p>
+          </template>
           <div v-else class="summary-view__scroll">
             <table class="summary-view__table" aria-labelledby="summary-months-title">
               <thead>
@@ -319,6 +351,37 @@ async function load() {
   flex-direction: column;
   gap: var(--space-4);
   padding-block: var(--space-2);
+}
+
+.summary-view__months-head {
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.summary-view__months-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-4);
+  font: var(--text-small);
+}
+
+.summary-view__legend {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.summary-view__skel-chart {
+  display: block;
+  height: 260px;
+}
+
+.summary-view__hint {
+  margin: var(--space-3) 0 0;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--text-muted);
 }
 
 .summary-view__skel-label {

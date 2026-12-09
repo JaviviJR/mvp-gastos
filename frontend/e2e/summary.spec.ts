@@ -56,12 +56,17 @@ async function openSummary(page: Page, withData = true) {
   return requested
 }
 
+const monthsChart = (page: Page) => page.getByRole('img', { name: /^Ingresos y gastos por mes/ })
+
 test('desde la navegación se ven los totales por mes y por categoría', async ({ page }) => {
   await openSummary(page)
 
   await expect(page).toHaveURL(/\/resumen$/)
   await expect(page.getByRole('heading', { name: 'Resumen', level: 1 })).toBeVisible()
+  await expect(monthsChart(page)).toBeVisible()
 
+  await page.getByRole('button', { name: 'Ver como tabla' }).click()
+  await expect(monthsChart(page)).toBeHidden()
   const months = page.getByRole('table', { name: 'Ingresos y gastos por mes' })
   await expect(months.getByRole('row', { name: /octubre de 2026/ }).getByRole('cell')).toHaveText([
     '2.150,00 €',
@@ -87,13 +92,15 @@ test('al elegir un mes en el periodo, la URL y los totales son los de ese mes', 
   page,
 }) => {
   const requested = await openSummary(page)
-  await expect(page.getByRole('table', { name: 'Ingresos y gastos por mes' })).toBeVisible()
+  await expect(monthsChart(page)).toHaveAccessibleName(/de octubre de 2026 a noviembre de 2026/)
 
   await page.getByRole('button', { name: /Periodo/ }).click()
   // La segunda opción es el mes actual (la primera, «Todas las fechas»).
   await page.getByRole('option').nth(1).click()
 
   await expect(page).toHaveURL(/\/resumen\?from=\d{4}-\d{2}-01&to=\d{4}-\d{2}-\d{2}$/)
+  await expect(monthsChart(page)).toHaveAccessibleName(/por mes en noviembre de 2026/)
+  await page.getByRole('button', { name: 'Ver como tabla' }).click()
   const months = page.getByRole('table', { name: 'Ingresos y gastos por mes' })
   await expect(months.getByRole('row', { name: /Total/ }).getByRole('cell')).toHaveText([
     '0,20 €',
@@ -101,6 +108,19 @@ test('al elegir un mes en el periodo, la URL y los totales son los de ese mes', 
     '−42,35 €',
   ])
   expect(requested).toEqual(['', new URL(page.url()).search])
+})
+
+test('al pulsar un mes en el gráfico, la pantalla pasa a ese mes', async ({ page }) => {
+  const requested = await openSummary(page)
+  const chart = monthsChart(page)
+  await expect(chart).toBeVisible()
+
+  // Dos meses: la mitad izquierda del área del gráfico es octubre.
+  const box = (await chart.boundingBox())!
+  await chart.click({ position: { x: box.width * 0.35, y: box.height / 2 } })
+
+  await expect(page).toHaveURL(/\/resumen\?from=2026-10-01&to=2026-10-31$/)
+  expect(requested).toEqual(['', '?from=2026-10-01&to=2026-10-31'])
 })
 
 test('sin movimientos, «Cargar extracto» abre el modal', async ({ page }) => {

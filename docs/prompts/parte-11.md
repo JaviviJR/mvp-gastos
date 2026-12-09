@@ -249,3 +249,9 @@ nada nuevo: solo comprueba el criterio de terminado.
 ---
 
 ## Notas entre bloques
+
+**Bloque 1 (hecho):**
+- Gráfico en `components/SummaryMonthsChart.vue` (prop `months`, emite `select-month`; la vista llama a `monthPeriod(mes)` de `utils/movementFilters.ts`). Datos y opciones en `utils/summaryCharts.ts`; ahí está `readChartTheme()`, que lee `--chart-in`, `--chart-out`, `--text`, `--text-muted`, `--border`, `--surface` y `--font-sans`. Úsalo también para categorías. Formatos nuevos: `formatShortMonth` y `formatAxisEuros`.
+- Tema: el store expone `appliedTheme` ('light' | 'dark'). El componente tiene `computed(() => { void theme.appliedTheme; return readChartTheme() })` y `data`/`options` son computed que dependen de él, así que vue-chartjs repinta solo.
+- La vista alterna el gráfico y la tabla con `showMonthsTable` (botón «Ver como tabla / Ver gráfico»; la leyenda `g-key` solo se ve con el gráfico).
+- Tests: `global.stubs: { Bar: true }` NO funciona (Bar de vue-chartjs no tiene nombre y Vue Test Utils no lo encuentra en `setupState`). Se usa `vi.mock('vue-chartjs')` con un stub `BarChartStub` (ver `SummaryMonthsChart.spec.ts`). En `SummaryView.spec.ts` se hace stub de `SummaryMonthsChart`, que sí funciona.

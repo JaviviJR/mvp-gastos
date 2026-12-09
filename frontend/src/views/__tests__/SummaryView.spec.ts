@@ -4,6 +4,7 @@ import { createPinia, setActivePinia } from 'pinia'
 import { createMemoryHistory, createRouter } from 'vue-router'
 import { jsonResponse, mockApi } from '@/__tests__/test-utils'
 import { useImportsStore } from '@/stores/imports'
+import SummaryMonthsChart from '@/components/SummaryMonthsChart.vue'
 import SummaryView from '../SummaryView.vue'
 
 const hogar = { id: 2, name: 'Hogar', color: 'morado', icon: 'house' }
@@ -65,7 +66,12 @@ async function mountAt(path: string, { flush = true } = {}) {
   })
   router.push(path)
   await router.isReady()
-  wrapper = mount(SummaryView, { global: { plugins: [router, pinia] }, attachTo: document.body })
+  // El gráfico (canvas) se sustituye por un stub: aquí se prueba lo que recibe
+  // y lo que emite; su contenido, en SummaryMonthsChart.spec.ts.
+  wrapper = mount(SummaryView, {
+    global: { plugins: [router, pinia], stubs: { SummaryMonthsChart: true } },
+    attachTo: document.body,
+  })
   if (flush) await flushPromises()
   return { wrapper, router }
 }
@@ -75,6 +81,9 @@ const table = (w: VueWrapper, name: string) =>
     const id = t.attributes('aria-labelledby')
     return w.find(`#${id}`).text() === name
   })!
+
+const button = (w: VueWrapper, text: string) =>
+  w.findAll('button').find((b) => b.text() === text)!
 
 const rowTexts = (t: ReturnType<typeof table>, part: 'tbody' | 'tfoot') =>
   t.findAll(`${part} tr`).map((tr) => tr.findAll('th, td').map((c) => c.text()))
@@ -86,10 +95,55 @@ describe('SummaryView', () => {
     vi.unstubAllGlobals()
   })
 
+  it('muestra por defecto el gráfico de meses con los meses de la API', async () => {
+    mockApi({ 'GET /summary': jsonResponse(200, summary) })
+
+    const { wrapper } = await mountAt('/resumen')
+
+    const chart = wrapper.findComponent(SummaryMonthsChart)
+    expect(chart.props('months')).toEqual(summary.months)
+    expect(wrapper.findAll('.summary-view__legend').map((l) => l.text())).toEqual([
+      'Ingresos',
+      'Gastos',
+    ])
+    expect(wrapper.findAll('table')).toHaveLength(1)
+  })
+
+  it('al pulsar un mes del gráfico filtra por ese mes y recarga', async () => {
+    const fetchMock = mockApi({
+      'GET /summary': jsonResponse(200, summary),
+      'GET /summary?from=2026-09-01&to=2026-09-30': jsonResponse(200, summary),
+    })
+    const { wrapper, router } = await mountAt('/resumen')
+
+    wrapper.findComponent(SummaryMonthsChart).vm.$emit('select-month', '2026-09')
+    await flushPromises()
+
+    expect(router.currentRoute.value.query).toEqual({ from: '2026-09-01', to: '2026-09-30' })
+    expect(fetchMock).toHaveBeenLastCalledWith(
+      '/api/summary?from=2026-09-01&to=2026-09-30',
+      expect.anything(),
+    )
+  })
+
+  it('«Ver como tabla» alterna el gráfico con la tabla de meses', async () => {
+    mockApi({ 'GET /summary': jsonResponse(200, summary) })
+    const { wrapper } = await mountAt('/resumen')
+
+    await button(wrapper, 'Ver como tabla').trigger('click')
+    expect(wrapper.findComponent(SummaryMonthsChart).exists()).toBe(false)
+    expect(table(wrapper, 'Ingresos y gastos por mes').exists()).toBe(true)
+
+    await button(wrapper, 'Ver gráfico').trigger('click')
+    expect(wrapper.findComponent(SummaryMonthsChart).exists()).toBe(true)
+    expect(wrapper.findAll('table')).toHaveLength(1)
+  })
+
   it('muestra los totales de cada mes, incluidos los meses a cero, y el total', async () => {
     mockApi({ 'GET /summary': jsonResponse(200, summary) })
 
     const { wrapper } = await mountAt('/resumen')
+    await button(wrapper, 'Ver como tabla').trigger('click')
 
     const months = table(wrapper, 'Ingresos y gastos por mes')
     expect(months.findAll('thead th').map((th) => th.text())).toEqual([
@@ -190,6 +244,7 @@ describe('SummaryView', () => {
     expect(wrapper.findAll('[aria-busy="true"]')).toHaveLength(3)
     expect(wrapper.findAll('.g-skel').length).toBeGreaterThan(0)
     expect(wrapper.find('table').exists()).toBe(false)
+    expect(wrapper.findComponent(SummaryMonthsChart).exists()).toBe(false)
 
     await flushPromises()
     expect(wrapper.find('[aria-busy="true"]').exists()).toBe(false)
@@ -243,6 +298,6 @@ describe('SummaryView', () => {
     await flushPromises()
 
     expect(wrapper.find('.g-empty').exists()).toBe(false)
-    expect(wrapper.findAll('table')).toHaveLength(2)
+    expect(wrapper.findComponent(SummaryMonthsChart).exists()).toBe(true)
   })
 })

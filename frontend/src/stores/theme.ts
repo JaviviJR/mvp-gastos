@@ -17,11 +17,15 @@ const darkQuery = () => window.matchMedia('(prefers-color-scheme: dark)')
 
 export const useThemeStore = defineStore('theme', () => {
   const themeChoice = ref<ThemeChoice>(storedChoice())
+  // Tema que se ve de verdad. Los gráficos (Chart.js no lee variables CSS)
+  // vuelven a leer sus colores cuando cambia.
+  const appliedTheme = ref<'light' | 'dark'>('light')
 
   function applyTheme() {
     const isDark =
       themeChoice.value === 'dark' || (themeChoice.value === 'system' && darkQuery().matches)
-    document.documentElement.dataset.theme = isDark ? 'dark' : 'light'
+    appliedTheme.value = isDark ? 'dark' : 'light'
+    document.documentElement.dataset.theme = appliedTheme.value
   }
 
   function setTheme(choice: ThemeChoice) {
@@ -35,5 +39,5 @@ export const useThemeStore = defineStore('theme', () => {
     darkQuery().addEventListener('change', applyTheme)
   }
 
-  return { themeChoice, setTheme, initTheme }
+  return { themeChoice, appliedTheme, setTheme, initTheme }
 })

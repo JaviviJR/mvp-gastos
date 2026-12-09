@@ -210,10 +210,10 @@ Requisitos: [PRD.md](PRD.md). Sustituye a [PLAN.md](PLAN.md) a partir de la part
 
 **Objetivo:** ver el gasto por mes y por categoría en gráficos.
 
-- [ ] Gráfico de barras: gasto por mes
+- [x] Gráfico de barras: gasto por mes
 - [ ] Gráfico por categoría (barras o donut)
-- [ ] Usan los datos de `/api/summary` y el mismo filtro de fechas
-- [ ] Test Vitest: los gráficos reciben los datos esperados
+- [x] Usan los datos de `/api/summary` y el mismo filtro de fechas
+- [ ] Test Vitest: los gráficos reciben los datos esperados (hecho el de meses; falta el gráfico por categoría)
 
 **Terminado cuando:**
 - En Resumen se ven ambos gráficos y cambian al modificar el rango de fechas.

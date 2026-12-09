@@ -1,10 +1,12 @@
 import { describe, expect, it } from 'vitest'
 import {
+  formatAxisEuros,
   formatDate,
   formatDayHeader,
   formatEuros,
   formatMonth,
   formatPercent,
+  formatShortMonth,
   formatSignedEuros,
   formatTimestamp,
   parseAmount,
@@ -84,6 +86,21 @@ describe('formatMonth', () => {
   it('pone el nombre del mes en minúscula y el año', () => {
     expect(formatMonth('2026-11')).toBe('noviembre de 2026')
     expect(formatMonth('2027-01')).toBe('enero de 2027')
+  })
+})
+
+describe('formatShortMonth', () => {
+  it('abrevia el mes con mayúscula inicial', () => {
+    expect(formatShortMonth('2026-11')).toBe('Nov')
+    expect(formatShortMonth('2027-01')).toBe('Ene')
+  })
+})
+
+describe('formatAxisEuros', () => {
+  it('redondea a euros con punto de miles', () => {
+    expect(formatAxisEuros(1000)).toBe('1.000 €')
+    expect(formatAxisEuros(0)).toBe('0 €')
+    expect(formatAxisEuros(1234.56)).toBe('1.235 €')
   })
 })
 
