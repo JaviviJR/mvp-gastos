@@ -21,3 +21,10 @@ services:
 
     # add more service definitions when explicit configuration is needed
     # please note that last definitions always *replace* previous ones
+
+when@test:
+    services:
+        # IA simulada: ninguna llamada real a Ollama en los tests.
+        Symfony\AI\Platform\PlatformInterface:
+            factory: ['App\Tests\Support\FakeAiPlatform', 'create']
+            arguments: ['@event_dispatcher']

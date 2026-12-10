@@ -230,12 +230,13 @@ Requisitos: [PRD.md](PRD.md). Sustituye a [PLAN.md](PLAN.md) a partir de la part
 
 **Objetivo:** pedir a la IA una categoría para uno o varios movimientos y que el usuario la confirme.
 
-- [ ] Servicio cliente de OpenRouter (clave `OPENROUTER_API_KEY` en `.env`), detrás de una interfaz para poder simularlo en tests
-- [ ] Solo envía descripciones y nombres de categorías (nunca importes, saldos, IBAN ni datos del usuario)
+- [x] Servicio cliente de Ollama (`OLLAMA_URL` y `OLLAMA_MODEL` en `backend/.env`, modelo inicial `qwen3.5:4b`), detrás de una interfaz para poder simularlo en tests. Consultar la documentación de la API de Ollama para la versión instalada
+- [x] Solo envía descripciones y nombres de categorías (nunca importes, saldos, IBAN ni datos del usuario)
 - [ ] API `POST /api/movements/suggestions` (uno o una selección) → propuesta por movimiento: categoría existente o nueva
 - [ ] Al confirmar: crea la categoría si es nueva, guarda con origen `ai` y propaga como en la parte 7
 - [ ] UI: botón por fila y para la selección; el usuario acepta o cambia cada sugerencia
 - [ ] Tests con la IA simulada: el payload enviado no contiene importes ni IBAN; propuesta nueva frente a existente; error de la IA → mensaje claro
+- [ ] Probar con `qwen3.5:4b` sobre movimientos reales y valorar si la calidad basta o hay que cambiar de modelo
 
 **Terminado cuando:**
 - En el navegador, pedir sugerencias para 3 movimientos muestra 3 propuestas y al aceptarlas quedan categorizados.
@@ -249,7 +250,7 @@ Requisitos: [PRD.md](PRD.md). Sustituye a [PLAN.md](PLAN.md) a partir de la part
 
 - [ ] Pedir al propietario host, puerto, base de datos, usuario y contraseña de PostgreSQL
 - [ ] `compose.prod.yaml`: sin servicio postgres, frontend compilado servido por nginx, Symfony en `prod`
-- [ ] `.env.prod.local` (no versionado) con `DATABASE_URL`, `APP_SECRET` y `OPENROUTER_API_KEY`
+- [ ] `.env.prod.local` (no versionado) con `DATABASE_URL`, `APP_SECRET`, `OLLAMA_URL` y `OLLAMA_MODEL`
 - [ ] Migraciones aplicadas en la BD de producción y usuario creado con `app:user:create`
 - [ ] Documentar en AGENTS.md cómo desplegar y actualizar producción (build, migraciones)
 

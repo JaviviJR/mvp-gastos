@@ -8,6 +8,17 @@ framework:
     #esi: true
     #fragments: true
 
+    # Cliente HTTP de Ollama. El timeout va aquí porque PlatformOptions::HTTP_OPTIONS
+    # (documentado en Symfony AI main) no existe en la 0.15. Sin streaming no llega
+    # ningún byte hasta que termina la generación, así que timeout = max_duration.
+    # https://symfony.com/doc/current/reference/configuration/framework.html#http-client
+    http_client:
+        scoped_clients:
+            ollama.client:
+                base_uri: '%env(OLLAMA_URL)%'
+                timeout: '%env(float:OLLAMA_TIMEOUT)%'
+                max_duration: '%env(float:OLLAMA_TIMEOUT)%'
+
 when@test:
     framework:
         test: true
